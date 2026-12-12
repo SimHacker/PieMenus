@@ -1,0 +1,11 @@
+# Project file for Mix Software's Power C Compiler
+# Compile with "pc powerc.prj"
+main	popi.h main.c
+expr	popi.h expr.c
+io	popi.h io.c
+lex	popi.h lex.c
+polar	popi.h polar.c
+run	popi.h run.c
+special	popi.h special.c
+ibmpc	popi.h ibmpc.c
+popi.exe	main expr io lex polar run special ibmpc

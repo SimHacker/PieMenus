@@ -1,0 +1,1442 @@
+%!PS-Adobe-2.1
+%%Title: /u/graphics/news-tape/documents/pguide/TOC.psx
+%%Creator: Glenn Reid and still.ps (V 1.0d release 11 edit 4)
+%%BoundingBox: (atend)
+%%Pages: (atend)
+%%DocumentProcSets: Adobe_distill 0.112
+%%EndComments
+%%BeginProcSet: Adobe_distill 0.112 0
+/PROLOGUE 30 40 add dict def
+ % 30 procedure entries + room for 40 cached font dictionaries
+ PROLOGUE begin
+ /clip { } def    % causes problems. remove if "clip" is needed
+ /bdef { bind def } bind def	/ldef { load def } bdef
+ /T { moveto show } bdef	/A { moveto ashow } bdef
+ /W { moveto widthshow } bdef	/AW { moveto awidthshow } bdef
+ /f /fill ldef			/R { { rlineto } repeat } bdef
+ /r /rlineto ldef		/L { { lineto } repeat } bdef
+ /m /moveto ldef		/l { moveto lineto stroke } bdef
+ /x { 0 rlineto } bdef		/y { 0 exch rlineto } bdef
+ /X { moveto 0 rlineto stroke } bdef
+ /Y { moveto 0 exch rlineto stroke } bdef
+ /c /curveto ldef		/cp /closepath ldef
+ /s /stroke ldef		/w /setlinewidth ldef
+ /g /setgray ldef		/j /setlinejoin ldef
+ /d /setdash ldef		/F /setfont ldef
+ /C /setcmykcolor where { /setcmykcolor get }{ %ifelse
+   { %def
+     1 sub 3 { 3 index add neg dup 0 lt { pop 0 } if 3 1 roll } repeat
+     setrgbcolor
+   } bind
+ } ifelse def
+ /selectfont where { pop }{ %ifelse
+     /selectfont { exch findfont exch scalefont setfont } bdef
+ } ifelse
+ /MF { exch findfont exch makefont setfont } bdef
+ /FF /selectfont ldef
+ /DF { selectfont currentfont def } bdef
+ /BEGINPAGE { pop /pagesave save def } bdef
+ /ENDPAGE { pop pagesave restore showpage } def
+ /REMAP { %def
+   FontDirectory 2 index known { pop pop pop } { %ifelse
+     findfont dup length dict begin
+       { 1 index /FID ne {def}{pop pop} ifelse } forall
+       exch dup length 0 gt { /Encoding exch def }{ pop } ifelse
+     currentdict end definefont pop
+   } ifelse
+ } bdef
+ /RECODE { %def
+    3 -1 roll 1 index findfont /Encoding get 256 array copy exch
+    0 exch { %forall
+     dup type/nametype eq
+       { 3 {2 index} repeat put pop 1 add }{ exch pop }ifelse
+    } forall pop 3 1 roll REMAP
+ } bdef
+ end %PROLOGUE
+%%EndProcSet: Adobe_distill 0.112 0
+%%EndProlog
+%%BeginSetup
+PROLOGUE begin
+/stdvec
+[
+  /.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+  /.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+  /.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+  /.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+  /space/exclam/quotedbl/numbersign/dollar/percent/ampersand/quotesingle
+  /parenleft/parenright/asterisk/plus/comma/hyphen/period/slash
+  /zero/one/two/three/four/five/six/seven/eight/nine/colon/semicolon
+  /less/equal/greater/question/at/A/B/C/D/E/F/G/H/I/J/K/L/M/N
+  /O/P/Q/R/S/T/U/V/W/X/Y/Z/bracketleft/backslash/bracketright
+  /asciicircum/underscore/grave/a/b/c/d/e/f/g/h/i/j/k/l/m/n/o
+  /p/q/r/s/t/u/v/w/x/y/z/braceleft/bar/braceright/asciitilde/.notdef
+  /Adieresis/Aring/Ccedilla/Eacute/Ntilde/Odieresis/Udieresis
+  /aacute/agrave/acircumflex/adieresis/atilde/aring/ccedilla/eacute
+  /egrave/ecircumflex/edieresis/iacute/igrave/icircumflex/idieresis
+  /ntilde/oacute/ograve/ocircumflex/odieresis/otilde/uacute/ugrave
+  /ucircumflex/udieresis/dagger/.notdef/cent/sterling/section
+  /bullet/paragraph/germandbls/registered/copyright/trademark
+  /acute/dieresis/.notdef/AE/Oslash/.notdef/.notdef/.notdef/.notdef
+  /yen/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/ordfeminine
+  /ordmasculine/.notdef/ae/oslash/questiondown/exclamdown/logicalnot
+  /.notdef/florin/.notdef/.notdef/guillemotleft/guillemotright
+  /ellipsis/.notdef/Agrave/Atilde/Otilde/OE/oe/endash/emdash/quotedblleft
+  /quotedblright/quoteleft/quoteright/.notdef/.notdef/ydieresis
+  /Ydieresis/fraction/currency/guilsinglleft/guilsinglright/fi
+  /fl/daggerdbl/periodcentered/quotesinglbase/quotedblbase/perthousand
+  /Acircumflex/Ecircumflex/Aacute/Edieresis/Egrave/Iacute/Icircumflex
+  /Idieresis/Igrave/Oacute/Ocircumflex/.notdef/Ograve/Uacute/Ucircumflex
+  /Ugrave/dotlessi/circumflex/tilde/macron/breve/dotaccent/ring
+  /cedilla/hungarumlaut/ogonek/caron
+]def
+stdvec /CourierR /Courier REMAP
+
+%%EndSetup
+%%Page: 1 1
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+1 BEGINPAGE
+1 g
+2 setlinecap
+91.6222 153.6338 m
+472.8126 x
+-104.8048 y
+-472.8126 x
+eofill
+1 1 1 0 C
+/F1 /Times-Roman 11.9098 DF
+(\251 1988 by Sun Microsystems, Inc.) 91.6222 145.2971 T
+1 g
+105.9137 139.3423 m
+448.9933 x
+-94.0861 y
+-448.9933 x
+eofill
+1 1 1 0 C
+3.4657 0 32 (This publication is protected by Federal Copyright Law, with all rights reserved.  No) 
+105.9137 128.6236 W
+2.4296 0 32 (part of this publication may be reproduced, stored in a retrieval system, translated, tran-) 
+105.9137 114.332 W
+2.7154 0 32 (scribed, or transmitted, in any form, or by any means manual, electric, electronic, elec-) 
+105.9137 100.0405 W
+3.3942 0 32 (tronic-magnetic, mechanical, chemical, optical or otherwise, without prior explicit writ-) 
+105.9137 85.7489 W
+(ten permission from Sun Microsystems, Inc. ) 105.9137 71.4573 T
+/F2 /Times-BoldItalic 28.5835 DF
+0.2144 0 32 (Porting Reference Guide) 183.3264 719.3416 W
+(for) 311.9505 676.4669 T
+7.4554 0 32 (Sun Workstations) 220.2463 632.4013 W
+1 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Times-BoldItalic 
+%%PageBoundingBox: 91 45 564 719 
+
+%%Page: 2 2 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+2 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Bold 21.4376 DF
+(Contents) 51.1294 840.8199 T
+/F2 /Times-Roman 16.6737 DF
+(Preface) 51.1294 793.1814 T
+/F3 /Times-Roman 14.2917 DF
+(x) 601.3547 793.1814 T
+/F4 /Times-Bold 16.6737 DF
+(Chapter 1) 51.1294 759.8344 T
+F4 F
+(Sun Operating System \(SunOS\)) 147.5975 759.8344 T
+F3 F
+(1-1) 589.445 759.8344 T
+F3 F
+(1.1) 94.0041 740.779 T
+F3 F
+(SunOS Overview) 147.5975 740.779 T
+F3 F
+(1-1) 589.445 740.779 T
+F3 F
+(1.2) 94.0041 724.1055 T
+F3 F
+(UNIX Porting Issues) 147.5975 724.1055 T
+F3 F
+(1-2) 589.445 724.1055 T
+F3 F
+(1.3) 94.0041 707.432 T
+F3 F
+(Heterogeneous Environment) 147.5975 707.432 T
+F3 F
+(1-3) 589.445 707.432 T
+F3 F
+(1.4) 94.0041 690.7585 T
+F3 F
+(Future Directions) 147.5975 690.7585 T
+F3 F
+(1-4) 589.445 690.7585 T
+F4 F
+(Chapter 2) 51.1294 660.9844 T
+F4 F
+(Networking) 147.5975 660.9844 T
+F3 F
+(2-1) 589.445 660.9844 T
+F3 F
+(2.1) 94.0041 641.929 T
+F3 F
+(Open Network Computing) 147.5975 641.929 T
+F3 F
+(2-2) 589.445 641.929 T
+F3 F
+(2.1.1) 147.5975 625.2555 T
+F3 F
+(Network Services) 201.1908 625.2555 T
+F3 F
+(2-2) 589.445 625.2555 T
+F3 F
+(2.1.1.1) 201.1908 608.582 T
+F3 F
+(Network File System) 265.5029 608.582 T
+F3 F
+(2-3) 589.445 608.582 T
+F3 F
+(2.1.1.2) 201.1908 591.9085 T
+F3 F
+(Network Lock Manager) 265.5029 591.9085 T
+F3 F
+(2-3) 589.445 591.9085 T
+F3 F
+(2.1.1.3) 201.1908 575.235 T
+F3 F
+(Remote Execution Service) 265.5029 575.235 T
+F3 F
+(2-3) 589.445 575.235 T
+F3 F
+(2.1.1.4) 201.1908 558.5615 T
+F3 F
+(Yellow Pages Service) 265.5029 558.5615 T
+F3 F
+(2-3) 589.445 558.5615 T
+F3 F
+(2.1.2) 147.5975 541.888 T
+F3 F
+(RPC/XDR) 201.1908 541.888 T
+F3 F
+(2-4) 589.445 541.888 T
+F3 F
+(2.1.3) 147.5975 525.2145 T
+F3 F
+(Sockets and STREAMS) 201.1908 525.2145 T
+F3 F
+(2-4) 589.445 525.2145 T
+F3 F
+(2.1.3.1) 201.1908 508.541 T
+F3 F
+(Sockets) 265.5029 508.541 T
+F3 F
+(2-4) 589.445 508.541 T
+F3 F
+(2.1.3.2) 201.1908 491.8675 T
+F3 F
+(STREAMS) 265.5029 491.8675 T
+F3 F
+(2-5) 589.445 491.8675 T
+F3 F
+(2.1.3.3) 201.1908 475.194 T
+F3 F
+(Sockets to STREAMS Migration) 265.5029 475.194 T
+F3 F
+(2-6) 589.445 475.194 T
+F3 F
+(2.2) 94.0041 458.5206 T
+F3 F
+(SunLink) 147.5975 458.5206 T
+F3 F
+(2-6) 589.445 458.5206 T
+F3 F
+(2.2.1) 147.5975 441.8471 T
+F3 F
+(IBM Connectivity) 201.1908 441.8471 T
+F3 F
+(2-7) 589.445 441.8471 T
+F3 F
+(2.2.1.1) 201.1908 425.1736 T
+F3 F
+(SunLink Local 3270, SNA 3270, and BSC 3270) 265.5029 425.1736 T
+F3 F
+(2-7) 589.445 425.1736 T
+F3 F
+(2.2.1.2) 201.1908 408.5001 T
+F3 F
+(SunLink CG3270) 265.5029 408.5001 T
+F3 F
+(2-8) 589.445 408.5001 T
+F3 F
+(2.2.1.3) 201.1908 391.8266 T
+F3 F
+(SunLink BSC RJE) 265.5029 391.8266 T
+F3 F
+(2-8) 589.445 391.8266 T
+F3 F
+(2.2.1.4) 201.1908 375.1531 T
+F3 F
+(SunLink SNA Peer-to-Peer) 265.5029 375.1531 T
+F3 F
+(2-9) 589.445 375.1531 T
+F3 F
+(2.2.1.5) 201.1908 358.4796 T
+F3 F
+(SunLink Channel Adapter) 265.5029 358.4796 T
+F3 F
+(2-9) 589.445 358.4796 T
+F3 F
+(2.2.2) 147.5975 341.8061 T
+F3 F
+(DEC Connectivity) 201.1908 341.8061 T
+F3 F
+(2-10) 582.2992 341.8061 T
+F3 F
+(2.2.3) 147.5975 325.1326 T
+F3 F
+(Wide-Area Internetworking) 201.1908 325.1326 T
+F3 F
+(2-10) 582.2992 325.1326 T
+F3 F
+(2.2.4) 147.5975 308.4591 T
+F3 F
+(International Standards) 201.1908 308.4591 T
+F3 F
+(2-12) 582.2992 308.4591 T
+F3 F
+(2.2.4.1) 201.1908 291.7856 T
+F3 F
+(SunLink OSI) 265.5029 291.7856 T
+F3 F
+(2-12) 582.2992 291.7856 T
+F3 F
+(2.2.4.2) 201.1908 275.1121 T
+F3 F
+(SunLink MHS) 265.5029 275.1121 T
+F3 F
+(2-13) 582.2992 275.1121 T
+F3 F
+(2.3) 94.0041 258.4386 T
+F3 F
+(Personal Computer Connectivity) 147.5975 258.4386 T
+F3 F
+(2-13) 582.2992 258.4386 T
+F3 F
+(2.3.1) 147.5975 241.7652 T
+F3 F
+(TOPS) 201.1908 241.7652 T
+F3 F
+(2-13) 582.2992 241.7652 T
+F3 F
+(2.3.1.1) 201.1908 225.0917 T
+F3 F
+(TOPS/Macintosh) 265.5029 225.0917 T
+F3 F
+(2-14) 582.2992 225.0917 T
+F3 F
+(2.3.1.2) 201.1908 208.4182 T
+F3 F
+(TOPS/DOS) 265.5029 208.4182 T
+F3 F
+(2-14) 582.2992 208.4182 T
+F3 F
+(2.3.1.3) 201.1908 191.7447 T
+F3 F
+(TOPS FlashCard) 265.5029 191.7447 T
+F3 F
+(2-14) 582.2992 191.7447 T
+F3 F
+(2.3.1.4) 201.1908 175.0712 T
+F3 F
+(TOPS NetPrint) 265.5029 175.0712 T
+F3 F
+(2-14) 582.2992 175.0712 T
+F3 F
+(2.3.1.5) 201.1908 158.3977 T
+F3 F
+(TOPS Terminal) 265.5029 158.3977 T
+F3 F
+(2-15) 582.2992 158.3977 T
+F3 F
+(2.3.1.6) 201.1908 141.7242 T
+F3 F
+(TOPS Repeater) 265.5029 141.7242 T
+F3 F
+(2-15) 582.2992 141.7242 T
+F3 F
+(2.3.1.7) 201.1908 125.0507 T
+F3 F
+(TOPS TeleConnector) 265.5029 125.0507 T
+F3 F
+(2-15) 582.2992 125.0507 T
+F3 F
+(2.3.2) 147.5975 108.3772 T
+F3 F
+(PC-NFS) 201.1908 108.3772 T
+F3 F
+(2-15) 582.2992 108.3772 T
+F3 F
+(2.4) 94.0041 91.7037 T
+F3 F
+(Future Directions) 147.5975 91.7037 T
+F3 F
+(2-16) 582.2992 91.7037 T
+F3 F
+(iii) 51.1294 40.4923 T
+2 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Bold Times-Roman 
+%%PageBoundingBox: 51 40 608 840 
+
+%%Page: 3 3 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+3 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Bold 16.6737 DF
+(Contents \() 51.1294 844.3928 T
+/F2 /Times-BoldItalic 16.6737 DF
+(continued) 124.7548 844.3928 T
+F1 F
+(\)) 193.3186 844.3928 T
+F1 F
+(Chapter 3) 51.1294 811.0458 T
+F1 F
+(Programming Languages) 147.5975 811.0458 T
+/F3 /Times-Roman 14.2917 DF
+(3-1) 589.445 811.0458 T
+F3 F
+(3.1) 94.0041 791.9904 T
+F3 F
+(Overview) 147.5975 791.9904 T
+F3 F
+(3-1) 589.445 791.9904 T
+F3 F
+(3.2) 94.0041 775.3169 T
+F3 F
+(C) 147.5975 775.3169 T
+F3 F
+(3-3) 589.445 775.3169 T
+F3 F
+(3.3) 94.0041 758.6434 T
+F3 F
+(FORTRAN) 147.5975 758.6434 T
+F3 F
+(3-3) 589.445 758.6434 T
+F3 F
+(3.4) 94.0041 741.9699 T
+F3 F
+(Pascal) 147.5975 741.9699 T
+F3 F
+(3-4) 589.445 741.9699 T
+F3 F
+(3.5) 94.0041 725.2964 T
+F3 F
+(Modula-2) 147.5975 725.2964 T
+F3 F
+(3-5) 589.445 725.2964 T
+F3 F
+(3.6) 94.0041 708.6229 T
+F3 F
+(Assembly Languages) 147.5975 708.6229 T
+F3 F
+(3-6) 589.445 708.6229 T
+F3 F
+(3.7) 94.0041 691.9494 T
+F3 F
+(Shell Programming) 147.5975 691.9494 T
+F3 F
+(3-6) 589.445 691.9494 T
+F3 F
+(3.8) 94.0041 675.276 T
+F3 F
+(Cross-Compilers) 147.5975 675.276 T
+F3 F
+(3-7) 589.445 675.276 T
+F3 F
+(3.9) 94.0041 658.6025 T
+F3 F
+(Calling across Languages) 147.5975 658.6025 T
+F3 F
+(3-7) 589.445 658.6025 T
+F3 F
+(3.10) 94.0041 641.929 T
+F3 F
+(Common Lisp) 147.5975 641.929 T
+F3 F
+(3-9) 589.445 641.929 T
+F3 F
+(3.10.1) 147.5975 625.2555 T
+F3 F
+(Symbolic Programming Environment) 201.1908 625.2555 T
+F3 F
+(3-10) 582.2992 625.2555 T
+F3 F
+(3.11) 94.0041 608.582 T
+F3 F
+(Ada) 147.5975 608.582 T
+F3 F
+(3-11) 582.2992 608.582 T
+F3 F
+(3.11.1) 147.5975 591.9085 T
+F3 F
+(Ada Programming Support Environment \(ASPE\)) 201.1908 591.9085 T
+F3 F
+(3-12) 582.2992 591.9085 T
+F3 F
+(3.12) 94.0041 575.235 T
+F3 F
+(Future Directions) 147.5975 575.235 T
+F3 F
+(3-13) 582.2992 575.235 T
+F1 F
+(Chapter 4) 51.1294 545.4609 T
+F1 F
+(Software Development Tools) 147.5975 545.4609 T
+F3 F
+(4-1) 589.445 545.4609 T
+F3 F
+(4.1) 94.0041 526.4055 T
+F3 F
+(Programming Environment Support Tools) 147.5975 526.4055 T
+F3 F
+(4-1) 589.445 526.4055 T
+F3 F
+(4.1.1) 147.5975 509.732 T
+F3 F
+(Organizing a Programming Environment) 201.1908 509.732 T
+F3 F
+(4-1) 589.445 509.732 T
+F3 F
+(4.1.2) 147.5975 493.0585 T
+F3 F
+(Editing Code) 201.1908 493.0585 T
+F3 F
+(4-1) 589.445 493.0585 T
+F3 F
+(4.1.3) 147.5975 476.385 T
+F3 F
+(Organizing and Storing Code with SCCS) 201.1908 476.385 T
+F3 F
+(4-1) 589.445 476.385 T
+F3 F
+(4.1.4) 147.5975 459.7115 T
+F3 F
+(make: Keeping Files Up to Date) 201.1908 459.7115 T
+F3 F
+(4-2) 589.445 459.7115 T
+F3 F
+(4.1.5) 147.5975 443.038 T
+F3 F
+(Debugging Code) 201.1908 443.038 T
+F3 F
+(4-2) 589.445 443.038 T
+F3 F
+(4.1.6) 147.5975 426.3645 T
+F3 F
+(Performance Analysis Utilities) 201.1908 426.3645 T
+F3 F
+(4-3) 589.445 426.3645 T
+F3 F
+(4.1.7) 147.5975 409.691 T
+F3 F
+(Source-Code Control within NFS) 201.1908 409.691 T
+F3 F
+(4-3) 589.445 409.691 T
+F3 F
+(4.2) 94.0041 393.0175 T
+F3 F
+(Network Software Environment \(NSE\)) 147.5975 393.0175 T
+F3 F
+(4-4) 589.445 393.0175 T
+F3 F
+(4.3) 94.0041 376.3441 T
+F3 F
+(SunTrac Project Management System) 147.5975 376.3441 T
+F3 F
+( 4-5) 585.8721 376.3441 T
+F1 F
+(Chapter 5) 51.1294 346.57 T
+F1 F
+(Window Systems on Sun Workstations) 147.5975 346.57 T
+F3 F
+(5-1) 589.445 346.57 T
+F3 F
+(5.1) 94.0041 327.5145 T
+F3 F
+(Window System Architecture Primer) 147.5975 327.5145 T
+F3 F
+(5-1) 589.445 327.5145 T
+F3 F
+(5.2) 94.0041 310.841 T
+F3 F
+(User Interfaces) 147.5975 310.841 T
+F3 F
+(5-3) 589.445 310.841 T
+F3 F
+(5.2.1) 147.5975 294.1676 T
+F3 F
+(SunView User Interface) 201.1908 294.1676 T
+F3 F
+(5-3) 589.445 294.1676 T
+F3 F
+(5.2.2) 147.5975 277.4941 T
+F3 F
+(OPEN LOOK User Interface) 201.1908 277.4941 T
+F3 F
+(5-3) 589.445 277.4941 T
+F3 F
+(5.3) 94.0041 260.8206 T
+F3 F
+(Toolkits) 147.5975 260.8206 T
+F3 F
+(5-4) 589.445 260.8206 T
+F3 F
+(5.3.1) 147.5975 244.1471 T
+F3 F
+(SunView Toolkit) 201.1908 244.1471 T
+F3 F
+(5-5) 589.445 244.1471 T
+F3 F
+(5.3.2) 147.5975 227.4736 T
+F3 F
+(View2 Toolkit) 201.1908 227.4736 T
+F3 F
+(5-6) 589.445 227.4736 T
+F3 F
+(5.3.3) 147.5975 210.8001 T
+F3 F
+(NDE Toolkit \(NeWS Development Environment\)) 201.1908 210.8001 T
+F3 F
+(5-6) 589.445 210.8001 T
+F3 F
+(5.3.4) 147.5975 194.1266 T
+F3 F
+(NeWS Lite Toolkit and CPS) 201.1908 194.1266 T
+F3 F
+(5-7) 589.445 194.1266 T
+F3 F
+(5.3.5) 147.5975 177.4531 T
+F3 F
+(X11 Toolkits) 201.1908 177.4531 T
+F3 F
+(5-8) 589.445 177.4531 T
+F3 F
+(5.4) 94.0041 160.7796 T
+F3 F
+(Base Window Systems) 147.5975 160.7796 T
+F3 F
+(5-8) 589.445 160.7796 T
+F3 F
+(5.4.1) 147.5975 144.1061 T
+F3 F
+(SunWindows) 201.1908 144.1061 T
+F3 F
+(5-8) 589.445 144.1061 T
+F3 F
+(5.4.2) 147.5975 127.4326 T
+F3 F
+(X11/NeWS) 201.1908 127.4326 T
+F3 F
+(5-9) 589.445 127.4326 T
+F3 F
+(5.4.2.1) 201.1908 110.7591 T
+F3 F
+(NeWS \(Network extensible Window System\)) 265.5029 110.7591 T
+F3 F
+(5-10) 582.2992 110.7591 T
+F3 F
+(5.4.2.2) 201.1908 94.0856 T
+F3 F
+(X11) 265.5029 94.0856 T
+F3 F
+(5-11) 582.2992 94.0856 T
+F3 F
+(iv) 598.9727 41.6832 T
+3 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Bold Times-BoldItalic Times-Roman 
+%%PageBoundingBox: 51 41 610 844 
+
+%%Page: 4 4 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+4 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Bold 16.6737 DF
+(Contents \() 51.1294 844.3928 T
+/F2 /Times-BoldItalic 16.6737 DF
+(continued) 124.7548 844.3928 T
+F1 F
+(\)) 193.3186 844.3928 T
+/F3 /Times-Roman 14.2917 DF
+(5.5) 94.0041 807.4729 T
+F3 F
+(Product Transition) 147.5975 807.4729 T
+F3 F
+(5-12) 582.2992 807.4729 T
+F3 F
+(5.5.1) 147.5975 790.7994 T
+F3 F
+(Binary Compatibility) 201.1908 790.7994 T
+F3 F
+(5-12) 582.2992 790.7994 T
+F3 F
+(5.5.2) 147.5975 774.1259 T
+F3 F
+(SunView to View2 Migration) 201.1908 774.1259 T
+F3 F
+(5-12) 582.2992 774.1259 T
+F1 F
+(Chapter 6) 51.1294 744.3519 T
+F1 F
+(Graphics on Sun Workstations) 147.5975 744.3519 T
+F3 F
+(6-1) 589.445 744.3519 T
+F3 F
+(6.1) 94.0041 725.2964 T
+F3 F
+(Portability Issues) 147.5975 725.2964 T
+F3 F
+(6-1) 589.445 725.2964 T
+F3 F
+(6.2) 94.0041 708.6229 T
+F3 F
+(Graphics Standards) 147.5975 708.6229 T
+F3 F
+(6-4) 589.445 708.6229 T
+F3 F
+(6.2.1) 147.5975 691.9494 T
+F3 F
+(SunCore) 201.1908 691.9494 T
+F3 F
+(6-4) 589.445 691.9494 T
+F3 F
+(6.2.2) 147.5975 675.276 T
+F3 F
+(SunCGI) 201.1908 675.276 T
+F3 F
+(6-5) 589.445 675.276 T
+F3 F
+(6.2.3) 147.5975 658.6025 T
+F3 F
+(SunGKS) 201.1908 658.6025 T
+F3 F
+(6-6) 589.445 658.6025 T
+F3 F
+(6.2.4) 147.5975 641.929 T
+F3 F
+(SunPHIGS) 201.1908 641.929 T
+F3 F
+(6-6) 589.445 641.929 T
+F3 F
+(6.2.5) 147.5975 625.2555 T
+F3 F
+(PostScript Language) 201.1908 625.2555 T
+F3 F
+(6-7) 589.445 625.2555 T
+F3 F
+(6.3) 94.0041 608.582 T
+F3 F
+(Graphics Software Interfaces) 147.5975 608.582 T
+F3 F
+(6-9) 589.445 608.582 T
+F3 F
+(6.3.1) 147.5975 591.9085 T
+F3 F
+(Pixrect/Pixwin) 201.1908 591.9085 T
+F3 F
+(6-9) 589.445 591.9085 T
+F3 F
+(6.3.2) 147.5975 575.235 T
+F3 F
+(Graphics Processor Software Interface \(GPSI\)) 201.1908 575.235 T
+F3 F
+(6-10) 582.2992 575.235 T
+F3 F
+(6.3.3) 147.5975 558.5615 T
+F3 F
+(CG8: 24-bit frame buffer) 201.1908 558.5615 T
+F3 F
+(6-11) 582.2992 558.5615 T
+F3 F
+(6.3.4) 147.5975 541.888 T
+F3 F
+(TAAC-1) 201.1908 541.888 T
+F3 F
+(6-12) 582.2992 541.888 T
+F3 F
+(6.4) 94.0041 525.2145 T
+F3 F
+(Future Directions) 147.5975 525.2145 T
+F3 F
+(6-14) 582.2992 525.2145 T
+F1 F
+(Chapter 7) 51.1294 495.4404 T
+F1 F
+(Sun Computer Architecture) 147.5975 495.4404 T
+F3 F
+(7-1) 589.445 495.4404 T
+F3 F
+(7.1) 94.0041 476.385 T
+F3 F
+(Overview) 147.5975 476.385 T
+F3 F
+(7-1) 589.445 476.385 T
+F3 F
+(7.2) 94.0041 459.7115 T
+F3 F
+(CPU/MMU/FPP Overview) 147.5975 459.7115 T
+F3 F
+(7-2) 589.445 459.7115 T
+F3 F
+(7.2.1) 147.5975 443.038 T
+F3 F
+(Motorola 680X0) 201.1908 443.038 T
+F3 F
+(7-2) 589.445 443.038 T
+F3 F
+(7.2.2) 147.5975 426.3645 T
+F3 F
+(SPARC \(Scalable Processor ARChitecture\)) 201.1908 426.3645 T
+F3 F
+(7-2) 589.445 426.3645 T
+F3 F
+(7.2.3) 147.5975 409.691 T
+F3 F
+(Intel 80386) 201.1908 409.691 T
+F3 F
+(7-3) 589.445 409.691 T
+F3 F
+(7.2.4) 147.5975 393.0175 T
+F3 F
+(Floating Point Accelerator \(FPA\)) 201.1908 393.0175 T
+F3 F
+(7-3) 589.445 393.0175 T
+F3 F
+(7.3) 94.0041 376.3441 T
+F3 F
+(Byte Ordering in a Heterogeneous Environment) 147.5975 376.3441 T
+F3 F
+(7-4) 589.445 376.3441 T
+F3 F
+(7.4) 94.0041 359.6706 T
+F3 F
+(Bus Architectures) 147.5975 359.6706 T
+F3 F
+(7-4) 589.445 359.6706 T
+F3 F
+(7.4.1) 147.5975 342.9971 T
+F3 F
+(VMEbus) 201.1908 342.9971 T
+F3 F
+(7-4) 589.445 342.9971 T
+F3 F
+(7.4.2) 147.5975 326.3236 T
+F3 F
+(Multibus) 201.1908 326.3236 T
+F3 F
+(7-5) 589.445 326.3236 T
+F3 F
+(7.4.3) 147.5975 309.6501 T
+F3 F
+(VME to Multibus Adapter) 201.1908 309.6501 T
+F3 F
+(7-5) 589.445 309.6501 T
+F3 F
+(7.4.4) 147.5975 292.9766 T
+F3 F
+(AT Bus) 201.1908 292.9766 T
+F3 F
+(7-5) 589.445 292.9766 T
+F3 F
+(7.4.5) 147.5975 276.3031 T
+F3 F
+(SCSI) 201.1908 276.3031 T
+F3 F
+(7-5) 589.445 276.3031 T
+F3 F
+(7.5) 94.0041 259.6296 T
+F3 F
+(UNIX Device Drivers) 147.5975 259.6296 T
+F3 F
+(7-6) 589.445 259.6296 T
+F3 F
+(7.5.1) 147.5975 242.9561 T
+F3 F
+(Porting Device Drivers) 201.1908 242.9561 T
+F3 F
+(7-6) 589.445 242.9561 T
+F3 F
+(7.6) 94.0041 226.2826 T
+F3 F
+(Sun Memory Cache) 147.5975 226.2826 T
+F3 F
+(7-6) 589.445 226.2826 T
+F3 F
+(7.7) 94.0041 209.6091 T
+F3 F
+(Future Directions) 147.5975 209.6091 T
+F3 F
+(7-6) 589.445 209.6091 T
+F1 F
+(Chapter 8) 51.1294 179.835 T
+F1 F
+(Migration between SunOS Releases) 147.5975 179.835 T
+F3 F
+(8-1) 589.445 179.835 T
+F3 F
+(8.1) 94.0041 160.7796 T
+F3 F
+(SunOS Release Overview) 147.5975 160.7796 T
+F3 F
+(8-1) 589.445 160.7796 T
+F3 F
+(8.2) 94.0041 144.1061 T
+F3 F
+(SunOS 4.0) 147.5975 144.1061 T
+F3 F
+(8-1) 589.445 144.1061 T
+F3 F
+(8.2.1) 147.5975 127.4326 T
+F3 F
+(SunOS 4.X) 201.1908 127.4326 T
+F3 F
+(8-2) 589.445 127.4326 T
+F3 F
+(8.3) 94.0041 110.7591 T
+F3 F
+(The Sun and AT&T Joint UNIX Implementation) 147.5975 110.7591 T
+F3 F
+(8-2) 589.445 110.7591 T
+F3 F
+(8.4) 94.0041 94.0856 T
+F3 F
+(Porting from SunOS 3.X to SunOS 4.0) 147.5975 94.0856 T
+F3 F
+(8-3) 589.445 94.0856 T
+F3 F
+(v) 51.1294 40.4923 T
+4 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Bold Times-BoldItalic Times-Roman 
+%%PageBoundingBox: 51 40 608 844 
+
+%%Page: 5 5 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+5 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(8.5) 94.0041 846.7747 T
+F1 F
+(Suggestions for Future Releases beyond SunOS 4.0) 147.5975 846.7747 T
+F1 F
+(8-4) 589.445 846.7747 T
+F1 F
+(8.6) 94.0041 830.1012 T
+F1 F
+(Migrating from SunOS 3.X to SunOS System V Default Release) 147.5975 830.1012 T
+F1 F
+(8-4) 589.445 830.1012 T
+F1 F
+(8.7) 94.0041 813.4277 T
+F1 F
+(Migrating from SunOS 4.0 to SunOS System V Default Release) 147.5975 813.4277 T
+F1 F
+(8-4) 589.445 813.4277 T
+F1 F
+(8.8) 94.0041 796.7543 T
+F1 F
+(Compilation, Makefile, and Build-Related Issues) 147.5975 796.7543 T
+F1 F
+(8-5) 589.445 796.7543 T
+F1 F
+(8.8.1) 147.5975 780.0808 T
+F1 F
+(Other Changes) 201.1908 780.0808 T
+F1 F
+(8-5) 589.445 780.0808 T
+/F2 /Times-Bold 16.6737 DF
+(Chapter 9) 51.1294 750.3067 T
+F2 F
+(Market Porting Scenarios) 147.5975 750.3067 T
+F1 F
+(9-1) 589.445 750.3067 T
+F1 F
+(9.1) 94.0041 731.2513 T
+F1 F
+(Electronic Design and Automation \(EDA\)) 147.5975 731.2513 T
+F1 F
+(9-1) 589.445 731.2513 T
+F1 F
+(9.2) 94.0041 714.5778 T
+F1 F
+(Mechanical CAD \(MCAD\)) 147.5975 714.5778 T
+F1 F
+(9-2) 589.445 714.5778 T
+F1 F
+(9.3) 94.0041 697.9043 T
+F1 F
+(Computer Integrated Manufacturing \(CIM\)) 147.5975 697.9043 T
+F1 F
+(9-3) 589.445 697.9043 T
+F1 F
+(9.4) 94.0041 681.2308 T
+F1 F
+(Earth Resources) 147.5975 681.2308 T
+F1 F
+(9-3) 589.445 681.2308 T
+F1 F
+(9.5) 94.0041 664.5573 T
+F1 F
+(Graphics Information Systems \(GIS\) and Mapping) 147.5975 664.5573 T
+F1 F
+(9-4) 589.445 664.5573 T
+F1 F
+(9.6) 94.0041 647.8838 T
+F1 F
+(Finance) 147.5975 647.8838 T
+F1 F
+(9-5) 589.445 647.8838 T
+F1 F
+(9.7) 94.0041 631.2103 T
+F1 F
+(Add-On Hardware/Input and Output Peripherals) 147.5975 631.2103 T
+F1 F
+(9-8) 589.445 631.2103 T
+F1 F
+(9.8) 94.0041 614.5368 T
+F1 F
+(Graphics and Imaging) 147.5975 614.5368 T
+F1 F
+(9-9) 589.445 614.5368 T
+F1 F
+(9.9) 94.0041 597.8633 T
+F1 F
+(Office Automation) 147.5975 597.8633 T
+F1 F
+(9-8) 589.445 597.8633 T
+F1 F
+(9.10) 94.0041 581.1898 T
+F1 F
+(CASE) 147.5975 581.1898 T
+F1 F
+(9-10) 582.2992 581.1898 T
+F1 F
+(9.11) 94.0041 564.5163 T
+F1 F
+(Artificial Intelligence) 147.5975 564.5163 T
+F1 F
+(9-11) 582.2992 564.5163 T
+F2 F
+(Appendix A) 51.1294 534.7422 T
+F2 F
+(Sample Programs) 147.5975 534.7422 T
+F1 F
+(A-1) 586.2815 534.7422 T
+F1 F
+(A.1) 94.0041 515.6868 T
+F1 F
+(Overview) 147.5975 515.6868 T
+F1 F
+(A-1) 586.2815 515.6868 T
+F1 F
+(A.2) 94.0041 499.0133 T
+F1 F
+(C) 147.5975 499.0133 T
+F1 F
+(A-1) 586.2815 499.0133 T
+F1 F
+(A.3) 94.0041 482.3398 T
+F1 F
+(FORTRAN) 147.5975 482.3398 T
+F1 F
+(A-2) 586.2815 482.3398 T
+F1 F
+(A.4) 94.0041 465.6663 T
+F1 F
+(Pascal) 147.5975 465.6663 T
+F1 F
+(A-3) 586.2815 465.6663 T
+F1 F
+(A.5) 94.0041 448.9928 T
+F1 F
+(Modula-2) 147.5975 448.9928 T
+F1 F
+(A-3) 586.2815 448.9928 T
+F1 F
+(A.6) 94.0041 432.3194 T
+F1 F
+(Assembly Languages) 147.5975 432.3194 T
+F1 F
+(A-4) 586.2815 432.3194 T
+F1 F
+(A.6.1) 147.5975 415.6459 T
+F1 F
+(Motorola  68020; Pascal Calls Assembly ) 201.1908 415.6459 T
+F1 F
+(A-4) 586.2815 415.6459 T
+F1 F
+(A.6.2) 147.5975 398.9724 T
+F1 F
+(Intel 80386;  C Calls Assembly) 201.1908 398.9724 T
+F1 F
+(A-5) 586.2815 398.9724 T
+F1 F
+(A.6.3) 147.5975 382.2989 T
+F1 F
+(SPARC; FORTRAN Calls Assembly) 201.1908 382.2989 T
+F1 F
+(A-5) 586.2815 382.2989 T
+F1 F
+(A.7) 94.0041 365.6254 T
+F1 F
+(Sockets) 147.5975 365.6254 T
+F1 F
+(A-6) 586.2815 365.6254 T
+F1 F
+(A.8) 94.0041 348.9519 T
+F1 F
+(Remote Procedure Calls \(RPC\)) 147.5975 348.9519 T
+F1 F
+(A-8) 586.2815 348.9519 T
+F1 F
+(A.9) 94.0041 332.2784 T
+F1 F
+(External Data Representation \(XDR\)) 147.5975 332.2784 T
+F1 F
+(A-11) 579.1357 332.2784 T
+F1 F
+(A.10) 94.0041 315.6049 T
+F1 F
+(Lisp) 147.5975 315.6049 T
+F1 F
+(A-14) 579.1357 315.6049 T
+F1 F
+(A.11) 94.0041 298.9314 T
+F1 F
+(SunView) 147.5975 298.9314 T
+F1 F
+(A-14) 579.1357 298.9314 T
+F1 F
+(A.12) 94.0041 282.2579 T
+F1 F
+(NeWS) 147.5975 282.2579 T
+F1 F
+(A-15) 579.1357 282.2579 T
+F1 F
+(A.13) 94.0041 265.5844 T
+F1 F
+(SunCore) 147.5975 265.5844 T
+F1 F
+(A-16) 579.1357 265.5844 T
+F1 F
+(A.14) 94.0041 248.9109 T
+F1 F
+(SunCGI) 147.5975 248.9109 T
+F1 F
+(A-17) 579.1357 248.9109 T
+F1 F
+(A.15) 94.0041 232.2374 T
+F1 F
+(SunGKS) 147.5975 232.2374 T
+F1 F
+(A-19) 579.1357 232.2374 T
+F1 F
+(A.16) 94.0041 215.5639 T
+F1 F
+(SunPHIGS) 147.5975 215.5639 T
+F1 F
+(A-21) 579.1357 215.5639 T
+F2 F
+(Appendix B) 51.1294 185.7899 T
+F2 F
+(SunOS 4.0 Installation Checklist) 147.5975 185.7899 T
+F1 F
+(B-1) 587.0631 185.7899 T
+F1 F
+(B.1) 94.0041 166.7344 T
+F1 F
+(Pre-Installation) 147.5975 166.7344 T
+F1 F
+(B-2) 587.0631 166.7344 T
+F1 F
+(B.2) 94.0041 150.0609 T
+F1 F
+(Post-Installation) 147.5975 150.0609 T
+F1 F
+(B-4) 587.0631 150.0609 T
+F1 F
+(vi) 600.1637 40.4923 T
+5 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Times-Bold 
+%%PageBoundingBox: 51 40 611 846 
+
+%%Page: 6 6 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+6 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Bold 16.6737 DF
+(Contents \() 51.1294 844.3928 T
+/F2 /Times-BoldItalic 16.6737 DF
+(continued) 124.7548 844.3928 T
+F1 F
+(\)) 193.3186 844.3928 T
+F1 F
+(Appendix C) 51.1294 811.0458 T
+F1 F
+(Sun Documentation) 147.5975 811.0458 T
+/F3 /Times-Roman 14.2917 DF
+(C-1) 587.0631 811.0458 T
+F3 F
+(C.1) 94.0041 791.9904 T
+F3 F
+(Software Manual Sets) 147.5975 791.9904 T
+F3 F
+(C-1) 587.0631 791.9904 T
+F3 F
+(C.2) 94.0041 775.3169 T
+F3 F
+(Software a la carte Manuals) 147.5975 775.3169 T
+F3 F
+(C-2) 587.0631 775.3169 T
+F3 F
+(C.3) 94.0041 758.6434 T
+F3 F
+(Hardware a la carte Manuals) 147.5975 758.6434 T
+F3 F
+(C-9) 587.0631 758.6434 T
+F1 F
+(Figures) 51.1294 728.8693 T
+F3 F
+(Figure 1-1) 94.0041 707.432 T
+F3 F
+(Converging UNIX System Standards) 179.7535 707.432 T
+F3 F
+(1-1) 589.445 707.432 T
+F3 F
+(Figure 1-2) 94.0041 690.7585 T
+F3 F
+(SunOS - Open Systems) 179.7535 690.7585 T
+F3 F
+(1-2) 589.445 690.7585 T
+F3 F
+(Figure 1-3) 94.0041 674.085 T
+F3 F
+(SunOS Future Directions) 179.7535 674.085 T
+F3 F
+(1-4) 589.445 674.085 T
+F3 F
+(Figure 2-1) 94.0041 657.4115 T
+F3 F
+(Open Systems Network) 179.7535 657.4115 T
+F3 F
+(2-1) 589.445 657.4115 T
+F3 F
+(Figure 2-2) 94.0041 640.738 T
+F3 F
+(Open Network Computing \(ONC\) Product Family) 179.7535 640.738 T
+F3 F
+(2-2) 589.445 640.738 T
+F3 F
+(Figure 2-3) 94.0041 624.0645 T
+F3 F
+(IPC and Driver Support  in System V Release 4.0) 179.7535 624.0645 T
+F3 F
+(2-6) 589.445 624.0645 T
+F3 F
+(Figure 3-1) 94.0041 607.391 T
+F3 F
+(Compiler Flow for Sun Languages) 179.7535 607.391 T
+F3 F
+(3-2) 589.445 607.391 T
+F3 F
+(Figure 3-2) 94.0041 590.7175 T
+F3 F
+(Cross-Compilers Supported by Sun) 179.7535 590.7175 T
+F3 F
+(3-7) 589.445 590.7175 T
+F3 F
+(Figure 3-3) 94.0041 574.044 T
+F3 F
+(Sun\325s Interlanguage Calling Sequence) 179.7535 574.044 T
+F3 F
+(3-8) 589.445 574.044 T
+F3 F
+(Figure 5-1) 94.0041 557.3705 T
+F3 F
+(Window Systems Architecture) 179.7535 557.3705 T
+F3 F
+(5-1) 589.445 557.3705 T
+F3 F
+(Figure 5-2) 94.0041 540.6971 T
+F3 F
+(Current Window Architecture) 179.7535 540.6971 T
+F3 F
+(5-2) 589.445 540.6971 T
+F3 F
+(Figure 5-3) 94.0041 524.0236 T
+F3 F
+(Future Window Architecture) 179.7535 524.0236 T
+F3 F
+(5-3) 589.445 524.0236 T
+F3 F
+(Figure 5-4) 94.0041 507.3501 T
+F3 F
+(The OPEN LOOK User Interface) 179.7535 507.3501 T
+F3 F
+(5-4) 589.445 507.3501 T
+F3 F
+(Figure 5-5) 94.0041 490.6766 T
+F3 F
+(NDE Toolkit Layers) 179.7535 490.6766 T
+F3 F
+(5-7) 589.445 490.6766 T
+F3 F
+(Figure 5-6) 94.0041 474.0031 T
+F3 F
+(X11/NeWS Server Structure) 179.7535 474.0031 T
+F3 F
+(5-9) 589.445 474.0031 T
+F3 F
+(Figure 5-7) 94.0041 457.3296 T
+F3 F
+(Comparing X11 and NeWS at a Glance) 179.7535 457.3296 T
+F3 F
+(5-10) 582.2992 457.3296 T
+F3 F
+(Figure 6-1) 94.0041 440.6561 T
+F3 F
+(Graphics Software Interfaces and Standards) 179.7535 440.6561 T
+F3 F
+(6-1) 589.445 440.6561 T
+F3 F
+(Figure 6-2) 94.0041 423.9826 T
+F3 F
+(Interaction between Sun\325s Graphics Software and Hardware) 179.7535 423.9826 T
+F3 F
+(6-2) 589.445 423.9826 T
+F3 F
+(Figure 6-3) 94.0041 407.3091 T
+F3 F
+(Standard Graphics Software Libraries for SunOS) 179.7535 407.3091 T
+F3 F
+(6-9) 589.445 407.3091 T
+F3 F
+(Figure 6-4) 94.0041 390.6356 T
+F3 F
+(Sun and TAAC-1 Modules) 179.7535 390.6356 T
+F3 F
+(6-12) 582.2992 390.6356 T
+F3 F
+(Figure 6-5) 94.0041 373.9621 T
+F3 F
+(TAAC-1 Software Use) 179.7535 373.9621 T
+F3 F
+(6-13) 582.2992 373.9621 T
+F3 F
+(Figure 6-6) 94.0041 357.2886 T
+F3 F
+(Graphics Software Interfaces) 179.7535 357.2886 T
+F3 F
+(6-14) 582.2992 357.2886 T
+F3 F
+(Figure 7-1) 94.0041 340.6151 T
+F3 F
+(Sun Hardware Architecture) 179.7535 340.6151 T
+F3 F
+(7-1) 589.445 340.6151 T
+F3 F
+(Figure 7-2) 94.0041 323.9417 T
+F3 F
+(Sun  Product Family) 179.7535 323.9417 T
+F3 F
+(7-1) 589.445 323.9417 T
+F3 F
+(Figure 8-1) 94.0041 307.2682 T
+F3 F
+(SunOS 4.0 Features) 179.7535 307.2682 T
+F3 F
+(8-2) 589.445 307.2682 T
+F3 F
+(Figure 8-2) 94.0041 290.5947 T
+F3 F
+(UNIX System V Release 4.0) 179.7535 290.5947 T
+F3 F
+(8-3) 589.445 290.5947 T
+F3 F
+(Figure 9-1) 94.0041 273.9212 T
+F3 F
+(Financial Application Example) 179.7535 273.9212 T
+F3 F
+(9-6) 589.445 273.9212 T
+F3 F
+(Figure 9-2) 94.0041 257.2477 T
+F3 F
+(Typical Trading Floor Solution) 179.7535 257.2477 T
+F3 F
+(9-7) 589.445 257.2477 T
+F3 F
+(Figure B-1) 94.0041 240.5742 T
+F3 F
+(Supported Configurations) 179.7535 240.5742 T
+F3 F
+(B-1) 587.0631 240.5742 T
+F3 F
+(Figure B-2) 94.0041 223.9007 T
+F3 F
+(Partitions for Standalone and Server Installation) 179.7535 223.9007 T
+F3 F
+(B-3) 587.0631 223.9007 T
+F3 F
+(Figure B-3) 94.0041 207.2272 T
+F3 F
+(SunOS 4.0  Pre-Installation Checklist) 179.7535 207.2272 T
+F3 F
+(B-4) 587.0631 207.2272 T
+F3 F
+(Figure B-4) 94.0041 190.5537 T
+F3 F
+(SunOS 4.0  Post-Installation Checklist) 179.7535 190.5537 T
+F3 F
+(B-6 ) 587.0631 190.5537 T
+F3 F
+(vii) 52.3204 40.4923 T
+6 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Bold Times-BoldItalic Times-Roman 
+%%PageBoundingBox: 51 40 612 844 
+
+%%Page: 7 7 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+7 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(viii) 593.0179 40.4923 T
+7 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman 
+%%PageBoundingBox: 593 40 612 40 
+
+%%Page: 8 8 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+8 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(ix) 52.3204 40.4923 T
+8 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman 
+%%PageBoundingBox: 52 40 63 40 
+%%Trailer
+end %PROLOGUE
+%%Pages: 8 
+%%BoundingBox: 51 40 612 846 
+%%DocumentFonts: Times-Roman Times-BoldItalic Times-Bold 
+%%EOF

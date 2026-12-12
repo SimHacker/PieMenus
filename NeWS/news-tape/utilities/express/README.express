@@ -1,0 +1,77 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%          EXPRESS v1.0
+%
+%     Date: October 18, 1989
+%     Author:
+%             David G. Zawada
+%             EAIS-VIS
+%             Argonne National Laboratory
+%             zawada@athens.ees.anl.gov
+%
+%     Technical Advisors:
+%             Peter A. Korp
+%             EAIS-VIS
+%             Argonne National Laboratory
+%             korp@athens.ees.anl.gov
+%
+%             David C. Mak
+%             EAIS-VIS
+%             Argonne National Laboratory
+%             mak@athens.ees.anl.gov
+%
+%
+%      Accompanying files:
+%             -> ScrollDataItem.ps
+%             -> me.ras
+%
+%	EXPRESS is a quick launch facility which displays
+%	a list of user-specified applications in a menu with
+%	a touch of the designated HotKey.
+%
+%	IMPORTANT !!!
+%	Before running EXPRESS, the environment variable
+%	EXPRESS_HOME must be set to the path specifying the
+%	location of the files me.ras and ScrollDataItem.ps.
+%	To run EXPRESS, simply type 'psh express.ps'.  However,
+%	I strongly recommend that you add an item to your NeWS
+%	rootmenu to perform this task.  A line, similar to the
+%	following, in your user.ps file will acheive this goal:
+%
+%		0 (Activate Express)
+%		{ (psh "path to express"/express.ps) forkunix }
+%		/insertitem rootmenu send
+%
+%	Now, EXPRESS can be launched from a menu selection,
+%	which I prefer since my typing skills are minimal.
+%	Also, EXPRESS is only a mouse click away.
+%
+%	After launching EXPRESS for the first time, the 'RIGHT'
+%	key is set as the HotKey and the EXPRESS menu contains
+%	the following items:
+%
+%		Terminal		<- Sun psterm window
+%		Cancel			<- no action
+%		About Express		<- EXPRESS credits
+%		Configure Express	<- Allows customization
+%		Disable Express		<- Deactivates EXPRESS
+%
+%	These items are hardcoded and cannot be changed by
+%	EXPRESS itself.  The Configure option, however, displays
+%	a control panel which allows for the customization of
+%	the applications accessible through EXPRESS, the fonts
+%	used by EXPRESS, and the HotKey which launches EXPRESS.
+%	Currently, only the F-, L-, and R-function keys, as 
+%	well as the LEFT and RIGHT keys, may be designated as
+%	the HotKey.  Also, only the Sun3 keyboard layout is
+%	supported at present.
+%
+%	A neat feature of EXPRESS is that it can be configured
+%	to execute virtually any piece of NeWS/PostScript code.
+%	Suppose there is a file called win.ps which opens a 
+%	NeWS window.  You can tell EXPRESS how to launch this
+%	program by accessing the Application Customizer and
+%	entering "psh win.ps" in the Application to add field
+%	and setting the Application type CycleItem to NeWS.
+%	EXPRESS will simply fork off the process "psh win.ps".
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

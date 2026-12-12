@@ -1,0 +1,1132 @@
+%!PS-Adobe-2.1
+%%Title: /u/graphics/news-tape/documents/pguide/chapter7.psx
+%%Creator: Glenn Reid and still.ps (V 1.0d release 11 edit 4)
+%%BoundingBox: (atend)
+%%Pages: (atend)
+%%DocumentProcSets: Adobe_distill 0.112
+%%EndComments
+%%BeginProcSet: Adobe_distill 0.112 0
+/PROLOGUE 30 40 add dict def
+ % 30 procedure entries + room for 40 cached font dictionaries
+ PROLOGUE begin
+ /clip { } def    % causes problems. remove if "clip" is needed
+ /bdef { bind def } bind def	/ldef { load def } bdef
+ /T { moveto show } bdef	/A { moveto ashow } bdef
+ /W { moveto widthshow } bdef	/AW { moveto awidthshow } bdef
+ /f /fill ldef			/R { { rlineto } repeat } bdef
+ /r /rlineto ldef		/L { { lineto } repeat } bdef
+ /m /moveto ldef		/l { moveto lineto stroke } bdef
+ /x { 0 rlineto } bdef		/y { 0 exch rlineto } bdef
+ /X { moveto 0 rlineto stroke } bdef
+ /Y { moveto 0 exch rlineto stroke } bdef
+ /c /curveto ldef		/cp /closepath ldef
+ /s /stroke ldef		/w /setlinewidth ldef
+ /g /setgray ldef		/j /setlinejoin ldef
+ /d /setdash ldef		/F /setfont ldef
+ /C /setcmykcolor where { /setcmykcolor get }{ %ifelse
+   { %def
+     1 sub 3 { 3 index add neg dup 0 lt { pop 0 } if 3 1 roll } repeat
+     setrgbcolor
+   } bind
+ } ifelse def
+ /selectfont where { pop }{ %ifelse
+     /selectfont { exch findfont exch scalefont setfont } bdef
+ } ifelse
+ /MF { exch findfont exch makefont setfont } bdef
+ /FF /selectfont ldef
+ /DF { selectfont currentfont def } bdef
+ /BEGINPAGE { pop /pagesave save def } bdef
+ /ENDPAGE { pop pagesave restore showpage } def
+ /REMAP { %def
+   FontDirectory 2 index known { pop pop pop } { %ifelse
+     findfont dup length dict begin
+       { 1 index /FID ne {def}{pop pop} ifelse } forall
+       exch dup length 0 gt { /Encoding exch def }{ pop } ifelse
+     currentdict end definefont pop
+   } ifelse
+ } bdef
+ /RECODE { %def
+    3 -1 roll 1 index findfont /Encoding get 256 array copy exch
+    0 exch { %forall
+     dup type/nametype eq
+       { 3 {2 index} repeat put pop 1 add }{ exch pop }ifelse
+    } forall pop 3 1 roll REMAP
+ } bdef
+ end %PROLOGUE
+%%EndProcSet: Adobe_distill 0.112 0
+%%EndProlog
+%%BeginSetup
+PROLOGUE begin
+/stdvec
+[
+  /.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+  /.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+  /.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+  /.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+  /space/exclam/quotedbl/numbersign/dollar/percent/ampersand/quotesingle
+  /parenleft/parenright/asterisk/plus/comma/hyphen/period/slash
+  /zero/one/two/three/four/five/six/seven/eight/nine/colon/semicolon
+  /less/equal/greater/question/at/A/B/C/D/E/F/G/H/I/J/K/L/M/N
+  /O/P/Q/R/S/T/U/V/W/X/Y/Z/bracketleft/backslash/bracketright
+  /asciicircum/underscore/grave/a/b/c/d/e/f/g/h/i/j/k/l/m/n/o
+  /p/q/r/s/t/u/v/w/x/y/z/braceleft/bar/braceright/asciitilde/.notdef
+  /Adieresis/Aring/Ccedilla/Eacute/Ntilde/Odieresis/Udieresis
+  /aacute/agrave/acircumflex/adieresis/atilde/aring/ccedilla/eacute
+  /egrave/ecircumflex/edieresis/iacute/igrave/icircumflex/idieresis
+  /ntilde/oacute/ograve/ocircumflex/odieresis/otilde/uacute/ugrave
+  /ucircumflex/udieresis/dagger/.notdef/cent/sterling/section
+  /bullet/paragraph/germandbls/registered/copyright/trademark
+  /acute/dieresis/.notdef/AE/Oslash/.notdef/.notdef/.notdef/.notdef
+  /yen/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/ordfeminine
+  /ordmasculine/.notdef/ae/oslash/questiondown/exclamdown/logicalnot
+  /.notdef/florin/.notdef/.notdef/guillemotleft/guillemotright
+  /ellipsis/.notdef/Agrave/Atilde/Otilde/OE/oe/endash/emdash/quotedblleft
+  /quotedblright/quoteleft/quoteright/.notdef/.notdef/ydieresis
+  /Ydieresis/fraction/currency/guilsinglleft/guilsinglright/fi
+  /fl/daggerdbl/periodcentered/quotesinglbase/quotedblbase/perthousand
+  /Acircumflex/Ecircumflex/Aacute/Edieresis/Egrave/Iacute/Icircumflex
+  /Idieresis/Igrave/Oacute/Ocircumflex/.notdef/Ograve/Uacute/Ucircumflex
+  /Ugrave/dotlessi/circumflex/tilde/macron/breve/dotaccent/ring
+  /cedilla/hungarumlaut/ogonek/caron
+]def
+stdvec /CourierR /Courier REMAP
+
+%%EndSetup
+%%Page: 1 1
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+1 BEGINPAGE
+/F1 /Times-Roman 14.2917 DF
+348.1536 0 8 (Sun Microsystems Porting Guide\b7-1)51.1294 42.8742 W
+/F2 /Times-Bold 21.4376 DF
+76.8302 0 8 (Chapter 7\bSun Computer Architecture)51.1294 840.8199 W
+/F3 /Times-Bold 16.6737 DF
+149.466 0 8 (7.1\bOverview )51.1294 807.4729 W
+F1 F
+(Sun offers one powerful computer architecture with three ) 222.6282 784.8446 T
+(instruction sets. The main components of Sun\325s computer archi-) 222.6282 769.3621 T
+(tecture are the CPU, floating-point processor \(FPP\), memory ) 222.6282 753.8796 T
+(management unit \(MMU\), and peripheral bus. \(see Figure 7-1\)  ) 222.6282 738.397 T
+(Sun\325s open architecture approach extends to each component ) 222.6282 722.9145 T
+(within the Sun product line.) 222.6282 707.432 T
+1 g
+2 setlinecap
+146.4065 700.2862 m
+454.9482 x
+-229.856 y
+-454.9482 x
+eofill
+182.1354 653.8386 m
+80.9855 x
+-59.5482 y
+-80.9855 x
+eofill
+1 1 1 0 C
+1.191 w
+182.1354 653.8386 m
+80.9855 x
+-59.5482 y
+-80.9855 x
+cp s
+/F4 /Times-Roman 16.6737 DF
+(CPU) 205.9547 619.3007 T
+1 g
+296.4679 653.8386 m
+80.9855 x
+-59.5482 y
+-80.9855 x
+eofill
+1 1 1 0 C
+296.4679 653.8386 m
+80.9855 x
+-59.5482 y
+-80.9855 x
+cp s
+(MMU) 315.5234 620.4916 T
+1 g
+440.5746 612.1549 m
+154.8253 x
+-60.7392 y
+-154.8253 x
+eofill
+1 1 1 0 C
+440.5746 612.1549 m
+154.8253 x
+-60.7392 y
+-154.8253 x
+cp s
+-30.1314 293.2561 621.6905 X
+0.7979 w
+287.4685 623.7747 m
+7.0862 -2.0842 r
+-7.0862 -2.0842 r
+s
+1.1908 w
+-37.2776 414.7363 621.6905 X
+0.7978 w
+408.9496 623.7744 m
+7.0852 -2.0839 r
+-7.0852 -2.0839 r
+s
+-1.191 w
+1.5483 380.6744 621.6905 X
+-0.798 w
+386.4624 619.6063 m
+-7.0862 2.0842 r
+7.0862 2.0842 r
+s
+-1.191 w
+3.9302 266.3404 621.6905 X
+-0.798 w
+272.1284 619.6063 m
+-7.0862 2.0842 r
+7.0862 2.0842 r
+s
+1 g
+1.191 w
+440.5746 691.9494 m
+154.8253 x
+-60.7392 y
+-154.8253 x
+eofill
+1 1 1 0 C
+440.5746 691.9494 m
+154.8253 x
+-60.7392 y
+-154.8253 x
+cp s
+F4 F
+3.2513 0 32 (Main Memory) 467.9667 658.6025 W
+F4 F
+2.5963 0 32 (Peripheral Bus) 465.5848 578.8079 W
+/F5 /Times-Bold 14.2917 DF
+1.5006 0 32 (Figure 7-1.  Sun Hardware Architecture) 260.739 484.7218 W
+F3 F
+1.5006 0 32 ( ) 513.5025 484.7218 W
+-78.6036 421.5191 663.3663 Y
+1.1908 w
+-17.0313 437.3652 664.5657 X
+0.7978 w
+431.5782 666.6497 m
+7.0852 -2.0839 r
+-7.0852 -2.0839 r
+s
+1.1908 w
+-17.0313 437.3652 583.5792 X
+0.7978 w
+431.5782 585.6631 m
+7.0852 -2.0839 r
+-7.0852 -2.0839 r
+s
+-1.1909 w
+2.7393 424.7404 583.5792 X
+-0.7979 w
+430.5285 581.495 m
+-7.0862 2.0842 r
+7.0862 2.0842 r
+s
+-1.191 w
+3.9302 424.7406 664.5657 X
+-0.798 w
+430.5286 662.4815 m
+-7.0862 2.0842 r
+7.0862 2.0842 r
+s
+1 g
+1.191 w
+182.1354 576.426 m
+80.9855 x
+-59.5482 y
+-80.9855 x
+eofill
+1 1 1 0 C
+182.1354 576.426 m
+80.9855 x
+-59.5482 y
+-80.9855 x
+cp s
+F4 F
+(FPP) 209.5276 543.079 T
+14.6489 223.8224 579.6491 Y
+0.7979 w
+225.9066 585.437 m
+-2.0842 -7.0862 r
+-2.0842 7.0862 r
+s
+1.191 w
+-3.9302 223.8224 591.0823 Y
+0.7979 w
+221.7382 585.2943 m
+2.0842 7.0862 r
+2.0842 -7.0862 r
+s
+1.191 w
+-78.6036 419.1372 663.3663 Y
+F1 F
+(Sun\325s computer architecture allows virtual addressing by both ) 222.6282 454.9477 T
+F1 F
+(software and direct memory access \(DMA\) devices. The FPP ) 222.6282 439.4651 T
+F1 F
+(acts as a coprocessor and is closely coupled with the CPU. Fig-) 222.6282 423.9826 T
+F1 F
+(ure 7-2 describes how Sun\325s family relates to CPU and architec-) 222.6282 408.5001 T
+F1 F
+(ture. For a detailed description of product family configurations ) 222.6282 393.0175 T
+F1 F
+(refer to the ) 222.6282 377.535 T
+/F6 /Times-Italic 14.2917 DF
+(Sun Configuration Guide) 288.8934 377.535 T
+F1 F
+(. ) 433.4102 377.535 T
+F1 F
+(All Sun workstations have the same operating system, program ) 222.6282 176.2621 T
+F1 F
+(development tools, compilers, libraries, windowing system, and ) 222.6282 160.7796 T
+F1 F
+(other software. This means that applications developed for any ) 222.6282 145.2971 T
+F1 F
+(Sun family \(Sun-2) 222.6282 129.8146 T
+/F7 /Times-Roman 10.7188 DF
+(\252,) 328.2309 129.8146 T
+F1 F
+( Sun-3, Sun-4, and Sun386i\) are easily ) 341.4149 129.8146 T
+F1 F
+(ported to another family because the architectures are source-) 222.6282 114.332 T
+F1 F
+(code compatible. Because SunOS is a converged version of ) 222.6282 98.8495 T
+F1 F
+(4.3/4.2BSD and System V.3, many applications written in C, ) 222.6282 83.367 T
+1 g
+0 w
+49.9384 768.1711 m
+128.6241 x
+-64.312 y
+-128.6241 x
+eofill
+1 1 1 0 C
+F6 F
+(One architecture: ) 49.9384 757.4525 T
+F6 F
+(three instruction ) 49.9384 740.779 T
+F6 F
+(sets ) 49.9384 724.1055 T
+1 g
+220.2463 350.1429 m
+366.8168 x
+-146.4885 y
+-366.8168 x
+eofill
+1 1 1 0 C
+F1 F
+(Sun-2) 257.1661 298.9314 T
+F1 F
+(Sun-3) 257.1661 282.2579 T
+F1 F
+(Sun386) 257.1661 248.9109 T
+F6 F
+(i) 300.8388 248.9109 T
+F1 F
+(Sun-4) 257.1661 265.5844 T
+F1 F
+(680X0) 364.3529 298.9314 T
+F1 F
+(680X0) 364.3529 282.2579 T
+F1 F
+(SPARC) 364.3529 265.5844 T
+F1 F
+(80386) 364.3529 248.9109 T
+F4 F
+(Sun Family) 244.0655 326.3236 T
+F4 F
+(CPU) 365.5438 325.1326 T
+F4 F
+5.6451 0 32 (Bus Architecture) 441.7655 326.3236 W
+F1 F
+2.1675 0 32 (Multibus, VME, SCSI) 441.7655 298.9314 W
+F1 F
+2.37 0 32 (VME, SCSI) 441.7655 282.2579 W
+F1 F
+2.37 0 32 (VME, SCSI) 441.7655 265.5844 W
+F1 F
+0.786 0 32 (AT, SCSI) 441.7655 248.9109 W
+1.191 w
+345.3795 233.3469 319.1778 X
+-101.2319 339.3426 342.9971 Y
+-101.2319 428.6649 342.9971 Y
+F5 F
+0.2858 0 32 (Figure 7-2.   Sun Product Family ) 304.8047 211.9911 W
+233.3469 344.188 m
+346.5704 x
+-103.6138 y
+-346.5704 x
+cp s
+345.3795 233.3469 315.6049 X
+1 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Times-Bold Times-Italic 
+%%PageBoundingBox: -5 1 608 840 
+
+%%Page: 2 2 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+2 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 418.337 42.8742 T
+F1 F
+(7-2) 51.1294 42.8742 T
+F1 F
+(FORTRAN, or Pascal on other UNIX systems are also source-) 222.6282 846.7747 T
+F1 F
+(code compatible. ) 222.6282 831.2922 T
+F1 F
+(To port a SunOS or other UNIX application to any Sun worksta-) 222.6282 811.0458 T
+F1 F
+(tion, the basic procedure is to copy the source-code files to ) 222.6282 795.5633 T
+F1 F
+(the machine and recompile it. Instances of incompatibility are ) 222.6282 780.0808 T
+F1 F
+(usually related to the way the processor stores binary data. ) 222.6282 764.5982 T
+F1 F
+(Based on the experience of software developers, the porting ) 222.6282 749.1157 T
+F1 F
+(procedure generally takes a few days.) 222.6282 733.6332 T
+F1 F
+(For applications that currently run on computers that do not use ) 222.6282 713.3868 T
+F1 F
+(the UNIX operating system, you need to rewrite code to port ) 222.6282 697.9043 T
+F1 F
+(the application to SunOS.  If the application has not been writ-) 222.6282 682.4217 T
+F1 F
+(ten for SunOS, we recommend porting first to the SPARC based ) 222.6282 666.9392 T
+F1 F
+(Sun-4 family. ) 222.6282 651.4567 T
+/F2 /Times-Bold 16.6737 DF
+(7.2) 51.1294 621.6826 T
+F2 F
+(CPU/MMU/FPP Overview) 221.4372 621.6826 T
+F1 F
+(Sun offers three different instruction sets: Motorola 680X0, ) 222.6282 599.0543 T
+F1 F
+(SPARC, and the Intel 80386. Each has its own floating-point ) 222.6282 583.5717 T
+F1 F
+(coprocessor \(FPP\). ) 222.6282 568.0892 T
+F1 F
+(Sun-2, Sun-3, and Sun-4 systems share Sun\325s virtual memory ) 222.6282 547.8428 T
+F1 F
+(architecture, which  supports the demand-paging requirements ) 222.6282 532.3603 T
+F1 F
+(of large application programs. It provides mapping for processes ) 222.6282 516.8778 T
+F1 F
+(up to 256 megabytes and features exceptionally fast context ) 222.6282 501.3952 T
+F1 F
+(switching, as well as a large number of translation entries. It ) 222.6282 485.9127 T
+F1 F
+(also supports virtual input/output procedures as well as direct ) 222.6282 470.4302 T
+F1 F
+(virtual memory access \(DVMA) 222.6282 454.9477 T
+/F3 /Times-Roman 10.7188 DF
+(\252) 403.2267 454.9477 T
+F1 F
+(\) from I/O devices. ) 413.722 454.9477 T
+F1 F
+(All of Sun\325s floating-point solutions perform single- and double-) 222.6282 434.7013 T
+F1 F
+(precision, binary floating-point arithmetic according to the IEEE ) 222.6282 419.2188 T
+F1 F
+(754 standard.) 222.6282 403.7362 T
+F2 F
+(7.2.1) 51.1294 373.9621 T
+F2 F
+(Motorola 680X0) 221.4372 373.9621 T
+F1 F
+(The Sun-3 series uses the powerful Motorola 68020 family ) 222.6282 351.3338 T
+F1 F
+(single-chip microprocessor. The Sun-2 series uses the older ) 222.6282 335.8513 T
+F1 F
+(Motorola MC68010 CPU, which is binary compatible with the ) 222.6282 320.3688 T
+F1 F
+(MC68020. Thus, executable programs on the Sun-2 family run ) 222.6282 304.8862 T
+F1 F
+(unchanged on the Sun-3. Vendors often distribute Sun-2 bina-) 222.6282 289.4037 T
+F1 F
+(ries \(MC68010\) instead of both executable versions.) 222.6282 273.9212 T
+F1 F
+(The Sun-3 family includes the Motorola 68881 floating-point ) 222.6282 253.6748 T
+F1 F
+(coprocessor, which allows overlapped execution of 68020 and ) 222.6282 238.1923 T
+F1 F
+(68881 instructions. ) 222.6282 222.7097 T
+F2 F
+(7.2.2) 51.1294 192.9356 T
+F2 F
+(SPARC \(Scalable Processor ARChitecture\)) 221.4372 192.9356 T
+F1 F
+(The SPARC CPU is a Reduced Instruction Set Computer ) 222.6282 170.3073 T
+F1 F
+(\(RISC\) designed by Sun Microsystems and is licensed to other ) 222.6282 154.8248 T
+F1 F
+(computer manufacturers. It is composed of an Integer Unit \(IU\) ) 222.6282 139.3423 T
+F1 F
+(that performs basic processing and a Floating-Point Unit \(FPU\) ) 222.6282 123.8597 T
+F1 F
+(to perform floating-point calculations. ) 222.6282 108.3772 T
+1 g
+0 w
+51.1294 148.87 m
+128.6241 x
+-17.8645 y
+-128.6241 x
+eofill
+1 1 1 0 C
+/F4 /Times-Italic 14.2917 DF
+(Used in Sun-4) 51.1294 138.1513 T
+1 g
+51.1294 327.5145 m
+128.6241 x
+-32.156 y
+-128.6241 x
+eofill
+1 1 1 0 C
+F4 F
+(Used in Sun-2 and ) 51.1294 316.7959 T
+F4 F
+(Sun-3) 51.1294 300.1224 T
+2 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Times-Bold Times-Italic 
+%%PageBoundingBox: 51 42 608 846 
+
+%%Page: 3 3 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+3 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 51.1294 42.8742 T
+F1 F
+(7-3) 589.445 42.8742 T
+F1 F
+(The Sun-4 family incorporates SPARC and is designed for high ) 223.8192 846.7747 T
+F1 F
+(performance. The Sun-4 systems achieve this performance by ) 223.8192 831.2922 T
+F1 F
+(utilizing the latest ideas in computer architecture, gate-array ) 223.8192 815.8097 T
+F1 F
+(technology, memory, cache technology, and compiler technology. ) 223.8192 800.3271 T
+F1 F
+(The Sun-4 family of workstations and servers addresses appli-) 223.8192 784.8446 T
+F1 F
+(cation areas that previously required special-purpose computer ) 223.8192 769.3621 T
+F1 F
+(architectures or large, expensive mainframe systems.) 223.8192 753.8796 T
+F1 F
+(For porting information pertinent to SPARC, refer to ) 223.8192 733.6332 T
+/F2 /Times-Italic 14.2917 DF
+(Porting ) 529.8782 733.6332 T
+F2 F
+(Software to SPARC Systems.) 223.8192 718.1507 T
+/F3 /Times-Bold 16.6737 DF
+(7.2.3) 51.1294 688.3766 T
+F3 F
+(Intel 80386) 221.4372 688.3766 T
+F1 F
+(The Sun386) 223.8192 665.7482 T
+F2 F
+(i) 293.288 665.7482 T
+F1 F
+( CPU is the Intel 80386 microprocessor, running at ) 297.2659 665.7482 T
+F1 F
+(a clock frequency of either 20 or 25 megahertz, depending on the ) 223.8192 650.2657 T
+F1 F
+(model. The Memory Management Unit \(MMU\) is on the 80386 ) 223.8192 634.7832 T
+F1 F
+(CPU itself, rather than in a separate component. As a result, ) 223.8192 619.3007 T
+F1 F
+(virtual to physical address translation takes place within the ) 223.8192 603.8181 T
+F1 F
+(CPU. The CPU provides protection, sharing, and memory alloca-) 223.8192 588.3356 T
+F1 F
+(tion for multiple processes. ) 223.8192 572.8531 T
+F1 F
+(The 80386 has a virtual 8086 mode, so it can run multiple PC ) 223.8192 552.6067 T
+F1 F
+(processes simultaneously in virtual mode while the operating ) 223.8192 537.1242 T
+F1 F
+(system runs in protected mode. This capability allows multiple ) 223.8192 521.6416 T
+F1 F
+(MS-DOS windows to operate on the Sun386) 223.8192 506.1591 T
+F2 F
+(i) 479.4856 506.1591 T
+F1 F
+( concurrently with ) 483.4306 506.1591 T
+F1 F
+(UNIX.) 223.8192 490.6766 T
+F1 F
+(For floating-point processing, the Sun386) 223.8192 470.4302 T
+F2 F
+(i) 462.4027 470.4302 T
+F1 F
+( architecture uses the ) 466.385 470.4302 T
+F1 F
+(Intel 80387 processor, running synchronously with the 80386. ) 223.8192 454.9477 T
+F1 F
+(DOS applications can use the floating-point processor to exe-) 223.8192 439.4651 T
+F1 F
+(cute code written for Intel 8087 or 80287 processors.) 223.8192 423.9826 T
+F1 F
+(The 80386 also is binary compatible with 8086 and 80286 pro-) 223.8192 403.7362 T
+F1 F
+(cessors, which are earlier processors in the same Intel family.) 223.8192 388.2537 T
+F1 F
+(For porting information pertinent to the 80386, refer to the ) 223.8192 368.0073 T
+F2 F
+(Sun386i Developer\325s Guide) 223.8192 352.5248 T
+F1 F
+(.) 382.5895 352.5248 T
+F3 F
+(7.2.4) 51.1294 322.7507 T
+F3 F
+(Floating Point Accelerator \(FPA\)) 221.4372 322.7507 T
+F1 F
+(The Floating Point Accelerator \(FPA\) is a single VME-card, ) 223.8192 300.1224 T
+F1 F
+(high-performance option for Sun-3 systems. The FPA increas-) 223.8192 284.6398 T
+F1 F
+(es floating-point performance over the floating-point coproces-) 223.8192 269.1573 T
+F1 F
+(sor by an average factor of four.) 223.8192 253.6748 T
+F1 F
+(For optimal performance, the FPA is directly coupled to the ) 223.8192 233.4284 T
+F1 F
+(CPU\325s VME P2-Bus. CPU processing and FPA operations ) 223.8192 217.9459 T
+F1 F
+(automatically overlap. A two-stage pipeline and dual-ported ) 223.8192 202.4633 T
+F1 F
+(registers further improve simultaneous operation of the CPU ) 223.8192 186.9808 T
+F1 F
+(and FPA. ) 223.8192 171.4983 T
+F1 F
+(The FPA is software transparent. That is, binary application ) 223.8192 151.2519 T
+F1 F
+(programs are transportable between machines with or without ) 223.8192 135.7694 T
+F1 F
+(the FPA option. To achieve the highest performance, however, ) 223.8192 120.2868 T
+F1 F
+(applications written for workstations without the FPA option ) 223.8192 104.8043 T
+F1 F
+(should be recompiled when used with the FPA.) 223.8192 89.3218 T
+1 g
+53.5113 644.3109 m
+128.6241 x
+-53.5934 y
+-128.6241 x
+eofill
+1 1 1 0 C
+F2 F
+(Used in Sun386i) 53.5113 633.5922 T
+1 g
+49.9384 282.2579 m
+128.6241 x
+-64.312 y
+-128.6241 x
+eofill
+1 1 1 0 C
+F2 F
+(Floating-point hard-) 49.9384 271.5392 T
+F2 F
+(ware for Sun-3) 49.9384 254.8658 T
+3 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Times-Italic Times-Bold 
+%%PageBoundingBox: 49 42 608 846 
+
+%%Page: 4 4 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+4 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 418.337 42.8742 T
+F1 F
+(7-4) 51.1294 42.8742 T
+/F2 /Times-Bold 16.6737 DF
+(7.3) 51.1294 844.3928 T
+F2 F
+(Byte Ordering in a Heterogeneous Environment) 221.4372 844.3928 T
+F1 F
+(Binary data is stored on the Sun386) 222.6282 824.1464 T
+/F3 /Times-Italic 14.2917 DF
+(i) 426.6738 824.1464 T
+F1 F
+( workstation the same ) 430.6561 824.1464 T
+F1 F
+(as it is on some 32-bit processors \(such as DEC VAX\) but ) 222.6282 808.6639 T
+F1 F
+(different from the way it is on others \(such as Sun MC680X0 ) 222.6282 793.1814 T
+F1 F
+(and SPARC workstations\). Although this arrangement has ) 222.6282 777.6988 T
+F1 F
+(no impact on most programs, ) 222.6282 761.0253 T
+/F4 /Times-Roman 16.6737 DF
+(\324\324) 393.3268 761.0253 T
+F1 F
+(byte swapping) 404.4362 761.0253 T
+F4 F
+(\325\325) 487.3943 761.0253 T
+F1 F
+( is potentially ) 498.5038 761.0253 T
+F1 F
+(a problem if processors with different architectures try to ) 222.6282 744.3519 T
+F1 F
+(interpret the same binary data. The following are general ) 222.6282 728.8693 T
+F1 F
+(areas where byte swap problems can exist:) 222.6282 713.3868 T
+F1 F
+(\245) 222.6282 691.9494 T
+F1 F
+(Passing binary data over the network. Use Sun\325s Exter-) 244.0655 691.9494 T
+F1 F
+(nal Data Representation \(XDR\) format or another stan-) 244.0655 676.4669 T
+F1 F
+(dard network format to avoid problems.) 244.0655 660.9844 T
+F1 F
+(\245 ) 222.6282 639.547 T
+F1 F
+(Porting raster graphics images between architectures. ) 244.0655 639.547 T
+F1 F
+(SunView, Pixrect, the icon editor, and other Sun graphics ) 244.0655 624.0645 T
+F1 F
+(routines handle byte order appropriately for the architec-) 244.0655 608.582 T
+F1 F
+(ture, so programs containing these routines can be ported ) 244.0655 593.0995 T
+F1 F
+(without change. If your application uses graphic images ) 244.0655 577.6169 T
+F1 F
+(that are in binary form and was not produced by Sun rou-) 244.0655 562.1344 T
+F1 F
+(tines, convert them.) 244.0655 546.6519 T
+F1 F
+(\245 ) 222.6282 525.2145 T
+F1 F
+(Performing conversions from character to integer or from ) 244.0655 525.2145 T
+F1 F
+(integer to integer between architectures. Again, use XDR.) 244.0655 509.732 T
+F1 F
+(\245 ) 222.6282 488.2946 T
+F1 F
+(Reading binary data created on an architecture with a dif-) 244.0655 488.2946 T
+F1 F
+(ferent byte order. Before reading the data, you need to fil-) 244.0655 472.8121 T
+F1 F
+(ter it to correct the byte order.) 244.0655 457.3296 T
+F1 F
+(\245 ) 223.8192 435.8922 T
+F1 F
+(Latent bugs. For example, using ) 244.0655 435.8922 T
+F3 F
+(strlen) 431.847 435.8922 T
+F1 F
+( and ) 464.3752 435.8922 T
+F3 F
+(malloc) 492.1768 435.8922 T
+F1 F
+( system ) 531.0692 435.8922 T
+F1 F
+(calls improperly can cause problems that do not occur on ) 244.0655 420.4097 T
+F1 F
+(other architectures.) 244.0655 404.9272 T
+F2 F
+(7.4) 51.1294 371.5802 T
+F2 F
+(Bus Architectures) 221.4372 371.5802 T
+F1 F
+(Sun supports VMEbus, Multibus I, and AT bus architectures. ) 223.8192 348.9519 T
+F1 F
+(The sections below present an overview.) 223.8192 333.4694 T
+F2 F
+(7.4.1) 51.1294 303.6953 T
+F2 F
+(VMEbus) 221.4372 303.6953 T
+F1 F
+(The Sun-3 and Sun-4 families use the industry-leading 32-bit ) 223.8192 281.067 T
+F1 F
+(VMEbus revision B, which is compatible with a large number ) 223.8192 265.5844 T
+F1 F
+(of board-level components. Sun\325s VMEbus interface allows ) 223.8192 250.1019 T
+F1 F
+(16-, 24-, and full 32-bit device addressing and 8-, 16-, and ) 223.8192 234.6194 T
+F1 F
+(32-bit data access.  For more detailed information, please ) 223.8192 219.1368 T
+F1 F
+(refer to Sun\325s ) 223.8192 203.6543 T
+F3 F
+(User\325s Guide to the Sun-3/100 VMEbus) 305.1858 203.6543 T
+F1 F
+(.) 532.636 203.6543 T
+F1 F
+(Sun conforms to the triple-height, full-depth Eurocard/VMEbus ) 223.8192 183.4079 T
+F1 F
+(board format in most of its models. Single- and double-size ) 223.8192 167.9254 T
+F1 F
+(Eurocard boards may be accommodated with Sun VMEbus ) 223.8192 152.4429 T
+F1 F
+(adapters.) 223.8192 136.9603 T
+F1 F
+(The Sun-3 Eurocard board set implements the Sun-3 architec-) 223.8192 116.714 T
+F1 F
+(ture on a double-height VMEbus standard, allowing OEMs and ) 223.8192 101.2314 T
+1 g
+48.7475 813.4277 m
+128.6241 x
+-65.503 y
+-128.6241 x
+eofill
+1 1 1 0 C
+F3 F
+(Use XDR, byte swap-) 48.7475 802.7091 T
+F3 F
+(ping, bit flipping for ) 48.7475 786.0356 T
+F3 F
+(byte ordering prob-) 48.7475 769.3621 T
+F3 F
+(lems) 48.7475 752.6886 T
+1 g
+51.1294 260.8206 m
+128.6241 x
+-51.2114 y
+-128.6241 x
+eofill
+1 1 1 0 C
+F3 F
+(Sun-3 and Sun-4 use ) 51.1294 250.1019 T
+F3 F
+(32-bit VMEbus revi-) 51.1294 233.4284 T
+F3 F
+(sion B) 51.1294 216.7549 T
+4 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Times-Bold Times-Italic 
+%%PageBoundingBox: 48 42 608 844 
+
+%%Page: 5 5 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+5 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 51.1294 42.8742 T
+F1 F
+(7-5) 589.445 42.8742 T
+F1 F
+(system integrators to incorporate Sun\325s environment into ) 223.8192 846.7747 T
+F1 F
+(their products.) 223.8192 831.2922 T
+/F2 /Times-Bold 16.6737 DF
+(7.4.2) 51.1294 801.5181 T
+F2 F
+(Multibus) 221.4372 801.5181 T
+F1 F
+(Most of the older Sun-2 family supports the Multibus I stan-) 223.8192 778.8898 T
+F1 F
+(dard. Users wishing to port Multibus devices to either Sun-3 ) 223.8192 763.4073 T
+F1 F
+(or Sun-4 systems may use the Sun VME - Multibus Adapter ) 223.8192 747.9247 T
+F1 F
+(board.) 223.8192 732.4422 T
+F2 F
+(7.4.3) 51.1294 702.6681 T
+F2 F
+(VME to Multibus Adapter) 221.4372 702.6681 T
+F1 F
+(Sun\325s VME to Multibus Adapter board allows Multibus boards ) 223.8192 680.0398 T
+F1 F
+(to plug into Sun\325s VMEbus backplane.  The Multibus card phys-) 223.8192 664.5573 T
+F1 F
+(ically installs in the VME to Multibus Adapter and translates ) 223.8192 649.0748 T
+F1 F
+(Multibus protocols into those of the VMEbus.) 223.8192 633.5922 T
+F1 F
+(For more information, please refer to the ) 223.8192 613.3458 T
+/F3 /Times-Italic 14.2917 DF
+(User\325s Manual for the ) 460.3743 613.3458 T
+F3 F
+(Sun VME - Multibus Adapter Board) 223.8192 597.8633 T
+F1 F
+(.) 429.8373 597.8633 T
+F2 F
+(7.4.4) 51.1294 568.0892 T
+F2 F
+(AT Bus) 221.4372 568.0892 T
+F1 F
+(The Sun386) 223.8192 545.4609 T
+F3 F
+(i) 293.288 545.4609 T
+F1 F
+( peripheral expansion bus is the industry-standard ) 297.2659 545.4609 T
+F1 F
+(AT bus. An interface converts CPU and Direct Memory Access ) 223.8192 529.9784 T
+F1 F
+(\(DMA\) signals from the system bus to AT bus signals and ) 223.8192 514.4958 T
+F1 F
+(serves as a buffer between the 32-bit high-speed system bus ) 223.8192 499.0133 T
+F1 F
+(and the 16-bit AT bus. ) 223.8192 483.5308 T
+F1 F
+(The Sun386) 223.8192 463.2844 T
+F3 F
+(i) 293.288 463.2844 T
+F1 F
+( has three slots for IBM PC/AT-compatible add-on ) 297.2659 463.2844 T
+F1 F
+(cards and one slot for an XT-compatible card. These two types ) 223.8192 447.8019 T
+F1 F
+(of cards differ in the size of the data path used for access \(XT ) 223.8192 432.3194 T
+F1 F
+(cards are 8-bit; AT cards are 16-bit\) and in the connectors that ) 223.8192 416.8368 T
+F1 F
+(attach to the bus. \(AT cards have an additional connector. \)) 223.8192 401.3543 T
+F1 F
+(Peripherals on the AT bus can be controlled by DOS drivers ) 223.8192 381.1079 T
+F1 F
+(from a Sun386) 223.8192 365.6254 T
+F3 F
+(i) 308.7706 365.6254 T
+F1 F
+( DOS window, or they can be controlled by ) 312.7365 365.6254 T
+F1 F
+(SunOS drivers. For further information, please refer to the ) 223.8192 350.1429 T
+F3 F
+(Sun386i Porting Guide) 223.8192 334.6603 T
+F1 F
+(.) 356.4255 334.6603 T
+F1 F
+(The AT bus speed is one-fourth the processor speed, or 6.25 ) 223.8192 314.4139 T
+F1 F
+(MHz on the Sun386) 223.8192 298.9314 T
+F3 F
+(i) 339.3426 298.9314 T
+F1 F
+(/250 model and 5 MHz on the Sun386) 343.3085 298.9314 T
+F3 F
+(i) 562.0342 298.9314 T
+F1 F
+(/150 ) 566.0165 298.9314 T
+F1 F
+(model. Nine interrupt channels and five direct memory access ) 223.8192 283.4489 T
+F1 F
+(DMA channels are available for AT bus cards. ) 223.8192 267.9664 T
+F2 F
+(7.4.5) 51.1294 238.1923 T
+F2 F
+(SCSI) 221.4372 238.1923 T
+F1 F
+(The SCSI \(Small Computer Systems Interface\) provides an ) 223.8192 215.5639 T
+F1 F
+(industry-standard, high-level interface that works with disks ) 223.8192 200.0814 T
+F1 F
+(as well as tapes and other devices. Devices may be daisy-) 223.8192 184.5989 T
+F1 F
+(chained to the SCSI bus through the external ports of the sys-) 223.8192 169.1164 T
+F1 F
+(tem box or the peripheral box.) 223.8192 153.6338 T
+F1 F
+(Sun currently uses the SCSI bus for disk and tape units. ) 223.8192 133.3875 T
+F1 F
+(Customers are discouraged from porting devices to Sun\325s SCSI ) 223.8192 117.9049 T
+F1 F
+(because it is an undocumented and unsupported external inter-) 223.8192 102.4224 T
+1 g
+49.9384 781.2717 m
+128.6241 x
+-48.8295 y
+-128.6241 x
+eofill
+1 1 1 0 C
+F3 F
+(Sun-2 uses ) 49.9384 770.5531 T
+F3 F
+(Multibus I ) 49.9384 753.8796 T
+F3 F
+(standard) 49.9384 737.2061 T
+1 g
+48.7475 678.8488 m
+140.5337 x
+-67.8849 y
+-140.5337 x
+eofill
+1 1 1 0 C
+F3 F
+(Multibus boards can ) 48.7475 668.1302 T
+F3 F
+(be plugged into the Sun ) 48.7475 651.4567 T
+F3 F
+(VMEbus backplane ) 48.7475 634.7832 T
+F3 F
+(using the adapter) 48.7475 618.1097 T
+1 g
+49.9384 206.0362 m
+128.6241 x
+-61.9301 y
+-128.6241 x
+eofill
+1 1 1 0 C
+F3 F
+(High-level interface ) 49.9384 195.3176 T
+F3 F
+(to disk, tape, and ) 49.9384 178.6441 T
+F3 F
+(other devices) 49.9384 161.9706 T
+1 g
+52.3204 532.3603 m
+127.4331 x
+-19.0554 y
+-127.4331 x
+eofill
+1 1 1 0 C
+F3 F
+(Sun386i uses AT bus) 52.3204 521.6416 T
+5 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Times-Bold Times-Italic 
+%%PageBoundingBox: 48 42 608 846 
+
+%%Page: 6 6 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+6 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 418.337 42.8742 T
+F1 F
+(7-6) 51.1294 42.8742 T
+F1 F
+(face.  Sun Consulting is the sole resource for customers deter-) 223.8192 846.7747 T
+F1 F
+(mined to port to the SCSI.) 223.8192 831.2922 T
+/F2 /Times-Bold 16.6737 DF
+(7.5) 51.1294 801.5181 T
+F2 F
+(UNIX Device Drivers) 221.4372 801.5181 T
+F1 F
+(UNIX can extend its peripheral control to new devices attached ) 223.8192 778.8898 T
+F1 F
+(to the peripheral bus. The code that controls a device and inter-) 223.8192 763.4073 T
+F1 F
+(faces to the UNIX operating system is termed a ) 223.8192 747.9247 T
+/F3 /Times-Italic 14.2917 DF
+(device driver.) 498.8759 747.9247 T
+F2 F
+(7.5.1) 51.1294 718.1507 T
+F2 F
+(Porting Device Drivers) 221.4372 718.1507 T
+F1 F
+(Because device drivers recognize hardware and the architecture ) 222.6282 695.5223 T
+F1 F
+(it resides in, they are inherently more difficult to port between ) 222.6282 680.0398 T
+F1 F
+(UNIX systems than an application program. Within Sun\325s single ) 222.6282 664.5573 T
+F1 F
+(architecture, however, a device driver can be designed to be ) 222.6282 649.0748 T
+F1 F
+(portable even between multiple instruction set computers.) 222.6282 633.5922 T
+F1 F
+(Sun\325s ) 223.8192 613.3458 T
+F3 F
+(Writing Device Drivers for the Sun Workstation) 259.953 613.3458 T
+F1 F
+( is an ) 533.8605 613.3458 T
+F1 F
+(excellent programmer) 223.8192 596.6723 T
+/F4 /Times-Roman 16.6737 DF
+(\325) 349.6326 596.6723 T
+F1 F
+(s guide for designing and writing device ) 355.1824 596.6723 T
+F1 F
+(drivers across the Sun family of workstations. Refer to this ) 223.8192 579.9989 T
+F1 F
+(manual for more detailed information.) 223.8192 564.5163 T
+F1 F
+(The Sun386) 223.8192 544.2699 T
+F3 F
+(i) 293.288 544.2699 T
+F1 F
+( implements loadable modules that allow ease of ) 297.2659 544.2699 T
+F1 F
+(installation and device driver development. For more detailed ) 223.8192 528.7874 T
+F1 F
+(information, refer to the loadable driver chapters in ) 223.8192 513.3049 T
+F3 F
+(Writing ) 520.3133 513.3049 T
+F3 F
+(Device Drivers for the Sun Workstation) 223.8192 497.8224 T
+F1 F
+(.) 450.4744 497.8224 T
+F2 F
+(7.6) 51.1294 468.0483 T
+F2 F
+(Sun Memory Cache) 221.4372 468.0483 T
+F1 F
+(The Sun-3/200 and  Sun-4/200 series systems incorporate a ) 223.8192 445.42 T
+F1 F
+(high-speed memory called a cache, which contains copies of ) 223.8192 429.9374 T
+F1 F
+("frequently requested" data from main memory. Device driver ) 223.8192 414.4549 T
+F1 F
+(and application developers interested in optimal performance on ) 223.8192 398.9724 T
+F1 F
+(systems with cache need to understand porting issues to these ) 223.8192 383.4898 T
+F1 F
+(machines.  For more detailed information refer to the document,) 223.8192 368.0073 T
+F3 F
+( ) 590.9709 368.0073 T
+F3 F
+(The Sun Cache) 223.8192 352.5248 T
+F1 F
+(.) 310.3546 352.5248 T
+F2 F
+(7.7) 51.1294 322.7507 T
+F2 F
+(Future Directions) 221.4372 322.7507 T
+F1 F
+(As new technologies and standards evolve, Sun will incorporate ) 223.8192 300.1224 T
+F1 F
+(them to facilitate the development of third-party products and ) 223.8192 284.6398 T
+F1 F
+(portable applications.  Future Sun products will further utilize ) 223.8192 269.1573 T
+F1 F
+(the advances in SPARC technology.) 223.8192 253.6748 T
+1 g
+51.1294 685.9946 m
+128.6241 x
+-84.5584 y
+-128.6241 x
+eofill
+1 1 1 0 C
+F3 F
+(Device drivers can ) 51.1294 675.276 T
+F3 F
+(be designed to be ) 51.1294 658.6025 T
+F3 F
+(portable across multi-) 51.1294 641.929 T
+F3 F
+(ple instruction sets) 51.1294 625.2555 T
+1 g
+49.9384 434.7013 m
+128.6241 x
+-22.6283 y
+-128.6241 x
+eofill
+1 1 1 0 C
+F3 F
+(High-speed memory ) 49.9384 423.9826 T
+6 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Times-Bold Times-Italic 
+%%PageBoundingBox: 49 42 608 846 
+%%Trailer
+end %PROLOGUE
+%%Pages: 6 
+%%BoundingBox: -5 1 608 846 
+%%DocumentFonts: Times-Roman Times-Bold Times-Italic 
+%%EOF

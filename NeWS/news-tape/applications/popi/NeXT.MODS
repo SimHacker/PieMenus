@@ -1,0 +1,23 @@
+Running on the next:
+
+	1)	make next
+	2)	run popi in a terminal window  (Yuk!)
+	
+This runs in a terminal window because it required the least work to get runningl  All I added was NeXT Step output and percent bar.  The other stuff would be easy but would require more NeXT specific work.
+
+
+Files changed or added:
+
+Makefile - added NeXT entry
+run.c	- added run time checking for CRVAL --- similar to CLVAL
+next.m	- added next display driver
+
+
+
+Note:
+
+The book seems to assume that all transindentals run from 0-1 with no negative values.  See the man
+page for popi (1) that talks (very) little about this difference.  You must be very carefull about sign
+in you equations.  I thought about abs in the functions but decided against it.
+
+<joe>

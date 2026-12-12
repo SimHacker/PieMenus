@@ -1,0 +1,110 @@
+.TH PSRASTER L 88/06/16 "Version 2.2" "Tel-Aviv U."
+.\" @(#)psraster.man	2.2 leonid@math.tau.ac.IL 88/06/16
+.SH NAME
+psraster \- convert rasterfile(5) files to PostScript.
+.SH SYNOPSIS
+.B psraster
+.BR
+[ option ] [ file1 [ options [ file2 ... ] ] ]
+.SH DESCRIPTION
+.LP
+.I Psraster
+is a filter which converts Sun standard raster files to standard
+.I PostScript
+for printing on a PostScript Laser Printer.
+The program uses a simple algorithm to keep the output file smaller.
+The resulting image size, origin, aspect ratio etc. is controlled
+by the program options described below.
+This program also supports printing multiple images on the same page.
+By default the
+.I psraster
+will scale the image to be as big as possible on the printed page,
+while preserving the original aspect ratio of the image.
+If not specified explicitly, Landscape or Portrait mode will be chosen
+by the program to effectively use the drawing area, which is almost the
+whole page, unless speified otherwise by the user.
+Following each option list is a name of files to be printed.
+If last file name is missing, standard input is assumed.
+.SH OPTIONS
+.IP -i
+Invert the image colors.
+Ideal for piping screendump(1) output into a PostScript
+device for hard-copy from a monochrome screen.
+.IP -s
+Ignore the image's original aspect ratio, fill the whole drawing area.
+.IP -n
+Suppress the PostScript \*Qshowpage\*U directive.
+Useful for printing multiple images on the same page.
+.IP "-x \fIspec\fP, -y \fIspec\fP"
+Specify
+.I x
+and
+.I y
+origins of the image.
+If not specified, the image will be centered on the page.
+.I spec
+is a real number followed by one of the letters: \fBi, c\fP or \fBp\fP
+meaning inches, centimeters or 1/72" points respectively.
+Former is the default.
+.IP "-X \fIspec\fP, -Y \fIspec\fP"
+Specify the size of the drawing area on the page.
+If ommited, an 7.5" by 9" drawing area is asumed.
+.I spec
+as above.
+.IP "-l, -p"
+Specify Landscape or Portrait mode respectively. They are mutually exclusive.
+If none is specified, the program will use it's somewhat limited intelligence
+to decide for the best.
+.IP "-z \fInum\fP"
+Specify the zooming factor for the image, i.e. number of 1/72" points
+each image pixel will occupy on the printed page.
+This options overrides the
+.I -X
+and
+.I -Y
+options.
+.I num
+is any positive real number.
+.SH EXAMPLE
+.LP
+In order to obtain a hard-copy image of a monochrome (e.g. Sun-3/50)
+screen on a LaserWriter one would use the
+following command sequence:
+.RS
+.mf
+tutorial% \fBscreendump -ce | psraster -i | lpr -PPostScript\fP
+.fi
+.RE
+In order to print two raster files,
+.I PIC1
+and
+.I PIC2
+on the same page, one on top of the other, the following form of
+the command may be used:
+.RS
+.mf
+tutorial% \fBpsraster -y0.5i -Y4i -n PIC1 -y5i -Y4i PIC2 |lpr -PPostScript\fP
+.fi
+.RE
+Note that in the axample above the command options divides the page vertically
+into two drawing areas, and suppresses \*Qshowpage\*U in between.
+.SH AUTHOR
+.LP
+Leonid Rosenboim, Math department, Tel-Aviv University, Israel.
+.SH "SEE ALSO"
+rasterfile(5), screendump(1), lpr(1), dumpregion(l).
+.SH FILES
+.IP /usr/lib/local/ps/psraster.ps 25
+.I PostScript
+prologue file.
+.SH BUGS
+.LP
+The bytee encoding technique used to produce the
+.I PostScript
+image reduces the communication overhead, but somewhat increases
+the processing overhead on the Laser Printer.
+The resulting throughput is still less then anticipated.
+.LP
+Color to Greyscale conversion is quick and dirty.
+.LP
+Colorful PostScript hard-copy devices are not supported.

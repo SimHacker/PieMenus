@@ -1,0 +1,23 @@
+#! /usr/NeWS/bin/psh 
+
+/createitems {
+/items dictbegin
+
+   /features (Options) [(Sort)(List)(Erase)(Modify)] {}
+      /ClientCanvas win send 0 0 /new ChoiceItem send
+      0 0 /move 3 index send def
+
+dictend def
+} def
+
+/win framebuffer /new DefaultWindow send def
+{
+        /PaintClient {1 fillcanvas items paintitems} def
+        /FrameLabel (Tooltool Sample!) def
+        /DestroyClient { currentprocess killprocessgroup } def
+} win send
+20 20 498 295 /reshape win send
+/can /GetCanvas win send def
+createitems
+/ih items forkitems def
+/map win send

@@ -1,0 +1,2526 @@
+%!PS-Adobe-2.1
+%%Title: /u/graphics/news-tape/documents/pguide/appendixa.psx
+%%Creator: Glenn Reid and still.ps (V 1.0d release 11 edit 4)
+%%BoundingBox: (atend)
+%%Pages: (atend)
+%%DocumentProcSets: Adobe_distill 0.112
+%%EndComments
+%%BeginProcSet: Adobe_distill 0.112 0
+/PROLOGUE 30 40 add dict def
+ % 30 procedure entries + room for 40 cached font dictionaries
+ PROLOGUE begin
+ /clip { } def    % causes problems. remove if "clip" is needed
+ /bdef { bind def } bind def	/ldef { load def } bdef
+ /T { moveto show } bdef	/A { moveto ashow } bdef
+ /W { moveto widthshow } bdef	/AW { moveto awidthshow } bdef
+ /f /fill ldef			/R { { rlineto } repeat } bdef
+ /r /rlineto ldef		/L { { lineto } repeat } bdef
+ /m /moveto ldef		/l { moveto lineto stroke } bdef
+ /x { 0 rlineto } bdef		/y { 0 exch rlineto } bdef
+ /X { moveto 0 rlineto stroke } bdef
+ /Y { moveto 0 exch rlineto stroke } bdef
+ /c /curveto ldef		/cp /closepath ldef
+ /s /stroke ldef		/w /setlinewidth ldef
+ /g /setgray ldef		/j /setlinejoin ldef
+ /d /setdash ldef		/F /setfont ldef
+ /C /setcmykcolor where { /setcmykcolor get }{ %ifelse
+   { %def
+     1 sub 3 { 3 index add neg dup 0 lt { pop 0 } if 3 1 roll } repeat
+     setrgbcolor
+   } bind
+ } ifelse def
+ /selectfont where { pop }{ %ifelse
+     /selectfont { exch findfont exch scalefont setfont } bdef
+ } ifelse
+ /MF { exch findfont exch makefont setfont } bdef
+ /FF /selectfont ldef
+ /DF { selectfont currentfont def } bdef
+ /BEGINPAGE { pop /pagesave save def } bdef
+ /ENDPAGE { pop pagesave restore showpage } def
+ /REMAP { %def
+   FontDirectory 2 index known { pop pop pop } { %ifelse
+     findfont dup length dict begin
+       { 1 index /FID ne {def}{pop pop} ifelse } forall
+       exch dup length 0 gt { /Encoding exch def }{ pop } ifelse
+     currentdict end definefont pop
+   } ifelse
+ } bdef
+ /RECODE { %def
+    3 -1 roll 1 index findfont /Encoding get 256 array copy exch
+    0 exch { %forall
+     dup type/nametype eq
+       { 3 {2 index} repeat put pop 1 add }{ exch pop }ifelse
+    } forall pop 3 1 roll REMAP
+ } bdef
+ end %PROLOGUE
+%%EndProcSet: Adobe_distill 0.112 0
+%%EndProlog
+%%BeginSetup
+PROLOGUE begin
+/stdvec
+[
+  /.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+  /.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+  /.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+  /.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+  /space/exclam/quotedbl/numbersign/dollar/percent/ampersand/quotesingle
+  /parenleft/parenright/asterisk/plus/comma/hyphen/period/slash
+  /zero/one/two/three/four/five/six/seven/eight/nine/colon/semicolon
+  /less/equal/greater/question/at/A/B/C/D/E/F/G/H/I/J/K/L/M/N
+  /O/P/Q/R/S/T/U/V/W/X/Y/Z/bracketleft/backslash/bracketright
+  /asciicircum/underscore/grave/a/b/c/d/e/f/g/h/i/j/k/l/m/n/o
+  /p/q/r/s/t/u/v/w/x/y/z/braceleft/bar/braceright/asciitilde/.notdef
+  /Adieresis/Aring/Ccedilla/Eacute/Ntilde/Odieresis/Udieresis
+  /aacute/agrave/acircumflex/adieresis/atilde/aring/ccedilla/eacute
+  /egrave/ecircumflex/edieresis/iacute/igrave/icircumflex/idieresis
+  /ntilde/oacute/ograve/ocircumflex/odieresis/otilde/uacute/ugrave
+  /ucircumflex/udieresis/dagger/.notdef/cent/sterling/section
+  /bullet/paragraph/germandbls/registered/copyright/trademark
+  /acute/dieresis/.notdef/AE/Oslash/.notdef/.notdef/.notdef/.notdef
+  /yen/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/ordfeminine
+  /ordmasculine/.notdef/ae/oslash/questiondown/exclamdown/logicalnot
+  /.notdef/florin/.notdef/.notdef/guillemotleft/guillemotright
+  /ellipsis/.notdef/Agrave/Atilde/Otilde/OE/oe/endash/emdash/quotedblleft
+  /quotedblright/quoteleft/quoteright/.notdef/.notdef/ydieresis
+  /Ydieresis/fraction/currency/guilsinglleft/guilsinglright/fi
+  /fl/daggerdbl/periodcentered/quotesinglbase/quotedblbase/perthousand
+  /Acircumflex/Ecircumflex/Aacute/Edieresis/Egrave/Iacute/Icircumflex
+  /Idieresis/Igrave/Oacute/Ocircumflex/.notdef/Ograve/Uacute/Ucircumflex
+  /Ugrave/dotlessi/circumflex/tilde/macron/breve/dotaccent/ring
+  /cedilla/hungarumlaut/ogonek/caron
+]def
+stdvec /CourierR /Courier REMAP
+
+%%EndSetup
+%%Page: 1 1
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+1 BEGINPAGE
+/F1 /Times-Roman 14.2917 DF
+-557.3696 0 8 (Sun Microsystems Porting Guide\bA-1)418.337 42.8742 W
+/F2 /Times-Bold 21.4376 DF
+60.1208 0 8 (Appendix A\bSample Programs)51.1294 840.8199 W
+/F3 /Times-Bold 16.6737 DF
+145.7647 0 8 (A.1\bOverview)51.1294 789.6085 W
+F1 F
+(The easiest way to learn about a new software resource is to ) 223.8192 766.9802 T
+(look at some simple, straightforward working code.  Kernighan ) 223.8192 751.4976 T
+(and Ritchie\325s C tutorial begins with a program that types ) 223.8192 736.0151 T
+/F4 /Times-Roman 16.6737 DF
+(\322) 223.8192 719.3416 T
+F1 F
+(Hello, world.) 231.2269 719.3416 T
+F4 F
+(\323) 307.0437 719.3416 T
+F1 F
+(The term ) 223.8192 696.7133 T
+F4 F
+(\322) 279.3895 696.7133 T
+F1 F
+(hello-world program) 286.7854 696.7133 T
+F4 F
+(\323) 405.4597 696.7133 T
+F1 F
+( has come to mean a sample or ) 412.866 696.7133 T
+(demo program that helps new users take the first few steps on ) 223.8192 680.0398 T
+(a new system without resorting to trial and error.) 223.8192 664.5573 T
+(Here we offer hello-world programs for C, FORTRAN, Pascal, ) 223.8192 644.3109 T
+(Lisp, Modula-2, SunView, NeWS, Core, CGI, GKS,and PHIGS. ) 223.8192 628.8284 T
+(Each section gives one or more sample programs,  with instruc-) 223.8192 613.3458 T
+(tions on how to compile and execute the code.) 223.8192 597.8633 T
+(We assume that the sample programs are stored in files with ) 223.8192 577.6169 T
+(specific names.  The name of each program file is surrounded by ) 223.8192 562.1344 T
+(asterisks, before each listing.) 223.8192 546.6519 T
+F3 F
+148.1466 0 8 (A.2\bC)51.1294 516.8778 W
+/F5 /Courier 14.2917 DF
+(/***********) 136.8788 479.9579 T
+( * hello.c *) 136.8788 463.2844 T
+( ***********/) 136.8788 446.6109 T
+( * C program to print "Hello, world.") 136.8788 429.9374 T
+( *) 136.8788 413.2639 T
+( */) 136.8788 396.5904 T
+(main\(\)) 136.8788 379.9169 T
+({) 136.8788 363.2435 T
+(printf\("Hello, world.\\n"\);) 179.7535 346.57 T
+(}) 136.8788 329.8965 T
+F1 F
+(This is a simple C program above that prints out ) 223.8192 287.0218 T
+F4 F
+(\322) 503.3048 287.0218 T
+F1 F
+(Hello, world.) 510.7112 287.0218 T
+F4 F
+(\323) 586.5234 287.0218 T
+F1 F
+(There is one function, called) 223.8192 265.5844 T
+/F6 /Times-Italic 14.2917 DF
+( main) 386.9626 265.5844 T
+F1 F
+(.  The empty parentheses after ) 419.1186 265.5844 T
+(the name indicate that ) 223.8192 250.1019 T
+F6 F
+(main) 353.2173 250.1019 T
+F1 F
+( has no input parameters.  \(Input ) 381.8079 250.1019 T
+(values to the main routine are the parameters the user types on ) 223.8192 234.6194 T
+(the command line when invoking the program.   For more infor-) 223.8192 219.1368 T
+(mation see ) 223.8192 203.6543 T
+F6 F
+(The C Programming Language) 288.9172 203.6543 T
+F1 F
+( \(in the index under ) 467.9667 203.6543 T
+F6 F
+(argc) 223.8192 188.1718 T
+F1 F
+( and ) 250.0204 188.1718 T
+F6 F
+(argv) 277.7936 188.1718 T
+F1 F
+(\) by Brian W. Kernighan and Dennis M. Ritchie, ) 303.9948 188.1718 T
+(Prentice-Hall, 1978.\)) 223.8192 172.6893 T
+(The body of ) 223.8192 152.4429 T
+F6 F
+(main) 297.254 152.4429 T
+F1 F
+( is contained between braces. There is one ) 325.8371 152.4429 T
+(command: a call to ) 223.8192 136.9603 T
+F6 F
+(printf) 336.5558 136.9603 T
+F1 F
+(, terminated by a semicolon. For more ) 368.3165 136.9603 T
+(information on ) 223.8192 121.4778 T
+F6 F
+(printf) 312.7365 121.4778 T
+F1 F
+(, see the ) 344.5114 121.4778 T
+F6 F
+(Sun UNIX Interface Reference ) 394.5177 121.4778 T
+(Manual) 223.8192 105.9953 T
+F1 F
+(, Section 3S.  That section describes the standard I/O ) 268.2778 105.9953 T
+(library, and if you\325re just getting started with C, we recommend ) 223.8192 90.5128 T
+1 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Times-Bold Courier Times-Italic 
+%%PageBoundingBox: 51 42 608 840 
+
+%%Page: 2 2 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+2 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 51.1294 42.8742 T
+F1 F
+(A-2) 586.2815 42.8742 T
+F1 F
+(that you also study the entries for ) 223.8192 846.7747 T
+/F2 /Times-Italic 14.2917 DF
+(fopen) 417.9276 846.7747 T
+F1 F
+(, ) 449.6929 846.7747 T
+F2 F
+(fclose) 456.8386 846.7747 T
+F1 F
+(, ) 490.167 846.7747 T
+F2 F
+(getc) 497.3128 846.7747 T
+F1 F
+(, ) 521.1321 846.7747 T
+F2 F
+(gets) 528.2779 846.7747 T
+F1 F
+(, ) 551.3156 846.7747 T
+F2 F
+(putc) 558.4613 846.7747 T
+F1 F
+(, ) 583.0622 846.7747 T
+F1 F
+(and ) 223.8192 831.2922 T
+F2 F
+(puts) 248.0314 831.2922 T
+F1 F
+(.) 271.8507 831.2922 T
+F1 F
+(To compile the program, type:) 223.8192 807.4729 T
+/F3 /Courier 14.2917 DF
+(% cc hello.c -o hello) 136.8788 781.2717 T
+F1 F
+(The C compiler is called cc.  C source filenames must end with ) 223.8192 751.4976 T
+F2 F
+(.c) 223.8192 736.0151 T
+F1 F
+(.  Typically the object name is the source filename but without ) 233.7399 736.0151 T
+F1 F
+(using the ) 223.8192 720.5326 T
+F2 F
+(-o) 279.4014 720.5326 T
+F1 F
+( compiler option the object name is ) 291.2991 720.5326 T
+F2 F
+(a.out) 496.5312 720.5326 T
+F1 F
+(. The ) 525.5238 720.5326 T
+F2 F
+(-o) 558.4613 720.5326 T
+F1 F
+( ) 570.371 720.5326 T
+F1 F
+(compiler option is followed by a string that is the object name. ) 223.8192 705.05 T
+F1 F
+(For more information on the C compiler, refer to the Sun ) 223.8192 684.8037 T
+F2 F
+(UNIX ) 553.2881 684.8037 T
+F2 F
+(Interface Reference Manual) 223.8192 669.3211 T
+F1 F
+(, Section 1, under ) 384.1712 669.3211 T
+F2 F
+(cc) 488.1573 669.3211 T
+F1 F
+(.  For additional ) 500.8485 669.3211 T
+F1 F
+(information on compiling programs with more than one source ) 223.8192 653.8386 T
+F1 F
+(file, refer to Section 1 under ) 223.8192 638.3561 T
+F2 F
+(make) 388.5294 638.3561 T
+F1 F
+(.) 418.6906 638.3561 T
+/F4 /Times-Bold 16.6737 DF
+(A.3) 51.1294 606.2001 T
+F4 F
+(FORTRAN) 223.8192 606.2001 T
+F3 F
+(C    ********************) 136.8788 569.2802 T
+F3 F
+(C    * fortran_sample.f *) 136.8788 552.6067 T
+F3 F
+(C    ********************) 136.8788 535.9332 T
+F3 F
+(program sample) 179.7535 519.2597 T
+F3 F
+(C This is a comment line.) 136.8788 502.5862 T
+F3 F
+(print *, \325Greetings from a FORTRAN program.\325) 179.7535 485.9127 T
+F3 F
+(end) 179.7535 469.2392 T
+F1 F
+(This simple FORTRAN program above that types out ) 223.8192 439.4651 T
+/F5 /Times-Roman 16.6737 DF
+(\322) 223.8192 422.7916 T
+F1 F
+(Greetings from a FORTRAN program.) 231.2269 422.7916 T
+F5 F
+(\323) 453.9171 422.7916 T
+F1 F
+(The program consists of four lines: the program declaration, ) 223.8192 401.3543 T
+F1 F
+(a comment, the print command, and the ) 223.8192 384.6808 T
+F5 F
+(\322) 454.4381 384.6808 T
+F1 F
+(end) 461.8444 384.6808 T
+F5 F
+(\323) 482.5002 384.6808 T
+F1 F
+( line.  ) 489.8804 384.6808 T
+F1 F
+(To compile the program, type:) 223.8192 363.2435 T
+F3 F
+(% f77 fortran_sample.f -o fortran_sample) 136.8788 337.0423 T
+F1 F
+(The compiler is called ) 223.8192 307.2682 T
+F2 F
+(f77) 354.8013 307.2682 T
+F1 F
+(.  FORTRAN source filenames must ) 373.0804 307.2682 T
+F1 F
+(end with the) 223.8192 291.7856 T
+F2 F
+( .f ) 294.479 291.7856 T
+F1 F
+(suffix.  The default object name is ) 309.1636 291.7856 T
+F2 F
+(a.out) 508.4409 291.7856 T
+F1 F
+(, but the) 537.3999 291.7856 T
+F1 F
+( ) 223.8192 275.1121 T
+F2 F
+(-o) 227.392 275.1121 T
+F1 F
+( option overrides that with the name following ) 239.3017 275.1121 T
+F5 F
+(\322) 508.4409 275.1121 T
+F1 F
+(-o) 515.8434 275.1121 T
+F5 F
+(\323) 527.7568 275.1121 T
+F1 F
+(  For ) 535.1631 275.1121 T
+F1 F
+(more information on the FORTRAN compiler, see the ) 223.8192 258.4386 T
+F2 F
+(Sun ) 537.8056 258.4386 T
+F2 F
+(UNIX Interface Reference Manual) 223.8192 242.9561 T
+F1 F
+(, Section 1, under ) 421.0725 242.9561 T
+F2 F
+(f77) 525.0771 242.9561 T
+F1 F
+(.) 543.3324 242.9561 T
+F1 F
+(For more information on FORTRAN in the Sun environment, ) 223.8192 222.7097 T
+F1 F
+(please see Sun\325s ) 223.8192 207.2272 T
+F2 F
+(FORTRAN Programmer\325s Guide.) 321.0613 207.2272 T
+2 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Times-Italic Courier Times-Bold 
+%%PageBoundingBox: 51 42 608 846 
+
+%%Page: 3 3 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+3 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 418.337 42.8742 T
+F1 F
+(A-3) 51.1294 42.8742 T
+/F2 /Times-Bold 16.6737 DF
+(A.4) 51.1294 844.3928 T
+F2 F
+(Pascal) 223.8192 844.3928 T
+/F3 /Courier 14.2917 DF
+(/******************) 136.8788 807.4729 T
+F3 F
+( *pascal_sample.p *) 136.8788 790.7994 T
+F3 F
+( ******************/) 136.8788 774.1259 T
+F3 F
+(program sample\(output\);) 136.8788 757.4525 T
+F3 F
+(begin) 136.8788 740.779 T
+F3 F
+(writeln\(\325Greetings from a Pascal program.\325\)) 179.7535 724.1055 T
+F3 F
+(end.) 136.8788 707.432 T
+F1 F
+(This simple Pascal program  types out ) 223.8192 685.9946 T
+/F4 /Times-Roman 16.6737 DF
+(\322) 445.7292 685.9946 T
+F1 F
+(Greetings from a Pas-) 453.1355 685.9946 T
+F1 F
+(cal program.) 223.8192 668.1302 T
+F4 F
+(\323) 296.0511 668.1302 T
+F1 F
+(The program consists of four lines: the program declaration, the ) 223.8192 646.6928 T
+F1 F
+(program\325s begin line, the command that writes the message, ) 223.8192 631.2103 T
+F1 F
+(and the program\325s end line.) 223.8192 615.7278 T
+F1 F
+(To compile the program, type:) 223.8192 591.9085 T
+F3 F
+(% pc pascal_sample.p -o pascal_sample) 136.8788 565.7073 T
+F1 F
+(The compiler is called pc.  Pascal source filenames must end ) 223.8192 535.9332 T
+F1 F
+(with the ) 223.8192 520.4507 T
+/F5 /Times-Italic 14.2917 DF
+(.p) 273.8396 520.4507 T
+F1 F
+( suffix.  The default object name is ) 284.5583 520.4507 T
+F5 F
+(ahe) 487.3794 520.4507 T
+F1 F
+(. The ) 508.0315 520.4507 T
+F5 F
+(-o) 540.9691 520.4507 T
+F1 F
+( option ) 552.8787 520.4507 T
+F1 F
+(overrides that with the name following ) 223.8192 504.9681 T
+F5 F
+(-o) 449.2835 504.9681 T
+F1 F
+(.  For more information ) 461.1931 504.9681 T
+F1 F
+(on the Pascal compiler, see the ) 223.8192 489.4856 T
+F5 F
+(Sun UNIX Interface Reference ) 403.6361 489.4856 T
+F5 F
+(Manual) 223.8192 474.0031 T
+F1 F
+(, Section 1, under ) 268.2778 474.0031 T
+F5 F
+(pc) 372.2988 474.0031 T
+F1 F
+(.  For general information on Pascal ) 385.7716 474.0031 T
+F1 F
+(in the Sun environment, please see ) 223.8192 458.5206 T
+F5 F
+(Pascal Programmer\325s Guide) 425.855 458.5206 T
+F1 F
+(.) 590.9895 458.5206 T
+F2 F
+(A.5) 51.1294 426.3645 T
+F2 F
+(Modula-2) 223.8192 426.3645 T
+F3 F
+(\(*************************) 136.8788 389.4447 T
+F3 F
+( * modula-2_sample.mod   *) 136.8788 372.7712 T
+F3 F
+( *************************\)) 136.8788 356.0977 T
+F3 F
+(MODULE hello;) 136.8788 339.4242 T
+F3 F
+(FROM InOut IMPORT WriteString, WriteLn;) 136.8788 322.7507 T
+F3 F
+(BEGIN) 136.8788 306.0772 T
+F3 F
+(WriteString  \("Hello, World!"\);) 179.7535 289.4037 T
+F3 F
+(WriteLn) 179.7535 272.7302 T
+F3 F
+(END hello.) 136.8788 256.0567 T
+F1 F
+(The simple Modula-2 program types out ) 223.8192 234.6194 T
+F4 F
+(\322) 458.8298 234.6194 T
+F1 F
+(Hello, World) 466.2175 234.6194 T
+F4 F
+(!\323) 541.639 234.6194 T
+F1 F
+( The ) 554.5907 234.6194 T
+F1 F
+(program consists of six lines: the program declaration, declara-) 223.8192 217.9459 T
+F1 F
+(tion of output primitive, BEGIN statement, printing of the ) 223.8192 202.4633 T
+F1 F
+(string, a linefeed, and the END statement.) 223.8192 186.9808 T
+F1 F
+(To compile the program, type:) 223.8192 163.1615 T
+F3 F
+(% m2c -e modula-2_sample modula-2_sample.mod) 136.8788 136.9603 T
+F1 F
+(The compiler is called ) 223.8192 107.1862 T
+F5 F
+(m2c) 354.8013 107.1862 T
+F1 F
+(. Modula-2 source filenames end with ) 378.6258 107.1862 T
+F1 F
+(a ) 223.8192 91.7037 T
+F5 F
+(.mod) 233.7399 91.7037 T
+F1 F
+( suffix. For simple programs such as this example, the ) 261.9181 91.7037 T
+3 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Times-Bold Courier Times-Italic 
+%%PageBoundingBox: 51 42 608 844 
+
+%%Page: 4 4 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+4 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 51.1294 42.8742 T
+F1 F
+(A-4) 586.2815 42.8742 T
+F1 F
+(compile and link steps may be combined. For more information ) 223.8192 846.7747 T
+F1 F
+(on the Modula-2 compiler, see the) 223.8192 831.2922 T
+/F2 /Times-Italic 14.2917 DF
+( Sun UNIX Interface Refer-) 419.9002 831.2922 T
+F2 F
+(ence Manual) 223.8192 815.8097 T
+F1 F
+(, Section 1, under ) 298.04 815.8097 T
+F2 F
+(m2c) 402.0357 815.8097 T
+F1 F
+(. For general information on ) 425.855 815.8097 T
+F1 F
+(Modula-2 in the Sun environment, please see  ) 223.8192 800.3271 T
+F2 F
+(Using Modula-2 ) 489.3855 800.3271 T
+F2 F
+(on the Sun Workstation) 223.8192 784.8446 T
+F1 F
+(. ) 357.5979 784.8446 T
+/F3 /Times-Bold 16.6737 DF
+(A.6) 51.1294 752.6886 T
+F3 F
+(Assembly Languages) 223.8192 752.6886 T
+F1 F
+(It is generally not a good practice to program at this level ) 223.8192 726.4874 T
+F1 F
+(because it severely restricts portability. Also,  Sun\325s compilers ) 223.8192 711.0049 T
+F1 F
+(can efficiently generate optimized code at different levels, elimi-) 223.8192 695.5223 T
+F1 F
+(nating the need for assembly language programming. However, ) 223.8192 680.0398 T
+F1 F
+(for those who still like to program in assembly, Sun supports ) 223.8192 664.5573 T
+F1 F
+(calling between assembly and other high-level languages. ) 223.8192 649.0748 T
+F1 F
+(Between Sun\325s different systems, there are three instruction ) 223.8192 633.5922 T
+F1 F
+(sets: Motorola 680X0, Intel 80386 for the new Sun386) 223.8192 618.1097 T
+F2 F
+(i) 537.024 618.1097 T
+F1 F
+(, and ) 541.0063 618.1097 T
+F1 F
+(Sun\325s SPARC. In the following examples, a high-level language ) 223.8192 602.6272 T
+F1 F
+(calls an assembly routine that increments the value of a vari-) 223.8192 587.1446 T
+F1 F
+(able by one that is passed to it.) 223.8192 571.6621 T
+F3 F
+(A.6.1) 51.1294 529.9784 T
+F3 F
+(Motorola 68020;  Pascal Calls Assembly ) 222.6282 529.9784 T
+/F4 /Times-Bold 14.2917 DF
+(main.p:) 136.8788 503.7772 T
+/F5 /Courier 14.2917 DF
+(program main\(input, output\);) 179.7535 488.2946 T
+F5 F
+(var) 179.7535 471.6212 T
+F5 F
+(x:integer;) 221.4372 454.9477 T
+F5 F
+(procedure assfunc\(var x:integer\);) 179.7535 438.2742 T
+F5 F
+(* declare the assembly routine *\)) 179.7535 421.6007 T
+F5 F
+(external c;) 179.7535 404.9272 T
+F5 F
+(begin) 179.7535 388.2537 T
+F5 F
+(x := 1000;) 221.4372 354.9067 T
+F5 F
+(writeln\(\325x before call = \325, x\);) 221.4372 338.2332 T
+F5 F
+(ssfunc\(x\);) 221.4372 321.5597 T
+F5 F
+(writeln\(\325x after call = \325, x\);) 221.4372 304.8862 T
+F5 F
+(end.) 179.7535 288.2127 T
+F4 F
+(assfunc.s:) 136.8788 253.6748 T
+F5 F
+(.globl        _assfunc) 179.7535 238.1923 T
+F5 F
+(_assfunc:) 179.7535 221.5188 T
+F5 F
+(link) 221.4372 204.8453 T
+F5 F
+(a6, #0) 265.5029 204.8453 T
+F5 F
+(movl) 221.4372 188.1718 T
+F5 F
+(a6@\(8\), a0) 265.5029 188.1718 T
+F5 F
+(movl) 221.4372 171.4983 T
+F5 F
+(a0@, d0) 265.5029 171.4983 T
+F5 F
+(ovl) 221.4372 154.8248 T
+F5 F
+(d0, a0@) 265.5029 154.8248 T
+F5 F
+(unlk) 221.4372 138.1513 T
+F5 F
+(a6) 265.5029 138.1513 T
+F5 F
+(rts) 221.4372 121.4778 T
+4 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Times-Italic Times-Bold Courier 
+%%PageBoundingBox: 51 42 608 846 
+
+%%Page: 5 5 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+5 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 418.337 42.8742 T
+F1 F
+(A-5) 51.1294 42.8742 T
+F1 F
+(To compile this example, type:) 223.8192 846.7747 T
+/F2 /Courier 14.2917 DF
+(% pc main.p assfunc.s -o executable) 136.8788 820.5735 T
+/F3 /Times-Bold 16.6737 DF
+(A.6.2) 51.1294 788.4175 T
+F3 F
+(Intel 80386; C Calls Assembly) 222.6282 788.4175 T
+/F4 /Times-Bold 14.2917 DF
+(main.c:) 136.8788 762.2163 T
+F2 F
+(include <stdio.h>) 179.7535 745.5428 T
+F2 F
+(main\(\)) 179.7535 728.8693 T
+F2 F
+({) 179.7535 712.1958 T
+F2 F
+(int x;) 221.4372 695.5223 T
+F2 F
+(x = 1000;) 221.4372 662.1754 T
+F2 F
+(printf\("x before call = %d\\n", x\);) 221.4372 645.5019 T
+F2 F
+(assfunc\(&x\);) 221.4372 628.8284 T
+F2 F
+(printf\("x after call = %d\\n", x\);) 221.4372 612.1549 T
+F2 F
+(}) 179.7535 595.4814 T
+F4 F
+(assfunc.s:) 136.8788 560.9434 T
+F2 F
+(.file     "assfunc.s") 179.7535 544.2699 T
+F2 F
+(.globl     assfunc) 179.7535 527.5965 T
+F2 F
+(assfunc:) 179.7535 510.923 T
+F2 F
+(pushl) 221.4372 494.2495 T
+F2 F
+(%ebp) 265.5029 494.2495 T
+F2 F
+(movl) 221.4372 477.576 T
+F2 F
+(%esp, %ebp) 265.5029 477.576 T
+F2 F
+(movl) 221.4372 460.9025 T
+F2 F
+(8\(%esp\), %eax) 265.5029 460.9025 T
+F2 F
+(incl) 221.4372 444.229 T
+F2 F
+(\(%eax\)) 265.5029 444.229 T
+F2 F
+(leave) 221.4372 427.5555 T
+F2 F
+(ret) 221.4372 410.882 T
+F3 F
+(A.6.3) 51.1294 378.726 T
+F3 F
+(SPARC; FORTRAN Calls Assembly) 222.6282 378.726 T
+F1 F
+(To compile this program, type:) 223.8192 346.57 T
+F2 F
+(% cc main.c assfunc.s -o executable) 136.8788 320.3688 T
+F4 F
+(main.f:) 136.8788 285.8308 T
+F2 F
+(program main) 179.7535 270.3483 T
+F2 F
+(integer x) 179.7535 253.6748 T
+F2 F
+(x = 1000) 179.7535 237.0013 T
+F2 F
+(print *, \325x before call = \325, x) 179.7535 220.3278 T
+F2 F
+(call assfunc\(x\)) 179.7535 203.6543 T
+F2 F
+(print *, \325x after call = \325, x) 179.7535 186.9808 T
+F2 F
+(stop) 179.7535 170.3073 T
+F2 F
+(end) 179.7535 153.6338 T
+5 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Courier Times-Bold 
+%%PageBoundingBox: 51 42 608 846 
+
+%%Page: 6 6 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+6 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 51.1294 42.8742 T
+F1 F
+(A-6) 586.2815 42.8742 T
+/F2 /Courier-Bold 14.2917 DF
+(assfunc.s:) 136.8788 846.7747 T
+/F3 /Courier 14.2917 DF
+(.global) 179.7535 831.2922 T
+F3 F
+(_assfunc_) 239.778 831.2922 T
+F3 F
+(_assfunc_:) 179.7535 814.6187 T
+F3 F
+(ld) 179.7535 797.9452 T
+F3 F
+([%o0], %o1) 221.4372 797.9452 T
+F3 F
+(inc) 179.7535 781.2717 T
+F3 F
+(%o1) 221.4372 781.2717 T
+F3 F
+(st) 179.7535 764.5982 T
+F3 F
+(%o1, [%o0]) 221.4372 764.5982 T
+F3 F
+(retl) 179.7535 747.9247 T
+F3 F
+(add) 179.7535 731.2513 T
+F3 F
+(%g0,0,%o0) 221.4372 731.2513 T
+F1 F
+(To compile this program, type:) 223.8192 701.4772 T
+F3 F
+(% f77 main.f assfunc.s) 136.8788 675.276 T
+/F4 /Times-Bold 16.6737 DF
+(A.7) 51.1294 645.5019 T
+F4 F
+(Sockets) 223.8192 645.5019 T
+F3 F
+(/*************************) 136.8788 608.582 T
+F3 F
+(* socketsample_server.c *) 136.8788 591.9085 T
+F3 F
+(*************************/) 136.8788 575.235 T
+F3 F
+(}) 136.8788 558.5615 T
+F3 F
+(/* ) 51.1294 541.888 T
+F3 F
+(         Server.c) 51.1294 508.541 T
+F3 F
+(         opens a socket in the internet domain \(AF_INET\) and ) 51.1294 475.194 T
+F3 F
+(binds to a port \(IPPORT_RESERVED + 100\). It then listens on that ) 51.1294 458.5206 T
+F3 F
+(port. Once a connection is requested and made, the server and ) 51.1294 441.8471 T
+F3 F
+(client communicate with regular "read" and "write" system calls) 51.1294 425.1736 T
+F3 F
+(*/ ) 51.1294 394.2085 T
+F3 F
+(#include <stdio.h> ) 51.1294 363.2435 T
+F3 F
+(#include <sys/types.h> ) 51.1294 346.57 T
+F3 F
+(#include <sys/socket.h> ) 51.1294 329.8965 T
+F3 F
+(#include <netinet/in.h> ) 51.1294 313.223 T
+F3 F
+(void sighandler\(\);) 51.1294 282.2579 T
+F3 F
+(main\(\) ) 51.1294 265.5844 T
+F3 F
+({ ) 51.1294 248.9109 T
+F3 F
+(int sd, ns; ) 120.2053 217.9459 T
+F3 F
+(char inbuf[256], outbuf[256]; ) 120.2053 201.2724 T
+F3 F
+(struct sockaddr_in sockaddr, from; ) 120.2053 184.5989 T
+F3 F
+(int fromlen, rt; ) 120.2053 167.9254 T
+F3 F
+(sockaddr.sin_port = IPPORT_RESERVED + 100; ) 120.2053 151.2519 T
+F3 F
+(sd = socket\(AF_INET, SOCK_STREAM, 0\); ) 120.2053 134.5784 T
+F3 F
+(if \(bind\(sd, \(char *\)&sockaddr, sizeof\(sockaddr\)\) < 0\) ) 120.2053 117.9049 T
+F3 F
+({ ) 120.2053 101.2314 T
+6 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Courier-Bold Courier Times-Bold 
+%%PageBoundingBox: 51 42 608 846 
+
+%%Page: 7 7 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+7 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 418.337 42.8742 T
+F1 F
+(A-7) 51.1294 42.8742 T
+/F2 /Courier 14.2917 DF
+(printf\("bind failed.\\n"\); ) 188.0902 847.9657 T
+F2 F
+(perror\("bind"\); ) 188.0902 831.2922 T
+F2 F
+(exit\(1\); ) 188.0902 814.6187 T
+F2 F
+(} ) 120.2053 797.9452 T
+F2 F
+(listen\(sd, 1\); ) 120.2053 781.2717 T
+F2 F
+(fromlen = sizeof\(from\); ) 120.2053 764.5982 T
+F2 F
+(ns = accept\(sd, &from, &fromlen\); ) 120.2053 747.9247 T
+F2 F
+(close\(sd\); ) 120.2053 731.2513 T
+F2 F
+(printf\("Waiting for message ......\\n"\); ) 120.2053 714.5778 T
+F2 F
+(while\(1\) ) 120.2053 697.9043 T
+F2 F
+({ ) 120.2053 681.2308 T
+F2 F
+(if \(\(rt = read\(ns, inbuf, sizeof\(inbuf\)\)\) == 0\) ) 188.0902 664.5573 T
+F2 F
+(continue; ) 51.1294 647.8838 T
+F2 F
+(inbuf[rt] = \325\\0\325; ) 188.0902 631.2103 T
+F2 F
+(printf\("Server read: %s\\n", inbuf\); ) 188.0902 614.5368 T
+F2 F
+(printf\("type in your message: "\); ) 188.0902 597.8633 T
+F2 F
+(gets\(outbuf\); ) 188.0902 581.1898 T
+F2 F
+(write\(ns, outbuf, strlen\(outbuf\)\); ) 188.0902 564.5163 T
+F2 F
+(printf\("Wait for message ......\\n"\); ) 188.0902 547.8428 T
+F2 F
+(} ) 120.2053 531.1693 T
+F2 F
+(} ) 51.1294 514.4958 T
+F2 F
+(/*************************) 179.7535 497.8224 T
+F2 F
+( * socketsample_client.c *) 136.8788 481.1489 T
+F2 F
+( *************************/) 136.8788 464.4754 T
+F2 F
+(/*) 136.8788 447.8019 T
+F2 F
+(/*) 51.1294 414.4549 T
+F2 F
+(          Client.c) 51.1294 381.1079 T
+F2 F
+(          opens a socket in the internet domain \(AF_INET\) and ) 51.1294 347.7609 T
+F2 F
+(connects to port \(IPPORT_RESERVED + 100\) on a remote host, in ) 51.1294 331.0874 T
+F2 F
+(this example "soorya". Once this connection is established, the) 51.1294 314.4139 T
+F2 F
+(client and thre remote host communicate via regular "read" and ) 51.1294 297.7404 T
+F2 F
+("write" system calls ) 51.1294 281.067 T
+F2 F
+(*/) 51.1294 250.1019 T
+F2 F
+(#include <stdio.h> ) 51.1294 233.4284 T
+F2 F
+(#include <sys/types.h> ) 51.1294 216.7549 T
+F2 F
+(#include <sys/socket.h> ) 51.1294 200.0814 T
+F2 F
+(#include <netinet/in.h> ) 51.1294 183.4079 T
+F2 F
+(#include <netdb.h> ) 51.1294 166.7344 T
+F2 F
+(main\(\) ) 51.1294 135.7694 T
+F2 F
+({ ) 51.1294 119.0959 T
+7 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Courier 
+%%PageBoundingBox: 51 42 608 847 
+
+%%Page: 8 8 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+8 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 51.1294 42.8742 T
+F1 F
+(A-8) 586.2815 42.8742 T
+/F2 /Courier 14.2917 DF
+(int sd, rt; ) 120.2053 847.9657 T
+F2 F
+(char outbuf[256], inbuf[256]; ) 120.2053 831.2922 T
+F2 F
+(struct sockaddr_in sockaddr; ) 120.2053 814.6187 T
+F2 F
+(struct hostent *hp; ) 120.2053 797.9452 T
+F2 F
+(if \(\(hp = gethostbyname\("soorya"\)\) == NULL\) ) 120.2053 781.2717 T
+F2 F
+({ ) 120.2053 764.5982 T
+F2 F
+(printf\("unknown host\\n"\); ) 188.0902 747.9247 T
+F2 F
+(exit\(1\); ) 188.0902 731.2513 T
+F2 F
+(} ) 120.2053 714.5778 T
+F2 F
+(bzero\(\(char *\)&sockaddr, sizeof\(sockaddr\)\); ) 120.2053 697.9043 T
+F2 F
+(bcopy\(hp->h_addr, \(char *\)&sockaddr.sin_addr, hp-) 120.2053 681.2308 T
+F2 F
+(>h_length\); ) 51.1294 664.5573 T
+F2 F
+(sockaddr.sin_family = AF_INET; ) 120.2053 647.8838 T
+F2 F
+(sockaddr.sin_port = IPPORT_RESERVED + 100; ) 120.2053 631.2103 T
+F2 F
+(sd = socket\(AF_INET, SOCK_STREAM, 0\); ) 120.2053 614.5368 T
+F2 F
+(if \(connect\(sd, &sockaddr, sizeof\(sockaddr\)\) == -1\) ) 120.2053 597.8633 T
+F2 F
+({ ) 120.2053 581.1898 T
+F2 F
+(printf\("Connect failed.\\n"\); ) 188.0902 564.5163 T
+F2 F
+(perror\("connect"\); ) 188.0902 547.8428 T
+F2 F
+(exit\(1\); ) 188.0902 531.1693 T
+F2 F
+(} ) 120.2053 514.4958 T
+F2 F
+(for \(;;\) ) 120.2053 497.8224 T
+F2 F
+({ ) 120.2053 481.1489 T
+F2 F
+(printf\("type in your message: "\); ) 188.0902 464.4754 T
+F2 F
+(gets\(outbuf\); ) 188.0902 447.8019 T
+F2 F
+(write\(sd, outbuf, strlen\(outbuf\)\); ) 188.0902 431.1284 T
+F2 F
+(printf\("Waiting for message ......\\n"\); ) 188.0902 414.4549 T
+F2 F
+(while \(1\) ) 188.0902 397.7814 T
+F2 F
+({ ) 188.0902 381.1079 T
+F2 F
+(if \(\(rt = read\(sd, inbuf, sizeof\(inbuf\)\)\) ) 257.1661 364.4344 T
+F2 F
+(== 0\) ) 51.1294 347.7609 T
+F2 F
+(continue; ) 257.1661 331.0874 T
+F2 F
+(inbuf[rt] = \325\\0\325; ) 257.1661 314.4139 T
+F2 F
+(printf\("Client read: %s\\n", inbuf\); ) 257.1661 297.7404 T
+F2 F
+(break; ) 257.1661 281.067 T
+F2 F
+(} ) 188.0902 264.3935 T
+F2 F
+(} ) 120.2053 247.72 T
+F2 F
+(} ) 51.1294 231.0465 T
+F1 F
+(These two programs illustrate above how two processes can ) 223.8192 178.6441 T
+F1 F
+(communicate via a socket.  The first program, socketsam-) 223.8192 163.1615 T
+F1 F
+(ple_server.c, listens for input on the socket and echoes to the ) 223.8192 147.679 T
+F1 F
+(screen whatever characters come in.  The second program, ) 223.8192 132.1965 T
+F1 F
+(socketsample_client.c, prompts the user to type in a message; ) 223.8192 116.714 T
+F1 F
+(this message is sent to the server via the socket.) 223.8192 101.2314 T
+8 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Courier 
+%%PageBoundingBox: 51 42 617 847 
+
+%%Page: 9 9 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+9 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 418.337 42.8742 T
+F1 F
+(A-9) 51.1294 42.8742 T
+F1 F
+(To compile the programs, type the following two lines:) 223.8192 846.7747 T
+/F2 /Courier 14.2917 DF
+(% cc socketsample_server.c -o socketsample_server) 136.8788 820.5735 T
+F2 F
+(% cc socketsample_client.c -o socketsample_client) 136.8788 803.9 T
+F1 F
+(To execute the programs, first run the server in background:) 223.8192 774.1259 T
+F2 F
+(% socketsample_server &) 136.8788 747.9247 T
+F1 F
+(Then run the client:) 223.8192 718.1507 T
+F2 F
+(% socketsample_client) 136.8788 691.9494 T
+F1 F
+(The client will prompt you for messages to be sent to the serv-) 223.8192 662.1754 T
+F1 F
+(er. When you are finished, type ) 223.8192 646.6928 T
+F2 F
+(Control-C) 407.1903 646.6928 T
+F1 F
+( at the Type in your ) 484.3611 646.6928 T
+F1 F
+(message: prompt.) 223.8192 630.0193 T
+/F3 /Times-Bold 16.6737 DF
+(A.8) 51.1294 597.8633 T
+F3 F
+(Remote Procedure Calls \(RPC\)) 223.8192 597.8633 T
+F2 F
+(/**********************) 136.8788 560.9434 T
+F2 F
+( * rpcsample_server.c *) 136.8788 544.2699 T
+F2 F
+( **********************) 136.8788 527.5965 T
+F2 F
+(#include <rpc/rpc.h>) 136.8788 494.2495 T
+F2 F
+(char *add_one\(\);) 136.8788 460.9025 T
+F2 F
+(main\(\)) 136.8788 444.229 T
+F2 F
+({) 136.8788 427.5555 T
+F2 F
+(/* Register the "add_one" routine */) 179.7535 410.882 T
+F2 F
+6.4312 0 32 (registerrpc\(0x20000100, 1, 1, add_one, xdr_int,) 179.7535 394.2085 W
+F2 F
+(xdr_int\);) 136.8788 377.535 T
+F2 F
+(/* Run forever */) 179.7535 344.188 T
+F2 F
+(svc_run\(\);) 179.7535 327.5145 T
+F2 F
+(}) 136.8788 310.841 T
+F2 F
+(char *add_one\(input_value\)) 136.8788 277.4941 T
+F2 F
+(char *input_value;) 136.8788 260.8206 T
+F2 F
+({) 136.8788 244.1471 T
+F2 F
+(int return_me;) 179.7535 210.8001 T
+F2 F
+(/* Think of input_value as a pointer to an     */) 179.7535 177.4531 T
+F2 F
+(/* integer; take what it points to, and add 1. */) 179.7535 160.7796 T
+F2 F
+(return_me = *\(int *\)input_value + 1;) 179.7535 144.1061 T
+F2 F
+(/* Return a pointer to return_me, cast as a    */) 179.7535 110.7591 T
+F2 F
+(/* pointer to a char instead of an int because */) 179.7535 94.0856 T
+9 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Courier Times-Bold 
+%%PageBoundingBox: 51 42 608 846 
+
+%%Page: 10 10 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+10 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 51.1294 42.8742 T
+F1 F
+(A-10) 579.1357 42.8742 T
+/F2 /Courier 14.2917 DF
+(/* that\325s what XDR expects.                    */) 179.7535 847.9657 T
+F2 F
+(return\(\(char *\)&return_me\);) 179.7535 831.2922 T
+F2 F
+(}) 136.8788 814.6187 T
+F2 F
+(/**********************) 179.7535 781.2717 T
+F2 F
+( * rpcsample_client.c *) 179.7535 764.5982 T
+F2 F
+( **********************/) 179.7535 747.9247 T
+F2 F
+(#include <rpc/rpc.h>) 136.8788 714.5778 T
+F2 F
+(main\(argc, argv\)) 136.8788 681.2308 T
+F2 F
+(int argc;) 136.8788 664.5573 T
+F2 F
+(char *argv[];) 136.8788 647.8838 T
+F2 F
+({) 136.8788 631.2103 T
+F2 F
+(int argument, result;) 179.7535 614.5368 T
+F2 F
+2.8583 0 32 (/* Check that there are command-line parameters.) 179.7535 581.1898 W
+F2 F
+(*/) 136.8788 564.5163 T
+F2 F
+(if \(argc != 3\) {) 179.7535 547.8428 T
+F2 F
+52.0451 0 32 (printf\("Usage: %s server_hostname) 221.4372 531.1693 W
+F2 F
+(input_value\\n",) 136.8788 514.4958 T
+F2 F
+(        argv[0]\);) 221.4372 497.8224 T
+F2 F
+(exit\(1\);) 221.4372 481.1489 T
+F2 F
+(}) 179.7535 464.4754 T
+F2 F
+5.7166 0 32 (/* Convert command-line parameter string to an) 179.7535 447.8019 W
+F2 F
+(integer.  */) 136.8788 431.1284 T
+F2 F
+(argument = atoi\(argv[2]\);) 179.7535 414.4549 T
+F2 F
+(/* Make the rpc call.  */) 179.7535 397.7814 T
+F2 F
+(callrpc\(argv[1], 0x20000100, 1, 1, ) 179.7535 381.1079 T
+F2 F
+(xdr_int, &argument,xdr_int, &result\);) 265.5029 364.4344 T
+F2 F
+(/* Print result.  */) 179.7535 347.7609 T
+F2 F
+(printf\("Result = %d\\n", result\);) 179.7535 331.0874 T
+F2 F
+(}) 136.8788 314.4139 T
+F1 F
+(These two programs above show how to implement a simple ) 223.8192 277.4941 T
+F1 F
+(RPC client/server  pair.) 223.8192 262.0115 T
+F1 F
+(The server registers a routine called add_one, which takes  an ) 223.8192 241.7652 T
+F1 F
+(integer input, adds one, and returns the integer result.  This  ) 223.8192 226.2826 T
+F1 F
+(routine is registered with program number = 0x20000100, ver-) 223.8192 210.8001 T
+F1 F
+(sion  number = 1, and procedure number = 1. ) 223.8192 195.3176 T
+F1 F
+(To compile the server, type:) 223.8192 171.4983 T
+F2 F
+(% cc rpcsample_server.c -o rpcsample_server) 136.8788 145.2971 T
+10 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Courier 
+%%PageBoundingBox: 51 42 608 847 
+
+%%Page: 11 11 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+11 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 418.337 42.8742 T
+F1 F
+(A-11) 51.1294 42.8742 T
+F1 F
+(To compile the client, type:) 223.8192 846.7747 T
+/F2 /Courier 14.2917 DF
+(% cc rpcsample_client.c -o rpcsample_client) 136.8788 820.5735 T
+F1 F
+(To execute the programs, first run the server on the host of your ) 223.8192 790.7994 T
+F1 F
+(choice \(it could be  the one you are sitting at or any other one on ) 223.8192 775.3169 T
+F1 F
+(the network.\)  To run the client, type ) 223.8192 759.8344 T
+F2 F
+(rpcsample_client) 437.3589 759.8344 T
+F1 F
+(, fol-) 574.558 759.8344 T
+F1 F
+(lowed by the name of the  machine which is running the server ) 223.8192 743.1609 T
+F1 F
+(program, followed by an integer.  For example, if your server ) 223.8192 727.6784 T
+F1 F
+(program is running on a machine named  terrapin and you want ) 223.8192 712.1958 T
+F1 F
+(to know what the next number after 11 is,  type:) 223.8192 696.7133 T
+F2 F
+(% rpcsample_client terrapin 11) 136.8788 670.5121 T
+F1 F
+(The client program will send 11 to terrapin as a parameter of the ) 223.8192 640.738 T
+F1 F
+(add_one function.  Terrapin will add 1 to 11 and return the ) 223.8192 625.2555 T
+F1 F
+(result  to the local machine, which will output:) 223.8192 609.7729 T
+F2 F
+(Result = 12) 136.8788 583.5717 T
+F1 F
+(For more information on RPC, please refer to the ) 223.8192 553.7977 T
+/F3 /Times-Italic 14.2917 DF
+(Sun Network ) 508.8168 553.7977 T
+F3 F
+(Programming  Manual) 223.8192 538.3151 T
+F1 F
+(.  For more sophisticated RPC program-) 355.6112 538.3151 T
+F1 F
+(ming, Sun provides a code-generation tool  named rpcgen.  This ) 223.8192 522.8326 T
+F1 F
+(tool is also described in the ) 223.8192 507.3501 T
+F3 F
+(Network  Programming Manual) 383.3897 507.3501 T
+F1 F
+(.) 567.2075 507.3501 T
+11 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Courier Times-Italic 
+%%PageBoundingBox: 51 42 608 846 
+
+%%Page: 12 12 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+12 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 51.1294 42.8742 T
+F1 F
+(A-12) 579.1357 42.8742 T
+/F2 /Times-Bold 16.6737 DF
+(A.9) 51.1294 844.3928 T
+F2 F
+(External Data Representation \(XDR\)) 223.8192 844.3928 T
+/F3 /Courier 14.2917 DF
+(/*********************\\) 179.7535 807.4729 T
+F3 F
+( * xdrsample_server.c *) 179.7535 790.7994 T
+F3 F
+(\\**********************/) 179.7535 774.1259 T
+F3 F
+(#include <rpc/rpc.h>) 136.8788 740.779 T
+F3 F
+(struct int_and_char_struct {) 136.8788 707.432 T
+F3 F
+(int i;) 179.7535 690.7585 T
+F3 F
+(char c;) 179.7535 674.085 T
+F3 F
+(};) 136.8788 657.4115 T
+F3 F
+(xdr_int_and_char\(xdrsp, int_and_char_struct_ptr\)) 136.8788 624.0645 T
+F3 F
+(XDR *xdrsp;) 136.8788 607.391 T
+F3 F
+(struct int_and_char_struct *int_and_char_struct_ptr;) 136.8788 590.7175 T
+F3 F
+({) 136.8788 574.044 T
+F3 F
+(if \(!xdr_int\(xdrsp, &int_and_char_struct_ptr->i\)\)) 179.7535 557.3705 T
+F3 F
+(return\(FALSE\);) 221.4372 540.6971 T
+F3 F
+(if \(!xdr_char\(xdrsp, &int_and_char_struct_ptr->c\)\)) 179.7535 524.0236 T
+F3 F
+(return\(FALSE\);) 221.4372 507.3501 T
+F3 F
+(return\(TRUE\);) 179.7535 490.6766 T
+F3 F
+(}) 136.8788 474.0031 T
+F3 F
+(char *add_one\(\);) 136.8788 440.6561 T
+F3 F
+(main\(\)) 136.8788 407.3091 T
+F3 F
+({) 136.8788 390.6356 T
+F3 F
+(/* Register the "add_one" routine */) 179.7535 373.9621 T
+F3 F
+(registerrpc\(0x20000101, 1, 1, ) 179.7535 357.2886 T
+F3 F
+(add_one, xdr_int_and_char, xdr_int_and_char\);) 221.4372 340.6151 T
+F3 F
+(/* Run forever */) 179.7535 307.2682 T
+F3 F
+(svc_run\(\);) 179.7535 290.5947 T
+F3 F
+(}) 136.8788 273.9212 T
+F3 F
+(char *add_one\(input_value\)) 136.8788 240.5742 T
+F3 F
+(char *input_value;) 136.8788 223.9007 T
+F3 F
+({) 136.8788 207.2272 T
+F3 F
+(struct int_and_char_struct return_me;) 179.7535 190.5537 T
+F3 F
+(struct int_and_char_struct *input_ptr;) 179.7535 173.8802 T
+F3 F
+(input_ptr = \(struct int_and_char_struct *\)) 179.7535 140.5332 T
+F3 F
+(input_value;) 221.4372 123.8597 T
+F3 F
+(return_me.i = input_ptr->i + 1;) 179.7535 107.1862 T
+F3 F
+(return_me.c = input_ptr->c + 1;) 179.7535 90.5128 T
+12 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Times-Bold Courier 
+%%PageBoundingBox: 51 42 608 844 
+
+%%Page: 13 13 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+13 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 418.337 42.8742 T
+F1 F
+(A-13) 51.1294 42.8742 T
+/F2 /Courier 14.2917 DF
+(return\(\(char *\)&return_me\);) 179.7535 847.9657 T
+1 g
+2 setlinecap
+51.1294 857.4934 m
+557.371 x
+-771.7445 y
+-557.371 x
+eofill
+1 1 1 0 C
+F2 F
+(}) 136.8788 847.9657 T
+F2 F
+(/*********************) 179.7535 814.6187 T
+F2 F
+(* xdrsample_client.c *) 179.7535 797.9452 T
+F2 F
+(\\*********************/) 179.7535 781.2717 T
+F2 F
+(#include <rpc/rpc.h>) 136.8788 764.5982 T
+F2 F
+(struct int_and_char_struct {) 136.8788 731.2513 T
+F2 F
+(int i;) 179.7535 714.5778 T
+F2 F
+(char c;) 179.7535 697.9043 T
+F2 F
+(};) 136.8788 681.2308 T
+F2 F
+(static struct int_and_char_struct arguments, results;) 136.8788 647.8838 T
+F2 F
+(xdr_int_and_char\(xdrsp, int_and_char_struct_ptr\)) 136.8788 614.5368 T
+F2 F
+(XDR *xdrsp;) 136.8788 597.8633 T
+F2 F
+(struct int_and_char_struct *int_and_char_struct_ptr;) 136.8788 581.1898 T
+F2 F
+({) 136.8788 564.5163 T
+F2 F
+(if \(!xdr_int\(xdrsp, &int_and_char_struct_ptr->i\)\)) 179.7535 547.8428 T
+F2 F
+(return\(FALSE\);) 221.4372 531.1693 T
+F2 F
+(if \(!xdr_char\(xdrsp, &int_and_char_struct_ptr->c\)\)) 179.7535 514.4958 T
+F2 F
+(return\(FALSE\);) 221.4372 497.8224 T
+F2 F
+(return\(TRUE\);) 179.7535 481.1489 T
+F2 F
+(}) 136.8788 464.4754 T
+F2 F
+(main\(argc, argv\)) 136.8788 431.1284 T
+F2 F
+(int argc;) 136.8788 414.4549 T
+F2 F
+(char *argv[];) 136.8788 397.7814 T
+F2 F
+({) 136.8788 381.1079 T
+F2 F
+2.8583 0 32 (/* Check that there are command-line parameters.) 179.7535 364.4344 W
+F2 F
+(*/) 136.8788 347.7609 T
+F2 F
+(if \(argc != 4\) {) 179.7535 331.0874 T
+F2 F
+23.2595 0 32 (printf\("Usage: %s server_hostname int) 221.4372 314.4139 W
+F2 F
+(char\\n", argv[0]\);) 136.8788 297.7404 T
+F2 F
+(exit\(1\);) 221.4372 281.067 T
+F2 F
+(}) 179.7535 264.3935 T
+F2 F
+(/* Store command-line parameters in struct.  */) 179.7535 247.72 T
+F2 F
+(arguments.i = atoi\(argv[2]\);) 179.7535 231.0465 T
+F2 F
+(arguments.c = argv[3][0];) 179.7535 214.373 T
+F2 F
+(/* Make the rpc call.  */) 179.7535 197.6995 T
+F2 F
+(callrpc\(argv[1], 0x20000101, 1, 1,) 179.7535 181.026 T
+F2 F
+(xdr_int_and_char, &arguments,) 179.7535 164.3525 T
+F2 F
+(xdr_int_and_char, &results\);) 179.7535 147.679 T
+F2 F
+(/* Print results.  */) 179.7535 131.0055 T
+F2 F
+(printf\("Result = %d   %c\\n", results.i, results.c\);) 179.7535 114.332 T
+F2 F
+(}) 136.8788 97.6585 T
+13 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Courier 
+%%PageBoundingBox: 51 42 617 857 
+
+%%Page: 14 14 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+14 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 51.1294 42.8742 T
+F1 F
+(A-14) 579.1357 42.8742 T
+F1 F
+(These programs above illustrate the user-defined XDR facility ) 223.8192 826.5284 T
+F1 F
+(of Remote Procedure Calls \(RPCs\).) 223.8192 811.0458 T
+F1 F
+(Simple RPC calls, as illustrated in the last section, pass single ) 223.8192 790.7994 T
+F1 F
+(parameters and return values.  However, it is sometimes desir-) 223.8192 775.3169 T
+F1 F
+(able to pass more complicated values, such as strings or ) 223.8192 759.8344 T
+F1 F
+(structs.  To do this, a programmer must concoct a custom XDR ) 223.8192 744.3519 T
+F1 F
+(call out of the standard building blocks.) 223.8192 728.8693 T
+F1 F
+(In our example, we pass a struct called an int_and_char_struct, ) 223.8192 708.6229 T
+F1 F
+(which consists of one integer and one character.  The client ini-) 223.8192 693.1404 T
+F1 F
+(tializes this struct from the user\325s command line and passes it ) 223.8192 677.6579 T
+F1 F
+(to the server.  The server increments both fields of its input ) 223.8192 662.1754 T
+F1 F
+(struct and returns the results in another int_and_char_struct.) 223.8192 646.6928 T
+F1 F
+(Both the server and the client contain the routine ) 223.8192 626.4464 T
+F1 F
+(xdr_int_and_char\(\), which handles translation between ) 223.8192 610.9639 T
+F1 F
+(int_and_char_structs and XDR. The xdr_int_and_char\(\) routine ) 223.8192 595.4814 T
+F1 F
+(just calls xdr_int\(\) and xdr_char\(\) in turn, since the struct  con-) 223.8192 579.9989 T
+F1 F
+(sists of an int followed by a char.) 223.8192 564.5163 T
+F1 F
+(Correct programming style calls for the definition of the  ) 223.8192 544.2699 T
+F1 F
+(int_and_char_struct structure to be in a *.h header file, and for ) 223.8192 528.7874 T
+F1 F
+(xdr_int_and_char\(\) to be in its own module, which is linked with ) 223.8192 513.3049 T
+F1 F
+(the server and client programs.  This ensures that there is only  ) 223.8192 497.8224 T
+F1 F
+(one version of the struct definition and the xdr routine.  We ) 223.8192 482.3398 T
+F1 F
+(have neglected good style in this case to make the example ) 223.8192 466.8573 T
+F1 F
+(more clear, but we need to emphasize that you should not do ) 223.8192 451.3748 T
+F1 F
+(this.) 223.8192 435.8922 T
+F1 F
+(To compile the programs, type:) 223.8192 412.073 T
+/F2 /Courier 14.2917 DF
+(% cc xdrsample_server.c -o xdrsample_server) 136.8788 385.8718 T
+F2 F
+(% cc xdrsample_client.c -o xdrsample_client) 136.8788 369.1983 T
+F1 F
+(To execute the programs, first run the server on some host, ) 223.8192 339.4242 T
+F1 F
+(preferably in background:) 223.8192 323.9417 T
+F2 F
+(% xdrsample_server &) 136.8788 297.7404 T
+F1 F
+(Then run the client, with three parameters: the name of the host ) 223.8192 267.9664 T
+F1 F
+(on which the server is running, an integer, and a character.  The ) 223.8192 252.4838 T
+F1 F
+(client passes the integer and the character to the server, and ) 223.8192 237.0013 T
+F1 F
+(displays the results.  For example, if you run the server on a ) 223.8192 221.5188 T
+F1 F
+(machine named terrapin and you type:) 223.8192 206.0362 T
+F2 F
+(% xdrsample_client terrapin 4 w) 136.8788 179.835 T
+F1 F
+(Then you would see:) 223.8192 150.0609 T
+F2 F
+(% Result = 5   x) 136.8788 123.8597 T
+14 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Courier 
+%%PageBoundingBox: 51 42 608 826 
+
+%%Page: 15 15 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+15 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 418.337 42.8742 T
+F1 F
+(A-15) 51.1294 42.8742 T
+/F2 /Times-Bold 16.6737 DF
+(A.10) 51.1294 844.3928 T
+F2 F
+(Lisp) 223.8192 844.3928 T
+F1 F
+(The following code uses Lisp to print out ) 223.8192 814.6187 T
+/F3 /Times-Roman 16.6737 DF
+(\322) 463.5936 814.6187 T
+F1 F
+(Hello World.) 471.0 814.6187 T
+F3 F
+(\323) 546.4028 814.6187 T
+F1 F
+( ) 553.8091 814.6187 T
+F1 F
+(Because Lisp is interpreted, all you have to do is simply type:) 223.8192 797.9452 T
+/F4 /Courier 14.2917 DF
+(\(defun hello-world \(\)) 136.8788 771.744 T
+F4 F
+(    \(format t "Hello World ~%"\)\)) 136.8788 755.0705 T
+F1 F
+(This defines the function to the Lisp interpreter.  To evaluate ) 223.8192 725.2964 T
+F1 F
+(the function \(i.e., run the program\) type:) 223.8192 709.8139 T
+F4 F
+(\(hello-world\)) 136.8788 683.6127 T
+F1 F
+(For complete details on Sun\325s Lisp implementation, please  ) 223.8192 653.8386 T
+F1 F
+(refer to the ) 223.8192 638.3561 T
+/F5 /Times-Italic 14.2917 DF
+(Sun Common LISP User\325s Guide ) 290.0844 638.3561 T
+F1 F
+(and the ) 482.6156 638.3561 T
+F5 F
+(Sun  Com-) 527.8685 638.3561 T
+F5 F
+(mon Lisp Reference Manual) 223.8192 622.8736 T
+F1 F
+(.) 385.3808 622.8736 T
+F2 F
+(A.11) 51.1294 583.5717 T
+F2 F
+(SunView) 223.8192 583.5717 T
+F4 F
+(/******************) 179.7535 546.6519 T
+F4 F
+( * sunview_hello.c *) 179.7535 529.9784 T
+F4 F
+( ******************/ ) 179.7535 513.3049 T
+F4 F
+(#include <suntool/sunview.h>  /* Sunview header file */) 136.8788 479.9579 T
+F4 F
+(#include <suntool/canvas.h>   /* Canvas header file */) 136.8788 463.2844 T
+F4 F
+(Frame my_frame;) 136.8788 429.9374 T
+F4 F
+(Canvas my_canvas;) 136.8788 413.2639 T
+F4 F
+(Pixwin *my_pw;) 136.8788 396.5904 T
+F4 F
+(main\(\)) 136.8788 363.2435 T
+F4 F
+({) 136.8788 346.57 T
+F4 F
+(my_frame = window_create\(NULL, FRAME,) 179.7535 329.8965 T
+F4 F
+(FRAME_LABEL, "Hello, world.",) 221.4372 313.223 T
+F4 F
+(0\);) 221.4372 296.5495 T
+F4 F
+(my_canvas = window_create\(my_frame, CANVAS, 0\);) 179.7535 263.2025 T
+F4 F
+(my_pw     = canvas_pixwin\(my_canvas\);) 179.7535 246.529 T
+F4 F
+(pw_vector\(my_pw, 0, 0, 200, 200, PIX_SET, 0\);) 179.7535 229.8555 T
+F4 F
+(window_main_loop\(my_frame\);) 179.7535 196.5085 T
+F4 F
+(}) 136.8788 179.835 T
+F1 F
+(This simple SunView program creates a frame, puts a canvas in ) 223.8192 142.9152 T
+F1 F
+(the frame, opens a pixwin on the canvas, and draws a vector.) 223.8192 127.4326 T
+15 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Times-Bold Courier Times-Italic 
+%%PageBoundingBox: 51 42 608 844 
+
+%%Page: 16 16 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+16 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 51.1294 42.8742 T
+F1 F
+(A-16) 579.1357 42.8742 T
+F1 F
+(To compile it, type:) 223.8192 846.7747 T
+/F2 /Courier 14.2917 DF
+4.8948 0 32 (% cc sv_hello.c -o sv_hello -lsuntool -lsunwindow -) 136.8788 820.5735 W
+F2 F
+(lpixrect) 136.8788 803.9 T
+F1 F
+(You must be in the SunView window system to execute sun-) 223.8192 783.6537 T
+F1 F
+(view_hello.  The tool that sunview_hello creates stays on your ) 223.8192 768.1711 T
+F1 F
+(screen until it is destroyed, which can be done in one of two ) 223.8192 752.6886 T
+F1 F
+(ways.  First, with the mouse in the shelltool window from which ) 223.8192 737.2061 T
+F1 F
+(you invoked sunview_hello, type Control-C.  Or, you can point ) 223.8192 721.7235 T
+F1 F
+(to the tool\325s black border with the mouse, hold down the right ) 223.8192 706.241 T
+F1 F
+(button to bring up a menu, and select Quit.) 223.8192 690.7585 T
+/F3 /Times-Bold 16.6737 DF
+(A.12) 51.1294 658.6025 T
+F3 F
+(NeWS) 223.8192 658.6025 T
+F2 F
+(/************) 136.8788 621.6826 T
+F2 F
+( * hello.ps *) 136.8788 605.0091 T
+F2 F
+( ************/) 136.8788 588.3356 T
+F2 F
+(/hello_world {% x,y => - \( print "Hello World" at x,y\)) 136.8788 554.9886 T
+F2 F
+(moveto) 179.7535 538.3151 T
+F2 F
+(/Times-Roman findfont) 179.7535 521.6416 T
+F2 F
+(15 scalefont) 179.7535 504.9681 T
+F2 F
+(setfont) 179.7535 488.2946 T
+F2 F
+(\(Hello World\) show) 179.7535 471.6212 T
+F2 F
+(showpage) 179.7535 454.9477 T
+F2 F
+(} def) 136.8788 438.2742 T
+F2 F
+(/makewin {% - => - \(builds a test window\)) 136.8788 404.9272 T
+F2 F
+(/win framebuffer /new DefaultWindow send def) 179.7535 388.2537 T
+F2 F
+(%) 557.0508 388.2537 T
+F2 F
+(cliche) 136.8788 371.5802 T
+F2 F
+({) 179.7535 354.9067 T
+F2 F
+(% draw after damage) 221.4372 354.9067 T
+F2 F
+(/PaintClient {10 10 hello_world} def) 221.4372 338.2332 T
+F2 F
+(/FrameLabel \(NeWS Demo\) def) 221.4372 321.5597 T
+F2 F
+(% label window) 452.9606 321.5597 T
+F2 F
+(} win send) 179.7535 304.8862 T
+F2 F
+(% execute contents of) 345.2975 304.8862 T
+F2 F
+(%  {} in win\325s context) 345.2975 288.2127 T
+F2 F
+(/reshapefromuser win send % select size/position) 179.7535 254.8658 T
+F2 F
+(/map win send) 179.7535 238.1923 T
+F2 F
+(      % make visible) 345.2975 238.1923 T
+F2 F
+(} def) 136.8788 221.5188 T
+F2 F
+(makewin) 136.8788 188.1718 T
+F2 F
+(% run the program) 345.2975 188.1718 T
+F1 F
+(This is a sample NeWS program that draws a window on the ) 223.8192 158.3977 T
+F1 F
+(screen and writes ) 223.8192 141.7242 T
+/F4 /Times-Roman 16.6737 DF
+(\322) 326.5993 141.7242 T
+F1 F
+(Hello World) 334.0071 141.7242 T
+F4 F
+(\323) 405.8505 141.7242 T
+F1 F
+( in the window.  Since the ) 413.2568 141.7242 T
+F1 F
+(PostScript is interpreted rather than compiled, it is not neces-) 223.8192 125.0507 T
+F1 F
+(sary to compile the program. ) 223.8192 109.5682 T
+16 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Courier Times-Bold 
+%%PageBoundingBox: 51 42 608 846 
+
+%%Page: 17 17 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+17 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 418.337 42.8742 T
+F1 F
+(A-17) 51.1294 42.8742 T
+F1 F
+( In a terminal emulator window in the NeWS environment,  type:) 223.8192 846.7747 T
+/F2 /Courier 14.2917 DF
+(% psh hello.ps) 136.8788 820.5735 T
+F1 F
+(For more information on NeWS, please refer to the ) 223.8192 790.7994 T
+/F3 /Times-Italic 14.2917 DF
+(Sun NeWS ) 519.9225 790.7994 T
+F3 F
+(1.1 Manual) 223.8192 775.3169 T
+F1 F
+(.  To learn about PostScript, the two standard texts ) 289.7151 775.3169 T
+F1 F
+(are the ) 223.8192 759.8344 T
+F3 F
+(PostScript Language Reference Manual) 265.884 759.8344 T
+F1 F
+( and the ) 494.9309 759.8344 T
+F3 F
+(PostScript Language Tutorial and Cookbook) 223.8192 744.3519 T
+F1 F
+(, both written by ) 481.0859 744.3519 T
+F1 F
+(Adobe Systems and published by Addison-Wesley.  ) 223.8192 728.8693 T
+/F4 /Times-Bold 16.6737 DF
+(A.13) 51.1294 699.0952 T
+F4 F
+(SunCore) 223.8192 699.0952 T
+F2 F
+(/****************) 136.8788 662.1754 T
+F2 F
+( * core_glass.c *) 136.8788 645.5019 T
+F2 F
+( ****************/) 136.8788 628.8284 T
+F2 F
+(#include <usercore.h>) 136.8788 595.4814 T
+F2 F
+(static float glassdx[] = {-10.0, 9.0, 0.0, -14.0, 30.0,) 136.8788 562.1344 T
+F2 F
+(-14.0, 0.0, 9.0, -10.0};) 179.7535 545.4609 T
+F2 F
+(static float glassdy[] = {0, 1, 19, 15, 0, -15,) 136.8788 528.7874 T
+F2 F
+(-19, -1, 0};) 179.7535 512.1139 T
+F2 F
+(int pixwindd\(\);) 136.8788 495.4404 T
+F2 F
+(struct vwsurf vwsurf = DEFAULT_VWSURF\(pixwindd\);) 136.8788 478.7669 T
+F2 F
+(main\(\)) 136.8788 445.42 T
+F2 F
+({) 136.8788 428.7465 T
+F2 F
+(initialize_core\(BASIC, NOINPUT, TWOD\);) 179.7535 412.073 T
+F2 F
+(initialize_view_surface\(&vwsurf, FALSE\);) 179.7535 395.3995 T
+F2 F
+(select_view_surface\(&vwsurf\);) 179.7535 378.726 T
+F2 F
+(set_viewport_2\(0.125, 0.875, 0.125, 0.75\);) 179.7535 362.0525 T
+F2 F
+(set_window\(-50.0, 50.0, -10.0, 80.0\);) 179.7535 345.379 T
+F2 F
+(create_temporary_segment\(\);) 179.7535 328.7055 T
+F2 F
+(move_abs_2\(0.0, 0.0\);) 179.7535 312.032 T
+F2 F
+(polyline_rel_2\(glassdx, glassdy, 9\);) 179.7535 295.3585 T
+F2 F
+(move_rel_2\(-12.0, 33.0\);) 179.7535 278.685 T
+F2 F
+(line_rel_2\(24.0, 0.0\);) 179.7535 262.0115 T
+F2 F
+(close_temporary_segment\(\);) 179.7535 245.338 T
+F2 F
+(sleep\(10\);) 179.7535 211.9911 T
+F2 F
+(deselect_view_surface\(&vwsurf\);) 179.7535 195.3176 T
+F2 F
+(terminate_core\(\);) 179.7535 178.6441 T
+F2 F
+(}) 136.8788 161.9706 T
+F1 F
+(This sample program above shows how to use SunCore in a ) 223.8192 125.0507 T
+F1 F
+(SunView tool.  The program creates a tool with a control panel ) 223.8192 109.5682 T
+F1 F
+(and a canvas subwindow. Pushing the Draw button in the panel ) 223.8192 94.0856 T
+17 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Courier Times-Italic Times-Bold 
+%%PageBoundingBox: 51 42 608 846 
+
+%%Page: 18 18 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+18 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 51.1294 42.8742 T
+F1 F
+(A-18) 579.1357 42.8742 T
+F1 F
+(causes Core to draw a martini in the canvas.) 223.8192 846.7747 T
+F1 F
+(The tricky part about getting SunCore and SunView to ) 223.8192 826.5284 T
+F1 F
+(cooperate is telling the window system about where Core ) 223.8192 811.0458 T
+F1 F
+(should draw.  The window system expects programs to have ) 223.8192 795.5633 T
+F1 F
+(an environment variable, called ) 223.8192 780.0808 T
+/F2 /Times-Italic 14.2917 DF
+(WINDOW_GFX) 407.5848 780.0808 T
+F1 F
+(, which con-) 501.2579 780.0808 T
+F1 F
+(tains the name of the window device upon which graphics are ) 223.8192 764.5982 T
+F1 F
+(to be drawn.  \(To see this for yourself, type pri) 223.8192 749.1157 T
+/F3 /Courier 14.2917 DF
+(ntenv ) 490.5578 749.1157 T
+F3 F
+(WINDOW_GFX) 223.8192 732.4422 T
+F1 F
+( in a tty window; the response will be some-) 309.5685 732.4422 T
+F1 F
+(thing like /dev/win18.\)) 223.8192 715.7687 T
+F1 F
+(Three lines in the sample program set the ) 223.8192 695.5223 T
+F2 F
+(WINDOW_GFX) 463.5601 695.5223 T
+F1 F
+( ) 557.2332 695.5223 T
+F1 F
+(environment variable to the appropriate value.  These lines are:) 223.8192 680.0398 T
+F3 F
+(canvasfd = \(int\)window_get\(canvas, WIN_FD, 0\);) 136.8788 653.8386 T
+F3 F
+(win_fdtoname\(canvasfd, window_dev_name\);) 136.8788 637.1651 T
+F3 F
+(we_setgfxwindow\(window_dev_name\);) 136.8788 620.4916 T
+F1 F
+(The first line uses window_get\(\) to get the file descriptor ) 223.8192 590.7175 T
+F1 F
+(that corresponds to the canvas.  The second line uses ) 223.8192 575.235 T
+F1 F
+(win_fdtoname\(\) to convert the file descriptor \(which is an ) 223.8192 559.7525 T
+F1 F
+(integer, e.g. 18\) to a device name string \(e.g. /dev/win18\).  ) 223.8192 544.2699 T
+F1 F
+(The third line sets the ) 223.8192 528.7874 T
+F2 F
+(WINDOW_GFX ) 351.2403 528.7874 T
+F1 F
+(environment variable to ) 448.4833 528.7874 T
+F1 F
+(the device name string, using the we_setgfxwindow\(\) function.) 223.8192 513.3049 T
+F1 F
+(To compile the program, type:) 223.8192 489.4856 T
+F3 F
+3.6801 0 32 (% cc core_glass.c -o core_glass -lcore -lsunwindow -) 136.8788 463.2844 W
+F3 F
+(lpixrect -lm) 136.8788 446.6109 T
+F1 F
+(To execute, type ) 223.8192 416.8368 T
+F3 F
+(core_glass) 322.2404 416.8368 T
+F1 F
+( in a terminal-emulator or ) 407.9905 416.8368 T
+F1 F
+(graphics window, in the SunView environment.) 223.8192 400.1633 T
+/F4 /Times-Bold 16.6737 DF
+(A.14) 51.1294 370.3892 T
+F4 F
+(SunCGI) 223.8192 370.3892 T
+F3 F
+(/****************) 136.8788 333.4694 T
+F3 F
+( * cgi_sample.c *) 136.8788 316.7959 T
+F3 F
+( ****************/) 136.8788 300.1224 T
+F3 F
+(#include <suntool/sunview.h> /* Sunview header file */) 136.8788 283.4489 T
+F3 F
+(#include <suntool/panel.h>) 136.8788 266.7754 T
+F3 F
+(#include <suntool/canvas.h> /* Canvas header file */) 136.8788 250.1019 T
+F3 F
+(#include <cgipw.h>) 136.8788 233.4284 T
+F3 F
+(Frame frame;) 136.8788 200.0814 T
+F3 F
+(/* SunView frame */) 265.5029 200.0814 T
+F3 F
+(Panel panel;) 136.8788 183.4079 T
+F3 F
+(/* Control Panel */) 265.5029 183.4079 T
+F3 F
+(Panel_item draw_pi;) 136.8788 166.7344 T
+F3 F
+(Canvas canvas;) 136.8788 150.0609 T
+F3 F
+(/* SunView canvas */) 256.9279 150.0609 T
+F3 F
+(Ccgiwin vpw;) 136.8788 133.3875 T
+F3 F
+(/* Window struct for CGI */) 239.778 133.3875 T
+F3 F
+(int drawbox_notify\(\);) 136.8788 100.0405 T
+18 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Times-Italic Courier Times-Bold 
+%%PageBoundingBox: 51 42 608 846 
+
+%%Page: 19 19 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+19 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 418.337 42.8742 T
+F1 F
+(A-19) 51.1294 42.8742 T
+/F2 /Courier 14.2917 DF
+(main\(\)) 136.8788 831.2922 T
+F2 F
+({) 136.8788 814.6187 T
+F2 F
+(int name;) 179.7535 797.9452 T
+F2 F
+(frame = window_create\(NULL, FRAME, 0\);) 179.7535 764.5982 T
+F2 F
+6.4312 0 32 (panel = window_create\(frame, PANEL, WIN_HEIGHT,) 179.7535 747.9247 W
+F2 F
+(60, 0\);) 136.8788 731.2513 T
+F2 F
+(draw_pi = panel_create_item\(panel, PANEL_BUTTON,) 179.7535 714.5778 T
+F2 F
+(PANEL_LABEL_IMAGE,) 221.4372 697.9043 T
+F2 F
+( ) 221.4372 681.2308 T
+F2 F
+(panel_button_image\(panel, "Draw", 0, 0\),) 265.5029 681.2308 T
+F2 F
+(PANEL_NOTIFY_PROC, drawbox_notify,) 221.4372 664.5573 T
+F2 F
+(0\);) 221.4372 647.8838 T
+F2 F
+(canvas = window_create\(frame, CANVAS,0\);) 179.7535 631.2103 T
+F2 F
+(open_pw_cgi\(\);) 179.7535 597.8633 T
+F2 F
+(open_cgi_canvas\(canvas, &vpw, &name\);) 179.7535 581.1898 T
+F2 F
+(window_main_loop\(frame\);) 179.7535 547.8428 T
+F2 F
+(}) 136.8788 531.1693 T
+F2 F
+(drawbox_notify\(\)) 136.8788 497.8224 T
+F2 F
+({) 136.8788 481.1489 T
+F2 F
+(Ccoor lr, ul;) 179.7535 464.4754 T
+F2 F
+(Ccoorlist coorlist;) 179.7535 447.8019 T
+F2 F
+( ) 136.8788 431.1284 T
+F2 F
+(ul.x = 100;) 179.7535 414.4549 T
+F2 F
+(ul.y = 100;) 179.7535 397.7814 T
+F2 F
+(lr.x = 150;) 179.7535 381.1079 T
+F2 F
+(lr.y = 150;) 179.7535 364.4344 T
+F2 F
+(cgipw_rectangle\(&vpw, &lr, &ul\);) 179.7535 347.7609 T
+F2 F
+(}) 136.8788 331.0874 T
+F1 F
+(This is a sample program of CGI running in a tool.) 223.8192 310.841 T
+F1 F
+(For more information on SunCGI, please refer to the ) 223.8192 290.5947 T
+F1 F
+(Appendixes D and E of ) 223.8192 275.1121 T
+/F3 /Times-Italic 14.2917 DF
+( SunCGI Reference Manual) 361.5429 275.1121 T
+F1 F
+(. It ) 519.9225 275.1121 T
+F1 F
+(contains some more sample programs, and discusses using ) 223.8192 259.6296 T
+F1 F
+(SunCGI in windows.) 223.8192 244.1471 T
+F1 F
+(To compile the program, type:) 223.8192 223.9007 T
+F2 F
+8.5749 0 32 (% cc cgi.c -o cgi -lcgi -lsuntool -lsunwindow -) 136.8788 197.6995 W
+F2 F
+(lpixrect -lm) 136.8788 181.026 T
+F1 F
+(To run, type ) 223.8192 151.2519 T
+F2 F
+(cgi_sample) 297.647 151.2519 T
+F1 F
+( into a terminal window while in the ) 383.3897 151.2519 T
+F1 F
+(SunView window system.  A new tool is created, with a panel ) 223.8192 134.5784 T
+F1 F
+(at the top and a canvas at the bottom.  ) 223.8192 119.0959 T
+19 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Courier Times-Italic 
+%%PageBoundingBox: 51 42 608 831 
+
+%%Page: 20 20 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+20 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 51.1294 42.8742 T
+F1 F
+(A-20) 579.1357 42.8742 T
+F1 F
+(When you activate the Draw button in the panel \(by pointing to ) 223.8192 846.7747 T
+F1 F
+(it with the mouse cursor and clicking the left mouse button\), ) 223.8192 831.2922 T
+F1 F
+(CGI will draw a square in the canvas.) 223.8192 815.8097 T
+/F2 /Times-Bold 16.6737 DF
+(A.15) 51.1294 786.0356 T
+F2 F
+(SunGKS) 223.8192 786.0356 T
+/F3 /Courier 14.2917 DF
+(/****************) 136.8788 749.1157 T
+F3 F
+( * gks_sample.c  *) 136.8788 732.4422 T
+F3 F
+( *****************/) 136.8788 715.7687 T
+F3 F
+(#include <gks/ansicgks.h>) 136.8788 682.4217 T
+F3 F
+(#include <suntool/sunview.h>) 136.8788 665.7482 T
+F3 F
+(#include <suntool/canvas.h>) 136.8788 649.0748 T
+F3 F
+(#include <suntool/panel.h>) 136.8788 632.4013 T
+F3 F
+(Gwpoint square[5] = { 0.2,0.2 ,) 136.8788 599.0543 T
+F3 F
+(                      0.2,0.3 ,) 136.8788 582.3808 T
+F3 F
+(                      0.3,0.3 ,) 136.8788 565.7073 T
+F3 F
+(                      0.3,0.2 ,) 136.8788 549.0338 T
+F3 F
+(                      0.2,0.2 };) 136.8788 532.3603 T
+F3 F
+(Frame frame;) 136.8788 515.6868 T
+F3 F
+(Canvas canvas;) 136.8788 499.0133 T
+F3 F
+(Panel panel;) 136.8788 482.3398 T
+F3 F
+(Panel_item draw_box_pi;) 136.8788 465.6663 T
+F3 F
+(int draw_box\(\);) 136.8788 432.3194 T
+F3 F
+(main\(\)) 136.8788 398.9724 T
+F3 F
+({) 136.8788 382.2989 T
+F3 F
+(Gws ws = 1;) 179.7535 365.6254 T
+F3 F
+(Gks_ws_config config;) 179.7535 348.9519 T
+F3 F
+(frame = window_create\(NULL, FRAME, 0\);) 179.7535 315.6049 T
+F3 F
+(panel = window_create\(frame, PANEL,) 179.7535 298.9314 T
+F3 F
+(WIN_WIDTH,              500,) 221.4372 282.2579 T
+F3 F
+(WIN_HEIGHT,             28,) 221.4372 265.5844 T
+F3 F
+(WIN_X,                  0,) 221.4372 248.9109 T
+F3 F
+(WIN_Y,                  0,) 221.4372 232.2374 T
+F3 F
+(0\);) 221.4372 215.5639 T
+F3 F
+(canvas = window_create\(frame, CANVAS,) 179.7535 182.217 T
+F3 F
+(CANVAS_RETAINED,        FALSE,) 221.4372 165.5435 T
+F3 F
+(WIN_WIDTH,              500,) 221.4372 148.87 T
+F3 F
+(WIN_HEIGHT,             462,) 221.4372 132.1965 T
+F3 F
+(WIN_X,                  0,) 221.4372 115.523 T
+F3 F
+(WIN_Y,                  33,) 221.4372 98.8495 T
+20 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Times-Bold Courier 
+%%PageBoundingBox: 51 42 608 846 
+
+%%Page: 21 21 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+21 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 418.337 42.8742 T
+F1 F
+(A-21) 51.1294 42.8742 T
+/F2 /Courier 14.2917 DF
+(WIN_BELOW,              panel,) 221.4372 847.9657 T
+F2 F
+(0\);) 221.4372 831.2922 T
+F2 F
+(window_fit\(frame\);) 179.7535 797.9452 T
+F2 F
+20.0082 0 32 (draw_box_pi = panel_create_item\(panel, PAN-) 179.7535 781.2717 W
+F2 F
+(EL_BUTTON,) 136.8788 764.5982 T
+F2 F
+(PANEL_LABEL_IMAGE,panel_button_image\(panel,) 221.4372 747.9247 T
+F2 F
+("Draw a box", 0,0\),) 221.4372 731.2513 T
+F2 F
+(PANEL_NOTIFY_PROC,      draw_box,) 221.4372 714.5778 T
+F2 F
+(0\);) 221.4372 697.9043 T
+F2 F
+(if \(gopengks\(stdout, GMEMORY\)\)) 179.7535 664.5573 T
+F2 F
+(exit\(2\);) 221.4372 647.8838 T
+F2 F
+(config = gks_ws_config_get_installed\("sun_canvas"\);) 179.7535 631.2103 T
+F2 F
+(gks_ws_config_set\(config,) 179.7535 614.5368 T
+F2 F
+(GKS_GP_USAGE,           GKS_USE_NONE,) 221.4372 597.8633 T
+F2 F
+(GKS_TEXTSW,             GKS_CREATE,) 221.4372 581.1898 T
+F2 F
+(0\);) 221.4372 564.5163 T
+F2 F
+(gks_ws_config_install\(config\);) 179.7535 547.8428 T
+F2 F
+(gks_ws_config_destroy\(config\);) 179.7535 531.1693 T
+F2 F
+(gopenws\(ws, canvas, "sun_canvas"\);) 179.7535 514.4958 T
+F2 F
+(gactivatews\(ws\);) 179.7535 497.8224 T
+F2 F
+(window_main_loop\(frame\);) 179.7535 464.4754 T
+F2 F
+(gdeactivatews\(ws\);) 179.7535 431.1284 T
+F2 F
+(gclosews\(ws\);) 179.7535 414.4549 T
+F2 F
+(gclosegks\(\);) 179.7535 397.7814 T
+F2 F
+(}) 136.8788 381.1079 T
+F2 F
+(draw_box\(\)) 136.8788 364.4344 T
+F2 F
+({) 136.8788 347.7609 T
+F2 F
+(Gseg seg = 1;) 179.7535 331.0874 T
+F2 F
+(gcreateseg\(seg\);) 179.7535 297.7404 T
+F2 F
+(gpolyline\(5, square\);) 179.7535 281.067 T
+F2 F
+(gcloseseg\(\);) 179.7535 264.3935 T
+F2 F
+(}) 136.8788 247.72 T
+F1 F
+(This program illustrates GKS running in a SunView tool.) 223.8192 207.2272 T
+F1 F
+(To compile the program, type:) 223.8192 186.9808 T
+F2 F
+(% cc -o gks_sample gks_sample.c) 136.8788 160.7796 T
+F2 F
+(-lgks -lsuntool -lsunwindow -lpixrect -lm ) 179.7535 144.1061 T
+F1 F
+(All SunGKS programs expect the environment variable GKS-) 223.8192 114.332 T
+F1 F
+(DIR to indicate the location of the GKS library subdirectory.  ) 223.8192 98.8495 T
+21 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Courier 
+%%PageBoundingBox: 51 42 617 847 
+
+%%Page: 22 22 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+22 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 51.1294 42.8742 T
+F1 F
+(A-22) 579.1357 42.8742 T
+F1 F
+(For example, if your GKS software is in a directory called ) 223.8192 846.7747 T
+F1 F
+(/usr/unbundled/gks2.1, then the GKSDIR variable should be set ) 223.8192 831.2922 T
+F1 F
+(to /usr/unbundled/gks2.1/lib/gks.  To verify this, type:) 223.8192 815.8097 T
+/F2 /Courier 14.2917 DF
+(% printenv GKSDIR) 136.8788 789.6085 T
+F1 F
+(The response should be \(in this example\):) 223.8192 759.8344 T
+F2 F
+(GKSDIR=/usr/unbundled/gks2.1/lib/gks) 136.8788 733.6332 T
+F1 F
+(If the response from the system is incorrect or blank, you need ) 223.8192 703.8591 T
+F1 F
+(to set the environment variable by typing:) 223.8192 688.3766 T
+F2 F
+(% setenv GKSDIR /usr/unbundled/gks2.1/lib/gks) 136.8788 662.1754 T
+F1 F
+(You can do this as needed, or you can edit the command into ) 223.8192 632.4013 T
+F1 F
+(your .login file so that it will be executed automatically whenev-) 223.8192 616.9187 T
+F1 F
+(er you sign onto your workstation.  For more information on ) 223.8192 601.4362 T
+F1 F
+(GKSDIR, please refer to the ) 223.8192 585.9537 T
+/F3 /Times-Italic 14.2917 DF
+(SunGKS Reference Manual) 389.7204 585.9537 T
+F1 F
+(.) 546.8867 585.9537 T
+F1 F
+(Once the environment is correct, you can run the program by ) 223.8192 565.7073 T
+F1 F
+(typing:) 223.8192 550.2248 T
+F2 F
+(% gks_sample) 136.8788 524.0236 T
+F1 F
+(into any terminal-emulator window.  The tool has two subwin-) 223.8192 494.2495 T
+F1 F
+(dows: a control panel and a canvas.  Pushing the single button ) 223.8192 478.7669 T
+F1 F
+(in the panel \(its label says ) 223.8192 462.0934 T
+/F4 /Times-Roman 16.6737 DF
+(\322) 375.4623 462.0934 T
+F1 F
+(Draw a box) 382.8686 462.0934 T
+F4 F
+(\323) 449.5254 462.0934 T
+F1 F
+(\) causes GKS to draw ) 456.9317 462.0934 T
+F1 F
+(a box in the canvas.) 223.8192 445.42 T
+F1 F
+(For more example programs, please refer to Appendix G of the ) 223.8192 425.1736 T
+F3 F
+(SunGKS Reference Manual) 223.8192 409.691 T
+F1 F
+(.) 381.0078 409.691 T
+/F5 /Times-Bold 16.6737 DF
+(A.16) 51.1294 377.535 T
+F5 F
+(SunPHIGS) 223.8192 377.535 T
+F2 F
+(/*****************) 136.8788 340.6151 T
+F2 F
+( * phigs_hello.c *) 136.8788 323.9417 T
+F2 F
+( *****************) 136.8788 307.2682 T
+F2 F
+(#include <phigs/phigs.h>) 136.8788 273.9212 T
+F2 F
+(#include <suntool/sunview.h>) 136.8788 257.2477 T
+F2 F
+(#include <suntool/canvas.h>) 136.8788 240.5742 T
+F2 F
+(#include <suntool/panel.h>) 136.8788 223.9007 T
+F2 F
+(#define  WS) 136.8788 190.5537 T
+F2 F
+(1) 265.5029 190.5537 T
+F2 F
+(#define  ST) 136.8788 173.8802 T
+F2 F
+(1) 265.5029 173.8802 T
+F2 F
+(int go_notify\(\);) 136.8788 140.5332 T
+F2 F
+(main\(\)) 136.8788 107.1862 T
+F2 F
+({) 136.8788 90.5128 T
+F2 F
+(Pwstype canvaswst;) 179.7535 73.8393 T
+22 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Courier Times-Italic Times-Bold 
+%%PageBoundingBox: 51 42 608 846 
+
+%%Page: 23 23 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+23 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 418.337 42.8742 T
+F1 F
+(A-23) 51.1294 42.8742 T
+/F2 /Courier 14.2917 DF
+(Frame frame;) 179.7535 847.9657 T
+F2 F
+(Canvas canvas;) 179.7535 831.2922 T
+F2 F
+(Panel panel;) 179.7535 814.6187 T
+F2 F
+(Panel_item go_pi;) 179.7535 797.9452 T
+F2 F
+(frame = window_create\(NULL, FRAME, 0\);) 179.7535 764.5982 T
+F2 F
+6.4312 0 32 (panel = window_create\(frame, PANEL, WIN_HEIGHT,) 179.7535 747.9247 W
+F2 F
+(100, 0\);) 136.8788 731.2513 T
+F2 F
+(go_pi = panel_create_item\(panel, PANEL_BUTTON,) 179.7535 714.5778 T
+F2 F
+(PANEL_LABEL_IMAGE,) 221.4372 697.9043 T
+F2 F
+(panel_button_image\(panel,"GO",0,0\),) 221.4372 681.2308 T
+F2 F
+(PANEL_NOTIFY_PROC, go_notify,) 221.4372 664.5573 T
+F2 F
+(0\);) 221.4372 647.8838 T
+F2 F
+12.8624 0 32 (canvas=window_create\(frame, CANVAS, WIN_HEIGHT,) 179.7535 631.2103 W
+F2 F
+(600, 0\);) 136.8788 614.5368 T
+F2 F
+(popenphigs\(\(Pchar *\)NULL, PDEFAULT_MEM_SIZE\);) 179.7535 597.8633 T
+F2 F
+334.4226 0 32 (canvaswst =) 179.7535 581.1898 W
+F2 F
+(phigs_ws_type_create\(phigs_ws_type_sun_canvas, 0\);) 136.8788 564.5163 T
+F2 F
+(popenws\(WS, \(Pconnid\)canvas, canvaswst\);) 179.7535 547.8428 T
+F2 F
+(window_main_loop\(frame\);) 179.7535 514.4958 T
+F2 F
+(pclosews\(WS\);) 179.7535 481.1489 T
+F2 F
+(pclosephigs\(\);) 179.7535 464.4754 T
+F2 F
+(}) 136.8788 447.8019 T
+F2 F
+(go_notify\(\)) 136.8788 431.1284 T
+F2 F
+({) 136.8788 414.4549 T
+F2 F
+(static Ppoint textpts = {0.1, 0.5}; ) 179.7535 397.7814 T
+F2 F
+(popenstruct\(psetcharheight\(.02\); ) 179.7535 364.4344 T
+F2 F
+(ptext\(&textpts, "Hello world."\); ) 179.7535 347.7609 T
+F2 F
+(ppoststruct\(WS, ST, 0.\); ) 179.7535 331.0874 T
+F2 F
+(pclosestruct\(\); ) 179.7535 314.4139 T
+F2 F
+(}) 136.8788 297.7404 T
+F1 F
+(This program shows how to use SunPHIGS to write some text ) 223.8192 260.8206 T
+F1 F
+(in a SunView canvas.  A frame is created with a control panel ) 223.8192 245.338 T
+F1 F
+(and a canvas.  The canvas is made to be a PHIGS workstation, ) 223.8192 229.8555 T
+F1 F
+(and window_main_loop\(\) is executed.  When the GO pushbut-) 223.8192 214.373 T
+F1 F
+(ton in the panel is activated, a struct is opened, text is written ) 223.8192 198.8905 T
+F1 F
+(in it, it is posted to the workstation, and then it is closed.) 223.8192 183.4079 T
+F1 F
+(To compile the program, type:) 223.8192 159.5887 T
+F2 F
+3.6801 0 32 (% cc phigs_hello.c -o phigs_hello -llphigs -lphigs -) 136.8788 133.3875 W
+F2 F
+(lsuntool -lsunwindow -lpixrect -lm) 136.8788 116.714 T
+23 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Courier 
+%%PageBoundingBox: 51 42 608 847 
+
+%%Page: 24 24 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+24 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 51.1294 42.8742 T
+F1 F
+(A-24) 579.1357 42.8742 T
+F1 F
+(To execute the program, type: ) 223.8192 846.7747 T
+/F2 /Courier 14.2917 DF
+(% phigs_hello) 136.8788 818.1916 T
+F1 F
+(into a terminal-emulator window within the SunView window ) 223.8192 786.0356 T
+F1 F
+(system.) 223.8192 770.5531 T
+F1 F
+(T) 223.8192 750.3067 T
+F1 F
+(he SunPHIGS distribution tape contains a wealth of sample ) 232.5489 750.3067 T
+F1 F
+(code in /usr/lib/phigs1.0/examples.  Sources for these programs ) 223.8192 734.8241 T
+F1 F
+(can be found in the appendixes of Getting Started with Sun-) 223.8192 719.3416 T
+F1 F
+(PHIGS.  For further information on SunPHIGS, please refer to ) 223.8192 703.8591 T
+F1 F
+(the SunPHIGS Reference Manual and the SunPHIGS Software ) 223.8192 688.3766 T
+F1 F
+(Installation Guide.) 223.8192 672.894 T
+24 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Courier 
+%%PageBoundingBox: 51 42 608 846 
+%%Trailer
+end %PROLOGUE
+%%Pages: 24 
+%%BoundingBox: 51 42 617 857 
+%%DocumentFonts: Times-Roman Times-Bold Courier Times-Italic Courier-Bold 
+%%EOF

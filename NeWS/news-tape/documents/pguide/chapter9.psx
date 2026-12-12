@@ -1,0 +1,3290 @@
+%!PS-Adobe-2.1
+%%Title: /u/graphics/news-tape/documents/pguide/chapter9.psx
+%%Creator: Glenn Reid and still.ps (V 1.0d release 11 edit 4)
+%%BoundingBox: (atend)
+%%Pages: (atend)
+%%DocumentProcSets: Adobe_distill 0.112
+%%EndComments
+%%BeginProcSet: Adobe_distill 0.112 0
+/PROLOGUE 30 40 add dict def
+ % 30 procedure entries + room for 40 cached font dictionaries
+ PROLOGUE begin
+ /clip { } def    % causes problems. remove if "clip" is needed
+ /bdef { bind def } bind def	/ldef { load def } bdef
+ /T { moveto show } bdef	/A { moveto ashow } bdef
+ /W { moveto widthshow } bdef	/AW { moveto awidthshow } bdef
+ /f /fill ldef			/R { { rlineto } repeat } bdef
+ /r /rlineto ldef		/L { { lineto } repeat } bdef
+ /m /moveto ldef		/l { moveto lineto stroke } bdef
+ /x { 0 rlineto } bdef		/y { 0 exch rlineto } bdef
+ /X { moveto 0 rlineto stroke } bdef
+ /Y { moveto 0 exch rlineto stroke } bdef
+ /c /curveto ldef		/cp /closepath ldef
+ /s /stroke ldef		/w /setlinewidth ldef
+ /g /setgray ldef		/j /setlinejoin ldef
+ /d /setdash ldef		/F /setfont ldef
+ /C /setcmykcolor where { /setcmykcolor get }{ %ifelse
+   { %def
+     1 sub 3 { 3 index add neg dup 0 lt { pop 0 } if 3 1 roll } repeat
+     setrgbcolor
+   } bind
+ } ifelse def
+ /selectfont where { pop }{ %ifelse
+     /selectfont { exch findfont exch scalefont setfont } bdef
+ } ifelse
+ /MF { exch findfont exch makefont setfont } bdef
+ /FF /selectfont ldef
+ /DF { selectfont currentfont def } bdef
+ /BEGINPAGE { pop /pagesave save def } bdef
+ /ENDPAGE { pop pagesave restore showpage } def
+ /REMAP { %def
+   FontDirectory 2 index known { pop pop pop } { %ifelse
+     findfont dup length dict begin
+       { 1 index /FID ne {def}{pop pop} ifelse } forall
+       exch dup length 0 gt { /Encoding exch def }{ pop } ifelse
+     currentdict end definefont pop
+   } ifelse
+ } bdef
+ /RECODE { %def
+    3 -1 roll 1 index findfont /Encoding get 256 array copy exch
+    0 exch { %forall
+     dup type/nametype eq
+       { 3 {2 index} repeat put pop 1 add }{ exch pop }ifelse
+    } forall pop 3 1 roll REMAP
+ } bdef
+ end %PROLOGUE
+%%EndProcSet: Adobe_distill 0.112 0
+%%EndProlog
+%%BeginSetup
+PROLOGUE begin
+/stdvec
+[
+  /.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+  /.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+  /.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+  /.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+  /space/exclam/quotedbl/numbersign/dollar/percent/ampersand/quotesingle
+  /parenleft/parenright/asterisk/plus/comma/hyphen/period/slash
+  /zero/one/two/three/four/five/six/seven/eight/nine/colon/semicolon
+  /less/equal/greater/question/at/A/B/C/D/E/F/G/H/I/J/K/L/M/N
+  /O/P/Q/R/S/T/U/V/W/X/Y/Z/bracketleft/backslash/bracketright
+  /asciicircum/underscore/grave/a/b/c/d/e/f/g/h/i/j/k/l/m/n/o
+  /p/q/r/s/t/u/v/w/x/y/z/braceleft/bar/braceright/asciitilde/.notdef
+  /Adieresis/Aring/Ccedilla/Eacute/Ntilde/Odieresis/Udieresis
+  /aacute/agrave/acircumflex/adieresis/atilde/aring/ccedilla/eacute
+  /egrave/ecircumflex/edieresis/iacute/igrave/icircumflex/idieresis
+  /ntilde/oacute/ograve/ocircumflex/odieresis/otilde/uacute/ugrave
+  /ucircumflex/udieresis/dagger/.notdef/cent/sterling/section
+  /bullet/paragraph/germandbls/registered/copyright/trademark
+  /acute/dieresis/.notdef/AE/Oslash/.notdef/.notdef/.notdef/.notdef
+  /yen/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/ordfeminine
+  /ordmasculine/.notdef/ae/oslash/questiondown/exclamdown/logicalnot
+  /.notdef/florin/.notdef/.notdef/guillemotleft/guillemotright
+  /ellipsis/.notdef/Agrave/Atilde/Otilde/OE/oe/endash/emdash/quotedblleft
+  /quotedblright/quoteleft/quoteright/.notdef/.notdef/ydieresis
+  /Ydieresis/fraction/currency/guilsinglleft/guilsinglright/fi
+  /fl/daggerdbl/periodcentered/quotesinglbase/quotedblbase/perthousand
+  /Acircumflex/Ecircumflex/Aacute/Edieresis/Egrave/Iacute/Icircumflex
+  /Idieresis/Igrave/Oacute/Ocircumflex/.notdef/Ograve/Uacute/Ucircumflex
+  /Ugrave/dotlessi/circumflex/tilde/macron/breve/dotaccent/ring
+  /cedilla/hungarumlaut/ogonek/caron
+]def
+stdvec /CourierR /Courier REMAP
+
+%%EndSetup
+%%Page: 1 1
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+1 BEGINPAGE
+/F1 /Times-Roman 14.2917 DF
+-557.3696 0 8 (Sun Microsystems Porting Guide\b9-1)418.337 42.8742 W
+/F2 /Times-Bold 21.4376 DF
+79.2121 0 8 (Chapter 9\bMarket Porting Scenarios)51.1294 840.8199 W
+F1 F
+(This chapter is divided into market segments and serves as a ) 223.8192 817.0006 T
+(guide for vendors .  The sections address some commonalities ) 223.8192 801.5181 T
+(in the market segment, and gives comments Sun has obtained ) 223.8192 786.0356 T
+(from vendors who have recently ported to the Sun workstation.) 223.8192 770.5531 T
+/F3 /Times-Bold 16.6737 DF
+150.6569 0 8 (9.1\bElectronic Design and Automation \(EDA\))51.1294 740.779 W
+F1 F
+(The EDA segment covers a very wide range of applications and ) 223.8192 718.1507 T
+(system requirements.  Key issues are graphics performance, a ) 223.8192 702.6681 T
+(high level of interactive operations \(transactions\), very large ) 223.8192 687.1856 T
+(databases, networking, and floating-point performance.) 223.8192 671.7031 T
+(Most EDA graphics operations involve 2-D integer databases ) 223.8192 651.4567 T
+(with high levels of precision.  Applications often use full 32-bit ) 223.8192 635.9742 T
+(integer representation, but use it to represent fractional values.  ) 223.8192 620.4916 T
+(When this data is rendered to the screen, applications are pre-) 223.8192 605.0091 T
+(pared to do most of the transformations, including clipping, scal-) 223.8192 589.5266 T
+(ing, and rotation. This means that most applications cannot ) 223.8192 574.044 T
+(readily take advantage of some of the more advanced graphics ) 223.8192 558.5615 T
+(features because the graphics software is simply tied very ) 223.8192 543.079 T
+(closely to the structure of the internal database, which is usual-) 223.8192 527.5965 T
+(ly proprietary. Many vendors feel they get better performance ) 223.8192 512.1139 T
+(overall \(throughput\) this way because they can fully optimize ) 223.8192 496.6314 T
+(the database and graphics operations simultaneously.  As a ) 223.8192 481.1489 T
+(result, most graphics-intensive EDA applications use the low-) 223.8192 465.6663 T
+(est level of graphics interface offered. ) 223.8192 450.1838 T
+(Another characteristic of EDA applications is that the data is ) 223.8192 429.9374 T
+(very ) 223.8192 413.2639 T
+/F4 /Times-Roman 16.6737 DF
+(\322) 252.7834 413.2639 T
+F1 F
+(regular.) 260.1912 413.2639 T
+F4 F
+(\323) 304.233 413.2639 T
+F1 F
+(An integrated circuit or printed circuit board is ) 311.6408 413.2639 T
+(represented using thousands of orthogonal polygons and rectan-) 223.8192 396.5904 T
+(gles.) 223.8192 381.1079 T
+(Performance is critical in the use of dragging and rubberbanding, ) 223.8192 360.8615 T
+(which is quite prevalent in EDA.  Vendors often use the Sun-) 223.8192 345.379 T
+(View ) 223.8192 328.7055 T
+F4 F
+(\322) 258.3452 328.7055 T
+F1 F
+(notifier) 265.753 328.7055 T
+F4 F
+(\323) 307.8297 328.7055 T
+F1 F
+( to correctly route the various input events.) 315.2256 328.7055 T
+(EDA requires a high degree of user interactivity, and users are ) 223.8192 307.2682 T
+(typically operating on databases of 100,000 - 1,000,000 enti-) 223.8192 291.7856 T
+(ties.  In the design process, they separate out very small sub-) 223.8192 276.3031 T
+(sets of this data to manipulate.  Several applications have spe-) 223.8192 260.8206 T
+(cial ) 223.8192 244.1471 T
+F4 F
+(\322) 248.0314 244.1471 T
+F1 F
+(filters) 255.4273 244.1471 T
+F4 F
+(\323) 288.7743 244.1471 T
+F1 F
+( operating on their databases.  The use of commer-) 296.1821 244.1471 T
+(cially available databases is not yet significant due to the ) 223.8192 227.4736 T
+(difficulty in making the transition from their custom, proprietary ) 223.8192 211.9911 T
+(data bases and their size requirements.  Increased CPU power ) 223.8192 196.5085 T
+(has a very strong effect on interactive graphics performance ) 223.8192 181.026 T
+(because the navigation through databases uses many more ) 223.8192 165.5435 T
+(CPU cycles than the actual rendering of the data.) 223.8192 150.0609 T
+(Circuit analysis applications tend to be floating-point intensive, ) 223.8192 129.8146 T
+(and are usually written in FORTRAN.  These applications are ) 223.8192 114.332 T
+(highly complex; a ) 223.8192 97.6585 T
+F4 F
+(\322) 330.6009 97.6585 T
+F1 F
+(run) 338.0087 97.6585 T
+F4 F
+(\323) 357.0768 97.6585 T
+F1 F
+( may take hundreds of CPU hours, so ) 364.4645 97.6585 T
+(compiler optimization is an issue.) 223.8192 80.985 T
+F3 F
+0.5955 0 32 ( ) 294.086 122.6688 W
+1 g
+2 setlinecap
+53.5113 700.2862 m
+128.6241 x
+-85.7494 y
+-128.6241 x
+eofill
+1 1 1 0 C
+/F5 /Times-Italic 14.2917 DF
+(Key issues: graphics ) 53.5113 689.5675 T
+(performance, many ) 53.5113 672.894 T
+(transactions, large ) 53.5113 656.2205 T
+(databases, network-) 53.5113 639.547 T
+(ing,  floating point) 53.5113 622.8736 T
+1 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Times-Bold Times-Italic 
+%%PageBoundingBox: 51 42 608 840 
+
+%%Page: 2 2 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+2 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 51.1294 42.8742 T
+F1 F
+(9-2) 589.445 42.8742 T
+F1 F
+(Finally, EDA environments are highly heterogeneous, with ) 223.8192 846.7747 T
+F1 F
+(large mixes of workstations, PCs, VAXes, and mainframes.  ) 223.8192 831.2922 T
+F1 F
+(Therefore, the use of networking products such as the Network ) 223.8192 815.8097 T
+F1 F
+(File System, SunLink DNI, and the SunLink 3270 products is ) 223.8192 800.3271 T
+F1 F
+(quite prevalent.  Tight integration is not usually necessary.) 223.8192 784.8446 T
+/F2 /Times-Bold 16.6737 DF
+(9.2) 51.1294 755.0705 T
+F2 F
+(Mechanical CAD \(MCAD\) ) 222.6282 755.0705 T
+F1 F
+(Long software quality assurance and testing processes are typi-) 223.8192 732.4422 T
+F1 F
+(cal for the MCAD vendors because they comply with govern-) 223.8192 716.9597 T
+F1 F
+(ment specifications for certain analytical procedures.  Even a ) 223.8192 701.4772 T
+/F3 /Times-Roman 16.6737 DF
+(\322) 223.8192 684.8037 T
+F1 F
+(simple recompile) 231.2269 684.8037 T
+F3 F
+(\323) 330.065 684.8037 T
+F1 F
+( requires a minimum of three to six months ) 337.4609 684.8037 T
+F1 F
+(of testing.  For this reason, any information provided to the ) 223.8192 668.1302 T
+F1 F
+(MCAD vendors  that allows for fewer ports over time is impor-) 223.8192 652.6476 T
+F1 F
+(tant.) 223.8192 637.1651 T
+F1 F
+(While MCAD applications tend to use a variety of features of ) 223.8192 616.9187 T
+F1 F
+(the workstation, there is a set of functions that  almost all appli-) 223.8192 601.4362 T
+F1 F
+(cations use.  Therefore, various MCAD applications tend to ) 223.8192 585.9537 T
+F1 F
+(have common problems when they are ported.   Some of these ) 223.8192 570.4711 T
+F1 F
+(problems include:) 223.8192 554.9886 T
+F1 F
+(\245 ) 228.583 533.5513 T
+F1 F
+(Differences in byte ordering and bit ordering between ) 244.0655 533.5513 T
+F1 F
+(various architectures ) 244.0655 518.0687 T
+F1 F
+(\245) 228.583 496.6314 T
+F1 F
+(Differences in the alignment of bytes words and double ) 244.0655 496.6314 T
+F1 F
+(precision words across architectures) 244.0655 481.1489 T
+F1 F
+(\245) 228.583 459.7115 T
+F1 F
+(Structure alignments and the internal padding of struc-) 244.0655 459.7115 T
+F1 F
+(tures ) 244.0655 444.229 T
+F1 F
+(\245) 228.583 422.7916 T
+F1 F
+(Various subroutine calling conventions that affect the ) 244.0655 422.7916 T
+F1 F
+(way parameters are ) 244.0655 407.3091 T
+F1 F
+(passed on the stack. One should ) 358.7516 407.3091 T
+F1 F
+(pay particular attention to passing structures ) 244.0655 391.8266 T
+F1 F
+(and mis-) 500.48 391.8266 T
+F1 F
+(matched parameter ) 244.0655 376.3441 T
+F1 F
+(types) 356.7791 376.3441 T
+F1 F
+(\245) 228.583 354.9067 T
+F1 F
+(Bitwise operations such as arithmetic and logical shifts) 244.0655 354.9067 T
+F1 F
+(\245) 228.583 333.4694 T
+F1 F
+(Initialization of variables \(depending on the language and ) 244.0655 333.4694 T
+F1 F
+(compiler uninitialized variables ) 244.0655 317.9868 T
+F1 F
+(may be either set to zero ) 428.6463 317.9868 T
+F1 F
+(or contain arbitrary values\)) 244.0655 302.5043 T
+F1 F
+(\245 ) 228.583 281.067 T
+F1 F
+(Problems related to source-code control such as, depen-) 244.0655 281.067 T
+F1 F
+(dencies, and the residence of ) 244.0655 265.5844 T
+F1 F
+(source, object, and exe-) 412.345 265.5844 T
+F1 F
+(cutable files.  In this case, SCCS has to be used to pro-) 244.0655 250.1019 T
+F1 F
+(vide the same) 244.0655 234.6194 T
+F1 F
+( structure as on the previous host.) 322.6572 234.6194 T
+F1 F
+(In addition to the topics covered in this document, other Sun ) 223.8192 210.8001 T
+F1 F
+(documents may be useful to your MCAD porting effort:) 223.8192 195.3176 T
+F1 F
+(Hardware) 223.8192 175.0712 T
+F1 F
+(\245) 228.583 156.0158 T
+F1 F
+(Sun-2, Sun-3, Sun-4, Sun386) 244.0655 156.0158 T
+/F4 /Times-Italic 14.2917 DF
+(i) 411.6192 156.0158 T
+F1 F
+( hardware manuals ) 415.5829 156.0158 T
+F3 F
+(\321) 527.1055 156.0158 T
+F1 F
+( ) 543.779 156.0158 T
+F1 F
+(particularly sections explaining alignments,) 244.0655 139.3423 T
+F1 F
+( precision, ) 493.3677 139.3423 T
+F1 F
+(and subroutine calling conventions) 244.0655 123.8597 T
+F1 F
+(\245) 228.583 102.4224 T
+F1 F
+(GPIC \(graphics processor interface card\) manual) 244.0655 102.4224 T
+F1 F
+(Software) 244.0655 86.9399 T
+1 g
+51.1294 721.7235 m
+128.6241 x
+-65.503 y
+-128.6241 x
+eofill
+1 1 1 0 C
+F4 F
+(Key issues: data ) 51.1294 711.0049 T
+F4 F
+(alignment, graphics ) 51.1294 694.3314 T
+F4 F
+(performance, float-) 51.1294 677.6579 T
+F4 F
+(ing point) 51.1294 660.9844 T
+2 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Times-Bold Times-Italic 
+%%PageBoundingBox: 51 42 608 846 
+
+%%Page: 3 3 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+3 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 418.337 42.8742 T
+F1 F
+(9-3) 51.1294 42.8742 T
+F1 F
+(\245) 228.583 846.7747 T
+F1 F
+(Debugging Tools \(dbx, dbx-tool, and adb\)) 244.0655 846.7747 T
+F1 F
+(\245) 228.583 825.3374 T
+F1 F
+(Programming Utilities \(C language tools, Make, ) 244.0655 825.3374 T
+F1 F
+(and SCCS\)) 244.0655 809.8549 T
+F1 F
+(\245) 228.583 788.4175 T
+/F2 /Times-Italic 14.2917 DF
+(SunView Programmer\325s Guide ) 244.0655 788.4175 T
+F1 F
+(  ) 423.8824 788.4175 T
+F1 F
+(\245) 228.583 766.9802 T
+F1 F
+(SunView 2 directions statement) 244.0655 766.9802 T
+F1 F
+(\245) 228.583 745.5428 T
+F2 F
+(Porting Software to SPARC Systems ) 244.0655 745.5428 T
+/F3 /Times-Bold 16.6737 DF
+(9.3) 51.1294 715.7687 T
+F3 F
+(Computer Integrated Manufacturing \(CIM\)) 222.6282 715.7687 T
+F1 F
+(The CIM market covers a wide range of technical requirements, ) 223.8192 693.1404 T
+F1 F
+(including graphics performance, networking, languages, realtime ) 223.8192 677.6579 T
+F1 F
+(UNIX and standards. For additional information, please refer to ) 223.8192 662.1754 T
+F1 F
+(the ECAD and MCAD sections of this chapter. The Catalyst ) 223.8192 646.6928 T
+F1 F
+(Third Party  program offers solutions for realtime UNIX.) 223.8192 631.2103 T
+F1 F
+(The graphics requirements for CIM applications fall into two ) 223.8192 610.9639 T
+F1 F
+(categories. One is fairly simple; for example, 2-D and 3-D ) 223.8192 595.4814 T
+F1 F
+(assembly drawings to be viewed but probably not edited.   ) 223.8192 579.9989 T
+F1 F
+(These drawings are often coming from a remote CAD section ) 223.8192 564.5163 T
+F1 F
+(over a network.  The ability to rapidly display various drawings ) 223.8192 549.0338 T
+F1 F
+(is important.  Depending on the interface from the CAD system, ) 223.8192 533.5513 T
+F1 F
+(the graphics interface may be highly optimized; for example, ) 223.8192 518.0687 T
+F1 F
+(using the lowest level graphics interface.) 223.8192 502.5862 T
+F1 F
+(Other CIM graphics requirements may be animation-like and ) 223.8192 482.3398 T
+F1 F
+(may require the lowest possible interface with highest perfor-) 223.8192 466.8573 T
+F1 F
+(mance to simulate robotic movement.  Networking issues in ) 223.8192 451.3748 T
+F1 F
+(CIM revolve around the use of standards on the factory floor, ) 223.8192 435.8922 T
+F1 F
+(particularly MAP/TOP/OSI.) 223.8192 420.4097 T
+F1 F
+(For additional information, refer to the SunLink section in ) 223.8192 400.1633 T
+F1 F
+(Chapter 2.  ) 223.8192 384.6808 T
+F3 F
+(9.4) 51.1294 354.9067 T
+F3 F
+(Earth Resources) 222.6282 354.9067 T
+F1 F
+(Petroleum applications, such as seismic interpretation, process-) 223.8192 332.2784 T
+F1 F
+(ing, or modeling; well log analysis; contouring; reservoir simula-) 223.8192 316.7959 T
+F1 F
+(tion; fluid flow analysis; and expert systems, require responsive ) 223.8192 301.3133 T
+F1 F
+(graphics and an intuitive, powerful user interface.  Users want ) 223.8192 285.8308 T
+F1 F
+(to view the information without waiting.  The less time that pro-) 223.8192 270.3483 T
+F1 F
+(fessionals must wait for an answer or a view, the more they can ) 223.8192 254.8658 T
+F1 F
+(interactively probe the data and receive responses to queries ) 223.8192 239.3832 T
+/F4 /Times-Roman 16.6737 DF
+(\321) 223.8192 222.7097 T
+F1 F
+( many times faster than on a mainframe.  Similarly, if the ) 240.4926 222.7097 T
+F1 F
+(application does not present an intuitive, menu-driven,  ) 223.8192 204.8453 T
+F4 F
+(\322) 542.9788 204.8453 T
+F1 F
+(click) 550.3851 204.8453 T
+F4 F
+(\323) 578.1495 204.8453 T
+F1 F
+( ) 585.5558 204.8453 T
+F1 F
+(and go interface, the learning curve is prohibitively flat.  We are ) 223.8192 188.1718 T
+F1 F
+(noticing oil customers valuing the simplicity, consistency, and ) 223.8192 172.6893 T
+F1 F
+(efficiency of the user interface.  A standard user interface, such ) 223.8192 157.2067 T
+F1 F
+(as OPEN LOOK, dramatically increases user ability and desire ) 223.8192 141.7242 T
+F1 F
+(to use new applications and provides a consistent style of oper-) 223.8192 126.2417 T
+F1 F
+(ation across all software.) 223.8192 110.7591 T
+1 g
+51.1294 322.7507 m
+128.6241 x
+-90.5132 y
+-128.6241 x
+eofill
+1 1 1 0 C
+F2 F
+(Key issues: graphics ) 51.1294 312.032 T
+F2 F
+(performance, net-) 51.1294 295.3585 T
+F2 F
+(working,  floating ) 51.1294 278.685 T
+F2 F
+(point, large databas-) 51.1294 262.0115 T
+F2 F
+(es, languages) 51.1294 245.338 T
+1 g
+51.1294 683.6127 m
+127.4331 x
+-86.9404 y
+-127.4331 x
+eofill
+1 1 1 0 C
+F2 F
+(Key issues: graphics ) 51.1294 672.894 T
+F2 F
+(performance, net-) 51.1294 656.2205 T
+F2 F
+(working, languages, ) 51.1294 639.547 T
+F2 F
+(realtime UNIX, ) 51.1294 622.8736 T
+F2 F
+(standards) 51.1294 606.2001 T
+3 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Times-Italic Times-Bold 
+%%PageBoundingBox: 51 42 608 846 
+
+%%Page: 4 4 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+4 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 51.1294 42.8742 T
+F1 F
+(9-4) 589.445 42.8742 T
+F1 F
+(Subsecond to 4-second seismic image displays, fluid rotation of ) 223.8192 846.7747 T
+F1 F
+(3-D subsurface models, rapid signal analysis on seismic pan-) 223.8192 831.2922 T
+F1 F
+(els, and other high-performance graphics are effectively driven ) 223.8192 815.8097 T
+F1 F
+(by a balanced system of graphics accelerators, raw compute ) 223.8192 800.3271 T
+F1 F
+(performance, and system I/O.   Many earth resources software ) 223.8192 784.8446 T
+F1 F
+(vendors will support the OPEN LOOK user interface.  It pro-) 223.8192 769.3621 T
+F1 F
+(vides the simplicity and consistent style for all corporate appli-) 223.8192 753.8796 T
+F1 F
+(cations.  For more information on NeWS, X.11, or SunView ) 223.8192 738.397 T
+F1 F
+(toolkits for this environment, please refer to Chapter 5. ) 223.8192 722.9145 T
+F1 F
+(Sun polled several vendors in the earth resources market seg-) 223.8192 702.6681 T
+F1 F
+(ment and received the following feedback:) 223.8192 687.1856 T
+F1 F
+(Vendor A had a FORTRAN application for image processing ) 223.8192 666.9392 T
+F1 F
+(that he ported to the Sun.  To do this, he used raster operation ) 223.8192 651.4567 T
+F1 F
+(calls to load pictures into a SunView canvas.   \(SunView is the ) 223.8192 635.9742 T
+F1 F
+(optimal choice for raster graphics.\)) 223.8192 620.4916 T
+F1 F
+(Vendor B had a 2-D graphics package that required a dual-) 223.8192 600.2452 T
+F1 F
+(headed monitor.  With the help of Sun\325s technical support, they ) 223.8192 584.7627 T
+F1 F
+(ordered an OEM special product from Sun that allows two CG2 ) 223.8192 569.2802 T
+F1 F
+(or CG3 color boards in a 12-slot VME system.  CG5 color ) 223.8192 553.7977 T
+F1 F
+(boards do not need any special configuration, because the user ) 223.8192 538.3151 T
+F1 F
+(can configure the boards for dual-headed monitor use.  This ) 223.8192 522.8326 T
+F1 F
+(application used GKS heavily, and the vendor is being encour-) 223.8192 507.3501 T
+F1 F
+(aged to complete the porting of what\325s left of the CGI code to ) 223.8192 491.8675 T
+F1 F
+(GKS.  The application is primarily written in FORTRAN with ) 223.8192 476.385 T
+F1 F
+(some C.) 223.8192 460.9025 T
+/F2 /Times-Bold 16.6737 DF
+(9.5) 51.1294 431.1284 T
+F2 F
+(Graphics Information Systems \(GIS\) and Mapping) 222.6282 431.1284 T
+F1 F
+(The mapping, GIS, and remote sensing markets are ) 223.8192 408.5001 T
+F1 F
+(price/performance sensitive, while also being solutions-driven.  ) 223.8192 393.0175 T
+F1 F
+(The functional purpose of mapping application is to represent ) 223.8192 377.535 T
+F1 F
+(spatial data by manipulating them into easily understood graph-) 223.8192 362.0525 T
+F1 F
+(ic formats for topographic maps, profile and cross sections, natu-) 223.8192 346.57 T
+F1 F
+(ral-resource and land-use maps, and hybrid \(derived\) maps ) 223.8192 331.0874 T
+F1 F
+(consisting of several different map overlays. DEC systems and ) 223.8192 315.6049 T
+F1 F
+(IBM/PCs are popular in this market, but it is a compute-inten-) 223.8192 300.1224 T
+F1 F
+(sive market well suited to workstations.  Cost conscious users ) 223.8192 284.6398 T
+F1 F
+(are beginning to demand that software vendors offer their prod-) 223.8192 269.1573 T
+F1 F
+(ucts on workstations.  This market is typified by four factors ) 223.8192 253.6748 T
+F1 F
+(that strongly influence porting issues:) 223.8192 238.1923 T
+F1 F
+(\245) 227.392 219.1368 T
+F1 F
+(Price/performance ) 244.0655 219.1368 T
+/F3 /Times-Roman 16.6737 DF
+(\321) 353.1935 219.1368 T
+F1 F
+( To answer end-user demand for) 369.8797 219.1368 T
+F1 F
+( ) 234.5378 202.4633 T
+F1 F
+(workstation power, software vendors typically port to) 244.0655 202.4633 T
+F1 F
+( ) 234.5378 186.9808 T
+F1 F
+(UNIX from VMS or MS/DOS) 244.0655 186.9808 T
+F1 F
+(\245) 227.392 164.3525 T
+F1 F
+(Heterogeneous computing environments ) 244.0655 164.3525 T
+F3 F
+(\321) 479.4483 164.3525 T
+F1 F
+(Typical ) 496.1218 164.3525 T
+F1 F
+(computing environments are composed  of a variety of) 244.0655 147.679 T
+F1 F
+( ) 234.5378 132.1965 T
+F1 F
+(vendor platforms that must be utilized in the network ) 244.0655 132.1965 T
+F1 F
+(and not isolated) 244.0655 116.714 T
+1 g
+51.1294 390.6356 m
+128.6241 x
+-84.5584 y
+-128.6241 x
+eofill
+1 1 1 0 C
+/F4 /Times-Italic 14.2917 DF
+(Key issues: graphics ) 51.1294 379.9169 T
+F4 F
+(performance, large ) 51.1294 363.2435 T
+F4 F
+(databases, floating ) 51.1294 346.57 T
+F4 F
+(point, networking, ) 51.1294 329.8965 T
+F4 F
+(languages) 51.1294 313.223 T
+4 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Times-Bold Times-Italic 
+%%PageBoundingBox: 51 42 608 846 
+
+%%Page: 5 5 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+5 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 418.337 42.8742 T
+F1 F
+(9-5) 51.1294 42.8742 T
+F1 F
+(\245) 227.392 845.5838 T
+F1 F
+(Integration of software vendors ) 244.0655 845.5838 T
+/F2 /Times-Roman 16.6737 DF
+(\321) 427.4367 845.5838 T
+F1 F
+(A production environ-) 444.1102 845.5838 T
+F1 F
+(ment, typically requires the integration of several ) 244.0655 828.9103 T
+F1 F
+(software packages to accomplish end-user objectives) 244.0655 813.4277 T
+F1 F
+(\245) 228.583 790.7994 T
+F1 F
+(Peripheral-intensive) 244.0655 790.7994 T
+F2 F
+( \321) 359.1796 790.7994 T
+F1 F
+(The application requires a ) 380.0215 790.7994 T
+F1 F
+(variety of input devices, output devices, and large disk) 244.0655 774.1259 T
+F1 F
+(and tape capabilities) 244.0655 758.6434 T
+F1 F
+(One vendor found several ) 223.8192 733.6332 T
+F2 F
+(\322) 375.4288 733.6332 T
+F1 F
+(bugs) 382.8314 733.6332 T
+F2 F
+(\323) 409.8328 733.6332 T
+F1 F
+(  in his code that he could ) 417.2316 733.6332 T
+F2 F
+(\322) 223.8192 715.7687 T
+F1 F
+(get away with) 231.2269 715.7687 T
+F2 F
+(\323 ) 311.4026 715.7687 T
+F1 F
+( in VMS or Prime OS, but he found UNIX to ) 322.9669 715.7687 T
+F1 F
+(be more strict.  For example,) 223.8192 699.0952 T
+F1 F
+(\245) 228.583 677.6579 T
+F1 F
+(In passing an array to another routine, he had to declare) 244.0655 677.6579 T
+F1 F
+(that array in the second routine) 244.0655 662.1754 T
+F1 F
+(\245) 228.583 640.738 T
+F1 F
+(In passing double-precision numbers to real numbers,) 244.0655 640.738 T
+F1 F
+(the VAX would resolve the differences, UNIX did not) 244.0655 625.2555 T
+F1 F
+(\245) 228.583 603.8181 T
+F1 F
+(In using Sun\325s ) 244.0655 603.8181 T
+/F3 /Times-Italic 14.2917 DF
+(dbxtool) 330.2198 603.8181 T
+F1 F
+(, it would have been helpful to) 373.099 603.8181 T
+F1 F
+(have known earlier about the ability to turn off case-sen-) 244.0655 588.3356 T
+F1 F
+(sitivity in order to find FORTRAN variables, which are) 244.0655 572.8531 T
+F1 F
+(not case-sensitive) 244.0655 557.3705 T
+F1 F
+(FORTRAN code is often written in upper case; ) 223.8192 533.5513 T
+F3 F
+(dbxtool) 497.7222 533.5513 T
+F1 F
+( only ) 540.5969 533.5513 T
+F1 F
+(recognizes lower-case variables.) 223.8192 518.0687 T
+F1 F
+(This vendor said he made good use of Sun\325s online manual facil-) 223.8192 497.8224 T
+F1 F
+(ities and sample programs.) 223.8192 482.3398 T
+/F4 /Times-Bold 16.6737 DF
+(9.6) 51.1294 452.5657 T
+F4 F
+(Finance) 222.6282 452.5657 T
+F1 F
+(In the financial market segment, customers drive the platform ) 223.8192 429.9374 T
+F1 F
+(choice, meaning software vendors must provide their products ) 223.8192 414.4549 T
+F1 F
+(on a wide variety of hardware platforms. Finance vendors want ) 223.8192 398.9724 T
+F1 F
+(portability between different vendors\325 machines; this portability ) 223.8192 383.4898 T
+F1 F
+(requires industry standards.  Finance vendors look to Sun for ) 223.8192 368.0073 T
+F1 F
+(options that offer the least risk of being tied to particular hard-) 223.8192 352.5248 T
+F1 F
+(ware and the most flexibility.) 223.8192 337.0423 T
+F1 F
+(The financial marketplace is heterogeneous, and end-users ) 223.8192 316.7959 T
+F1 F
+(need to access data from all types of systems \(IBM main-) 223.8192 301.3133 T
+F1 F
+(frames, System 36/38s, PCs, DEC systems, fault-tolerant sys-) 223.8192 285.8308 T
+F1 F
+(tems, and others\). Sun\325s heterogeneous networking products, ) 223.8192 270.3483 T
+F1 F
+(both ONC and the SunLink family, are important.  Peer-to-peer ) 223.8192 254.8658 T
+F1 F
+(networking among all types and sizes of systems is critical as ) 223.8192 239.3832 T
+F1 F
+(the data could reside anywhere. In addition to heterogeneous ) 223.8192 223.9007 T
+F1 F
+(networking, financial vendors choose Sun workstations for their ) 223.8192 208.4182 T
+F1 F
+(superior display management of realtime data and cost-effec-) 223.8192 192.9356 T
+F1 F
+(tive compute power.) 223.8192 177.4531 T
+F1 F
+(A typical example of a financial application is tying in to a ticker ) 223.8192 157.2067 T
+F1 F
+(service over RS-232, then using X11/NeWS to display that ) 223.8192 141.7242 T
+F1 F
+(data graphically over a network to several heterogeneous ) 223.8192 126.2417 T
+F1 F
+(clients \(See Figure 9-1.\)) 223.8192 110.7591 T
+F4 F
+0.5955 0 32 ( ) 326.242 583.5717 W
+1 g
+51.1294 415.6459 m
+128.6241 x
+-76.2217 y
+-128.6241 x
+eofill
+1 1 1 0 C
+F3 F
+(Key issues: network-) 51.1294 404.9272 T
+F3 F
+(ing, compute servers, ) 51.1294 388.2537 T
+F3 F
+(window system inte-) 51.1294 371.5802 T
+F3 F
+(gration) 51.1294 354.9067 T
+5 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Times-Italic Times-Bold 
+%%PageBoundingBox: 51 42 608 845 
+
+%%Page: 6 6 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+6 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 51.1294 42.8742 T
+F1 F
+(9-6) 589.445 42.8742 T
+1 g
+167.8439 778.8898 m
+444.2295 x
+-291.7861 y
+-444.2295 x
+eofill
+1 1 1 0 C
+F1 F
+(Non-Sun) 329.8149 569.2802 T
+1.191 w
+208.3366 691.9494 m
+48.8295 x
+-115.5235 y
+-48.8295 x
+cp s
+210.7186 689.5675 m
+42.8747 x
+-110.7596 y
+-42.8747 x
+cp s
+-41.6837 252.4023 595.4814 X
+41.6837 210.7186 607.391 X
+0.302 0.302 0.302 0 C
+213.1005 605.0091 m
+11.9096 x
+-8.3367 y
+-11.9096 x
+eofill
+1 1 1 0 C
+213.1005 605.0091 m
+11.9096 x
+-8.3367 y
+-11.9096 x
+cp s
+0.302 0.302 0.302 0 C
+227.392 605.0091 m
+11.9096 x
+-8.3367 y
+-11.9096 x
+eofill
+1 1 1 0 C
+227.392 605.0091 m
+11.9096 x
+-8.3367 y
+-11.9096 x
+cp s
+0.302 0.302 0.302 0 C
+240.4926 605.0091 m
+11.9096 x
+-8.3367 y
+-11.9096 x
+eofill
+1 1 1 0 C
+240.4926 605.0091 m
+11.9096 x
+-8.3367 y
+-11.9096 x
+cp s
+-41.6837 252.4023 618.1097 X
+240.4926 618.1097 m
+4.7639 x
+-4.7639 y
+-4.7639 x
+cp s
+245.2565 618.1097 m
+4.7639 x
+-4.7639 y
+-4.7639 x
+eofill
+245.2565 618.1097 m
+4.7639 x
+-4.7639 y
+-4.7639 x
+cp s
+0.502 0.502 0.502 0 C
+234.5378 675.276 m
+16.6735 x
+-46.4476 y
+-16.6735 x
+eofill
+1 1 1 0 C
+234.5378 675.276 m
+16.6735 x
+-46.4476 y
+-16.6735 x
+cp s
+214.2914 685.9946 m
+38.1108 x
+-4.7639 y
+-38.1108 x
+eofill
+214.2914 685.9946 m
+38.1108 x
+-4.7639 y
+-38.1108 x
+cp s
+215.4824 678.8488 m
+4.7639 x
+-4.7639 y
+-4.7639 x
+cp s
+220.2463 678.8488 m
+4.7639 x
+-4.7639 y
+-4.7639 x
+eofill
+220.2463 678.8488 m
+4.7639 x
+-4.7639 y
+-4.7639 x
+cp s
+F1 F
+(Sun) 331.0059 696.7133 T
+F1 F
+3.2037 0 32 (X11/NeWS Server) 331.0059 680.0398 W
+F1 F
+1.7864 0 32 (Sun or Non-Sun) 266.6938 619.3007 W
+F1 F
+1.9889 0 32 (X11/NeWS Client) 266.6938 602.6272 W
+F1 F
+3.2037 0 32 (X11/NeWS Server) 329.8149 552.6067 W
+325.1331 258.3571 638.3561 X
+-58.3572 497.7408 638.3561 Y
+1 g
+454.8661 597.8633 m
+-19.0554 y
+-10.7187 -7.1458 r
+-15.4825 y
+50.0205 x
+5.9548 10.7187 r
+14.2916 y
+-11.9096 x
+21.4373 y
+-22.6283 x
+eofill
+454.8661 597.8633 m
+27.3922 x
+-25.0102 y
+-27.3922 x
+eofill
+1 1 1 0 C
+454.8661 597.8633 m
+27.3922 x
+-25.0102 y
+-27.3922 x
+cp s
+482.2583 597.8633 m
+4.7639 4.7639 r
+-21.4373 x
+-10.7187 -4.7639 r
+s
+482.2583 572.8531 m
+5.9548 8.3367 r
+21.4373 y
+s
+1 g
+444.1474 571.6621 m
+50.0205 x
+-15.4825 y
+-50.0205 x
+eofill
+1 1 1 0 C
+444.1474 571.6621 m
+50.0205 x
+-15.4825 y
+-50.0205 x
+cp s
+1 g
+446.5294 568.0892 m
+5.9548 x
+-4.7639 y
+-5.9548 x
+eofill
+1 1 1 0 C
+446.5294 568.0892 m
+5.9548 x
+-4.7639 y
+-5.9548 x
+cp s
+472.7306 568.0892 m
+19.0554 x
+-9.5277 y
+-19.0554 x
+eofill
+472.7306 568.0892 m
+19.0554 x
+-9.5277 y
+-19.0554 x
+cp s
+444.1474 571.6621 454.8661 578.8079 l
+11.9096 488.2131 581.1898 X
+1 g
+457.248 595.4814 m
+22.6283 x
+-20.2464 y
+-22.6283 x
+eofill
+1 1 1 0 C
+457.248 595.4814 m
+22.6283 x
+-20.2464 y
+-22.6283 x
+cp s
+494.1679 556.1796 m
+5.9548 10.7187 r
+13.1006 y
+-5.9548 -8.3367 r
+s
+1 g
+475.1125 560.9434 m
+2.3819 x
+-1.191 y
+-2.3819 x
+eofill
+14.2916 475.1125 564.5163 X
+1 1 1 0 C
+-2.3819 446.5294 560.9434 Y
+-2.3819 447.7203 560.9434 Y
+-2.3819 448.9113 560.9434 Y
+-2.3819 450.1023 560.9434 Y
+-2.3819 451.2932 560.9434 Y
+-2.3819 452.4842 560.9434 Y
+-2.3819 453.6752 560.9434 Y
+-2.3819 454.8661 560.9434 Y
+-2.3819 456.0571 560.9434 Y
+483.4492 699.0952 m
+1.191 4.7639 r
+26.2012 y
+s
+0.502 0.502 0.502 0 C
+454.8661 727.6784 m
+28.5831 x
+-28.5831 y
+-28.5831 x
+eofill
+1 1 1 0 C
+454.8661 727.6784 m
+28.5831 x
+-28.5831 y
+-28.5831 x
+cp s
+483.4492 727.6784 m
+1.191 2.3819 r
+-26.2012 x
+-3.5729 -2.3819 r
+s
+451.2932 699.0952 m
+34.5379 x
+-5.9548 y
+-34.5379 x
+cp s
+451.2932 699.0952 454.8661 703.8591 l
+-5.9548 488.2131 706.241 Y
+485.8312 693.1404 488.2131 700.2862 l
+485.8312 699.0952 488.2131 706.241 l
+-3.5729 488.2131 706.241 X
+446.5294 684.8037 m
+29.7741 x
+3.5729 7.1458 r
+-29.7741 x
+cp s
+475.1125 685.9946 m
+1.191 4.7639 r
+-22.6283 x
+-3.5729 -4.7639 r
+cp s
+0.502 0.502 0.502 0 C
+496.5499 683.6127 m
+4.7639 8.3367 r
+-14.2916 x
+-4.7639 -8.3367 r
+eofill
+1 1 1 0 C
+496.5499 683.6127 m
+4.7639 8.3367 r
+-14.2916 x
+-4.7639 -8.3367 r
+cp s
+1 g
+489.4041 690.7585 m
+3.5729 x
+-4.7639 y
+-3.5729 x
+eofill
+1 1 1 0 C
+489.4041 690.7585 m
+3.5729 x
+-4.7639 y
+-3.5729 x
+cp s
+1 g
+457.248 725.2964 m
+23.8193 x
+-22.6283 y
+-23.8193 x
+eofill
+1 1 1 0 C
+457.248 725.2964 m
+23.8193 x
+-22.6283 y
+-23.8193 x
+cp s
+490.595 690.7585 491.786 691.9494 l
+490.595 690.7585 m
+491.786 691.9494 491.786 691.9494 492.3815 694.9268 c
+492.977 697.9043 492.977 697.9043 493.5724 700.2862 c
+494.1679 702.6681 494.1679 702.6681 489.4041 703.8591 c
+s
+-42.8747 465.5848 685.9946 Y
+F1 F
+(RS-232) 173.7987 762.2163 T
+F1 F
+2.7988 0 32 (Ticker Feed) 173.7987 747.9247 W
+F1 F
+(Ethernet) 529.8968 620.4916 T
+325.1331 258.3571 641.929 X
+/F2 /Times-Bold 14.2917 DF
+0.8694 0 32 (Figure 9-1.  Financial Application Example) 257.1661 506.1591 W
+169.0348 778.8898 m
+432.3198 x
+-289.4042 y
+-432.3198 x
+cp s
+F1 F
+(and display graphical data at a trader\325s desk. Traders can send ) 223.8192 463.2844 T
+F1 F
+(buy/sell orders while processing analytical computations that ) 223.8192 447.8019 T
+F1 F
+(display output \(graphs, charts, etc.\) on both the X11/NeWS ) 223.8192 432.3194 T
+F1 F
+(server and client.) 223.8192 416.8368 T
+F1 F
+(In this application, the availability of X11/NeWS on various ) 223.8192 396.5904 T
+F1 F
+(platforms means an application can be used from any node on ) 223.8192 381.1079 T
+F1 F
+(the network that uses X11/NeWS; it is not necessary to port ) 223.8192 365.6254 T
+F1 F
+(that application. X11/NeWS takes care of the hardware, device, ) 223.8192 350.1429 T
+F1 F
+(and resolution-specific characteristics of the platform, so the ) 223.8192 334.6603 T
+F1 F
+(application doesn\325t need to know the end-user\325s location or ) 223.8192 319.1778 T
+F1 F
+(what type of machine is used.) 223.8192 303.6953 T
+F1 F
+(Ticker data comes in over RS-232 to X11/NeWS client. ) 223.8192 846.7747 T
+F1 F
+(\(Remember that a X11/NeWS server controls a display.\) This ) 223.8192 831.2922 T
+F1 F
+(data is now available to all X11/NeWS servers. X11/NeWS ) 223.8192 815.8097 T
+F1 F
+(servers communicate over Ethernet to a Sun or non-Sun client ) 223.8192 800.3271 T
+/F3 /Times-Bold 16.6737 DF
+0.5955 0 32 ( ) 297.6589 651.4567 W
+0.7359 w
+243.9307 699.7613 253.5969 727.6876 l
+0.493 w
+247.7932 704.5487 m
+-4.2879 -6.0146 r
+0.3485 7.3781 r
+s
+1.191 w
+254.7842 727.6784 255.9752 707.432 l
+257.1661 706.241 277.4125 772.935 l
+6 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Times-Bold 
+%%PageBoundingBox: -5 1 612 846 
+
+%%Page: 7 7 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+7 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 418.337 42.8742 T
+F1 F
+(9-7) 51.1294 42.8742 T
+1 g
+0 w
+51.1294 857.4934 m
+558.562 x
+-660.9849 y
+-558.562 x
+eofill
+54.7023 856.3024 m
+557.371 x
+-771.7445 y
+-557.371 x
+eofill
+1 1 1 0 C
+1.191 w
+60.6571 745.5428 m
+53.5934 x
+-115.5235 y
+-53.5934 x
+cp s
+63.039 743.1609 m
+47.6385 x
+-110.7596 y
+-47.6385 x
+cp s
+-46.4476 109.4866 649.0748 X
+46.4476 63.039 660.9844 X
+0.302 0.302 0.302 0 C
+65.421 658.6025 m
+13.1006 x
+-8.3367 y
+-13.1006 x
+eofill
+1 1 1 0 C
+65.421 658.6025 m
+13.1006 x
+-8.3367 y
+-13.1006 x
+cp s
+0.302 0.302 0.302 0 C
+82.0945 658.6025 m
+13.1006 x
+-8.3367 y
+-13.1006 x
+eofill
+1 1 1 0 C
+82.0945 658.6025 m
+13.1006 x
+-8.3367 y
+-13.1006 x
+cp s
+0.302 0.302 0.302 0 C
+96.386 658.6025 m
+13.1006 x
+-8.3367 y
+-13.1006 x
+eofill
+1 1 1 0 C
+96.386 658.6025 m
+13.1006 x
+-8.3367 y
+-13.1006 x
+cp s
+-46.4476 109.4866 671.7031 X
+96.386 671.7031 m
+4.7639 x
+-4.7639 y
+-4.7639 x
+cp s
+101.1499 671.7031 m
+4.7639 x
+-4.7639 y
+-4.7639 x
+eofill
+101.1499 671.7031 m
+4.7639 x
+-4.7639 y
+-4.7639 x
+cp s
+0.502 0.502 0.502 0 C
+89.2402 728.8693 m
+19.0554 x
+-46.4476 y
+-19.0554 x
+eofill
+1 1 1 0 C
+89.2402 728.8693 m
+19.0554 x
+-46.4476 y
+-19.0554 x
+cp s
+66.6119 739.588 m
+42.8747 x
+-4.7639 y
+-42.8747 x
+eofill
+66.6119 739.588 m
+42.8747 x
+-4.7639 y
+-42.8747 x
+cp s
+68.9939 732.4422 m
+4.7639 x
+-4.7639 y
+-4.7639 x
+cp s
+73.7577 732.4422 m
+4.7639 x
+-4.7639 y
+-4.7639 x
+eofill
+73.7577 732.4422 m
+4.7639 x
+-4.7639 y
+-4.7639 x
+cp s
+F1 F
+(RS-232) 57.0842 844.3928 T
+F1 F
+2.7988 0 32 (Ticker Feed) 55.8933 828.9103 W
+0.7359 w
+90.2944 750.9734 99.9606 778.8997 l
+0.493 w
+94.1569 755.7608 m
+-4.2879 -6.0146 r
+0.3485 7.3781 r
+s
+1.191 w
+101.1499 778.8898 102.3409 758.6434 l
+103.5318 757.4525 123.7782 824.1464 l
+490.6771 114.2505 690.7585 X
+F1 F
+(Realtime) 59.4662 599.0543 T
+F1 F
+(Database) 59.4662 584.7627 T
+1 g
+233.3469 797.9452 m
+107.1867 x
+-75.0307 y
+-107.1867 x
+eofill
+1 1 1 0 C
+233.3469 797.9452 m
+107.1867 x
+-75.0307 y
+-107.1867 x
+cp s
+107.1867 233.3469 744.3519 X
+0.502 0.502 0.502 0 C
+297.6589 733.6332 m
+32.156 x
+-10.7187 y
+-32.156 x
+eofill
+1 1 1 0 C
+297.6589 733.6332 m
+32.156 x
+-10.7187 y
+-32.156 x
+cp s
+0.502 0.502 0.502 0 C
+244.0655 733.6332 m
+32.156 x
+-10.7187 y
+-32.156 x
+eofill
+1 1 1 0 C
+244.0655 733.6332 m
+32.156 x
+-10.7187 y
+-32.156 x
+cp s
+-32.156 286.9402 722.9145 Y
+F1 F
+3.5729 0 32 ( Expert Systems) 235.7288 780.0808 W
+F1 F
+2.0008 0 32 ( Hedger) 235.7288 764.5982 W
+F1 F
+0.2025 0 32 (Sun or ) 233.3469 817.0006 W
+F1 F
+(Server) 292.8951 802.7091 T
+1 g
+370.3077 827.7193 m
+75.0307 x
+-122.6693 y
+-75.0307 x
+eofill
+1 1 1 0 C
+370.3077 827.7193 m
+75.0307 x
+-122.6693 y
+-75.0307 x
+cp s
+0.502 0.502 0.502 0 C
+413.1824 756.2615 m
+21.4373 x
+-42.8747 y
+-21.4373 x
+eofill
+1 1 1 0 C
+413.1824 756.2615 m
+21.4373 x
+-42.8747 y
+-21.4373 x
+cp s
+5.95480 w
+53.5934 381.0264 766.9802 X
+0.502 0.502 0.502 0 C
+381.0264 755.0705 m
+10.7187 x
+-10.7187 y
+-10.7187 x
+eofill
+1 1 1 0 C
+1.191 w
+381.0264 755.0705 m
+10.7187 x
+-10.7187 y
+-10.7187 x
+cp s
+0.502 0.502 0.502 0 C
+381.0264 733.6332 m
+10.7187 x
+-10.7187 y
+-10.7187 x
+eofill
+1 1 1 0 C
+381.0264 733.6332 m
+10.7187 x
+-10.7187 y
+-10.7187 x
+cp s
+F1 F
+(   ) 392.936 819.3826 T
+F1 F
+(Database) 377.4535 808.6639 T
+F1 F
+(Server) 377.4535 794.3723 T
+-13.1006 402.4637 703.8591 Y
+1 g
+10.7188 w
+482.2648 824.1569 m
+10.7188 x
+492.9836 826.7881 488.1849 828.9208 482.2648 828.9208 c
+476.3448 828.9208 471.546 826.7881 471.546 824.1569 c
+471.546 821.5258 476.3448 819.393 482.2648 819.393 c
+488.1849 819.393 492.9836 821.5258 492.9836 824.1569 c
+eofill
+1 1 1 0 C
+1.191 w
+0 setlinecap
+s
+482.2583 830.1012 m
+476.3383 830.1012 471.5396 827.9685 471.5396 825.3374 c
+471.5396 825.3374 m
+s
+471.5396 824.1464 m
+471.5396 821.5153 476.3383 819.3826 482.2583 819.3826 c
+482.2583 819.3826 m
+s
+482.2583 819.3826 m
+488.1783 819.3826 492.977 821.5153 492.977 824.1464 c
+492.977 824.1464 m
+s
+492.977 825.3374 m
+492.977 827.9685 488.1783 830.1012 482.2583 830.1012 c
+s
+1 g
+10.7188 w
+2 setlinecap
+482.2648 781.2817 m
+10.7188 x
+492.9836 783.9128 488.1849 786.0456 482.2648 786.0456 c
+476.3448 786.0456 471.546 783.9128 471.546 781.2817 c
+471.546 778.6505 476.3448 776.5178 482.2648 776.5178 c
+488.1849 776.5178 492.9836 778.6505 492.9836 781.2817 c
+eofill
+1 1 1 0 C
+1.191 w
+0 setlinecap
+s
+482.2583 787.2265 m
+476.3383 787.2265 471.5396 785.0938 471.5396 782.4627 c
+471.5396 782.4627 m
+s
+471.5396 781.2717 m
+471.5396 778.6406 476.3383 776.5079 482.2583 776.5079 c
+482.2583 776.5079 m
+s
+482.2583 776.5079 m
+488.1783 776.5079 492.977 778.6406 492.977 781.2717 c
+492.977 781.2717 m
+s
+492.977 782.4627 m
+492.977 785.0938 488.1783 787.2265 482.2583 787.2265 c
+s
+2 setlinecap
+-41.6837 492.977 825.3374 Y
+-39.3018 471.5396 825.3374 Y
+F1 F
+(Ethernet) 273.8396 675.276 T
+192.8541 618.1097 m
+1.191 4.7639 r
+26.2012 y
+s
+0.502 0.502 0.502 0 C
+164.271 646.6928 m
+28.5831 x
+-28.5831 y
+-28.5831 x
+eofill
+1 1 1 0 C
+164.271 646.6928 m
+28.5831 x
+-28.5831 y
+-28.5831 x
+cp s
+192.8541 646.6928 m
+1.191 2.3819 r
+-26.2012 x
+-3.5729 -2.3819 r
+s
+160.6981 618.1097 m
+34.5379 x
+-5.9548 y
+-34.5379 x
+cp s
+160.6981 618.1097 164.271 622.8736 l
+-5.9548 197.618 625.2555 Y
+195.236 612.1549 197.618 619.3007 l
+195.236 618.1097 197.618 625.2555 l
+-3.5729 197.618 625.2555 X
+155.9342 603.8181 m
+29.7741 x
+3.5729 7.1458 r
+-29.7741 x
+cp s
+184.5173 605.0091 m
+1.191 4.7639 r
+-22.6283 x
+-3.5729 -4.7639 r
+cp s
+0.502 0.502 0.502 0 C
+205.9547 602.6272 m
+4.7639 8.3367 r
+-14.2916 x
+-4.7639 -8.3367 r
+eofill
+1 1 1 0 C
+205.9547 602.6272 m
+4.7639 8.3367 r
+-14.2916 x
+-4.7639 -8.3367 r
+cp s
+1 g
+198.8089 609.7729 m
+3.5729 x
+-4.7639 y
+-3.5729 x
+eofill
+1 1 1 0 C
+198.8089 609.7729 m
+3.5729 x
+-4.7639 y
+-3.5729 x
+cp s
+1 g
+166.6529 643.1199 m
+23.8193 x
+-21.4373 y
+-23.8193 x
+eofill
+1 1 1 0 C
+166.6529 643.1199 m
+23.8193 x
+-21.4373 y
+-23.8193 x
+cp s
+199.9999 609.7729 201.1908 610.9639 l
+199.9999 609.7729 m
+201.1908 610.9639 201.1908 610.9639 201.7863 613.9413 c
+202.3818 616.9187 202.3818 616.9187 202.9773 619.3007 c
+203.5728 621.6826 203.5728 621.6826 198.8089 622.8736 c
+s
+-41.6837 180.9445 690.7585 Y
+273.8396 618.1097 m
+1.191 4.7639 r
+26.2012 y
+s
+0.502 0.502 0.502 0 C
+245.2565 646.6928 m
+28.5831 x
+-28.5831 y
+-28.5831 x
+eofill
+1 1 1 0 C
+245.2565 646.6928 m
+28.5831 x
+-28.5831 y
+-28.5831 x
+cp s
+273.8396 646.6928 m
+1.191 2.3819 r
+-26.2012 x
+-3.5729 -2.3819 r
+s
+241.6836 618.1097 m
+34.5379 x
+-5.9548 y
+-34.5379 x
+cp s
+241.6836 618.1097 245.2565 622.8736 l
+-5.9548 278.6035 625.2555 Y
+276.2216 612.1549 278.6035 619.3007 l
+276.2216 618.1097 278.6035 625.2555 l
+-3.5729 278.6035 625.2555 X
+236.9198 603.8181 m
+29.7741 x
+3.5729 7.1458 r
+-29.7741 x
+cp s
+265.5029 605.0091 m
+1.191 4.7639 r
+-22.6283 x
+-3.5729 -4.7639 r
+cp s
+0.502 0.502 0.502 0 C
+286.9402 602.6272 m
+4.7639 8.3367 r
+-14.2916 x
+-4.7639 -8.3367 r
+eofill
+1 1 1 0 C
+286.9402 602.6272 m
+4.7639 8.3367 r
+-14.2916 x
+-4.7639 -8.3367 r
+cp s
+1 g
+279.7944 609.7729 m
+3.5729 x
+-4.7639 y
+-3.5729 x
+eofill
+1 1 1 0 C
+279.7944 609.7729 m
+3.5729 x
+-4.7639 y
+-3.5729 x
+cp s
+1 g
+247.6384 643.1199 m
+23.8193 x
+-21.4373 y
+-23.8193 x
+eofill
+1 1 1 0 C
+247.6384 643.1199 m
+23.8193 x
+-21.4373 y
+-23.8193 x
+cp s
+280.9854 609.7729 282.1764 610.9639 l
+280.9854 609.7729 m
+282.1764 610.9639 282.1764 610.9639 282.7719 613.9413 c
+283.3673 616.9187 283.3673 616.9187 283.9628 619.3007 c
+284.5583 621.6826 284.5583 621.6826 279.7944 622.8736 c
+s
+-41.6837 261.93 690.7585 Y
+350.0613 618.1097 m
+1.191 4.7639 r
+26.2012 y
+s
+0.502 0.502 0.502 0 C
+321.4782 646.6928 m
+28.5831 x
+-28.5831 y
+-28.5831 x
+eofill
+1 1 1 0 C
+321.4782 646.6928 m
+28.5831 x
+-28.5831 y
+-28.5831 x
+cp s
+350.0613 646.6928 m
+1.191 2.3819 r
+-26.2012 x
+-3.5729 -2.3819 r
+s
+317.9053 618.1097 m
+34.5379 x
+-5.9548 y
+-34.5379 x
+cp s
+317.9053 618.1097 321.4782 622.8736 l
+-5.9548 354.8252 625.2555 Y
+352.4432 612.1549 354.8252 619.3007 l
+352.4432 618.1097 354.8252 625.2555 l
+-3.5729 354.8252 625.2555 X
+313.1414 603.8181 m
+29.7741 x
+3.5729 7.1458 r
+-29.7741 x
+cp s
+341.7246 605.0091 m
+1.191 4.7639 r
+-22.6283 x
+-3.5729 -4.7639 r
+cp s
+0.502 0.502 0.502 0 C
+363.1619 602.6272 m
+4.7639 8.3367 r
+-14.2916 x
+-4.7639 -8.3367 r
+eofill
+1 1 1 0 C
+363.1619 602.6272 m
+4.7639 8.3367 r
+-14.2916 x
+-4.7639 -8.3367 r
+cp s
+1 g
+356.0161 609.7729 m
+3.5729 x
+-4.7639 y
+-3.5729 x
+eofill
+1 1 1 0 C
+356.0161 609.7729 m
+3.5729 x
+-4.7639 y
+-3.5729 x
+cp s
+1 g
+323.8601 643.1199 m
+23.8193 x
+-21.4373 y
+-23.8193 x
+eofill
+1 1 1 0 C
+323.8601 643.1199 m
+23.8193 x
+-21.4373 y
+-23.8193 x
+cp s
+357.2071 609.7729 358.3981 610.9639 l
+357.2071 609.7729 m
+358.3981 610.9639 358.3981 610.9639 358.9935 613.9413 c
+359.589 616.9187 359.589 616.9187 360.1845 619.3007 c
+360.78 621.6826 360.78 621.6826 356.0161 622.8736 c
+s
+-41.6837 338.1517 690.7585 Y
+502.5047 618.1097 m
+1.191 4.7639 r
+26.2012 y
+s
+0.502 0.502 0.502 0 C
+473.9215 646.6928 m
+28.5831 x
+-28.5831 y
+-28.5831 x
+eofill
+1 1 1 0 C
+473.9215 646.6928 m
+28.5831 x
+-28.5831 y
+-28.5831 x
+cp s
+502.5047 646.6928 m
+1.191 2.3819 r
+-26.2012 x
+-3.5729 -2.3819 r
+s
+470.3486 618.1097 m
+34.5379 x
+-5.9548 y
+-34.5379 x
+cp s
+470.3486 618.1097 473.9215 622.8736 l
+-5.9548 507.2685 625.2555 Y
+504.8866 612.1549 507.2685 619.3007 l
+504.8866 618.1097 507.2685 625.2555 l
+-3.5729 507.2685 625.2555 X
+465.5848 603.8181 m
+29.7741 x
+3.5729 7.1458 r
+-29.7741 x
+cp s
+494.1679 605.0091 m
+1.191 4.7639 r
+-22.6283 x
+-3.5729 -4.7639 r
+cp s
+0.502 0.502 0.502 0 C
+515.6053 602.6272 m
+4.7639 8.3367 r
+-14.2916 x
+-4.7639 -8.3367 r
+eofill
+1 1 1 0 C
+515.6053 602.6272 m
+4.7639 8.3367 r
+-14.2916 x
+-4.7639 -8.3367 r
+cp s
+1 g
+508.4595 609.7729 m
+3.5729 x
+-4.7639 y
+-3.5729 x
+eofill
+1 1 1 0 C
+508.4595 609.7729 m
+3.5729 x
+-4.7639 y
+-3.5729 x
+cp s
+1 g
+476.3035 643.1199 m
+23.8193 x
+-21.4373 y
+-23.8193 x
+eofill
+1 1 1 0 C
+476.3035 643.1199 m
+23.8193 x
+-21.4373 y
+-23.8193 x
+cp s
+509.6505 609.7729 510.8414 610.9639 l
+509.6505 609.7729 m
+510.8414 610.9639 510.8414 610.9639 511.4369 613.9413 c
+512.0324 616.9187 512.0324 616.9187 512.6279 619.3007 c
+513.2233 621.6826 513.2233 621.6826 508.4595 622.8736 c
+s
+-41.6837 490.595 690.7585 Y
+F1 F
+(Sun-3) 217.8643 659.7934 T
+F1 F
+1.2148 0 32 (Trader 1) 145.2155 582.3808 W
+1 g
+82.0945 423.9826 m
+173.8807 x
+-133.3879 y
+-173.8807 x
+eofill
+1 1 1 0 C
+82.0945 423.9826 m
+173.8807 x
+-133.3879 y
+-173.8807 x
+cp s
+171.4988 83.2854 341.8061 X
+-79.7946 144.0246 422.7916 Y
+-48.8295 135.6878 340.6151 Y
+0.251 0.251 0.251 0 C
+4.5003 0 
+userdict /x 0.875 put
+userdict /bpside 8 put
+userdict /y 0.875 put
+userdict /bstring (\201B$\030\030$B\201) put
+userdict /yindex 7 put
+userdict /bwidth 1 put
+userdict /xindex 7 put
+userdict /onbits 64 put
+userdict /offbits 192 put
+{ 
+  /y 
+  exch 
+  def 
+  /x 
+  exch 
+  def 
+  /xindex 
+  x 
+  1 
+  add 
+  2 
+  div 
+  bpside 
+  mul 
+  cvi 
+  def 
+  /yindex 
+  y 
+  1 
+  add 
+  2 
+  div 
+  bpside 
+  mul 
+  cvi 
+  def 
+  bstring 
+  yindex 
+  bwidth 
+  mul 
+  xindex 
+  8 
+  idiv 
+  add 
+  get 
+  1 
+  7 
+  xindex 
+  8 
+  mod 
+  sub 
+  bitshift 
+  and 
+  0 
+  ne 
+  { /onbits onbits 1 add def 1 }  
+  { /offbits offbits 1 add def 0 }  
+  ifelse 
+  
+}  setscreen
+155.9342 409.691 m
+79.7946 x
+-52.4024 y
+-79.7946 x
+eofill
+1 1 1 0 C
+0 0 
+{ 0 }  setscreen
+155.9342 409.691 m
+79.7946 x
+-52.4024 y
+-79.7946 x
+cp s
+F1 F
+0.3096 0 32 ( position    ) 82.0945 326.3236 W
+F1 F
+0.2977 0 32 ( keeping   ) 82.0945 309.6501 W
+-1.1909 w
+49.1857 240.1406 382.3037 X
+-0.7979 w
+245.9268 380.2195 m
+-7.0862 2.0842 r
+7.0862 2.0842 r
+s
+F1 F
+(buy/sell) 86.8583 378.726 T
+F1 F
+1.3577 0 32 (Enlarged view of a Sun workstation) 79.7125 271.5392 W
+1 g
+10.7188 w
+479.8829 759.8441 m
+10.7188 x
+490.6017 762.4752 485.8029 764.608 479.8829 764.608 c
+473.9628 764.608 469.1641 762.4752 469.1641 759.8441 c
+469.1641 757.2129 473.9628 755.0802 479.8829 755.0802 c
+485.8029 755.0802 490.6017 757.2129 490.6017 759.8441 c
+eofill
+1 1 1 0 C
+1.191 w
+0 setlinecap
+s
+479.8764 765.7892 m
+473.9563 765.7892 469.1577 763.6564 469.1577 761.0253 c
+469.1577 761.0253 m
+s
+469.1577 759.8344 m
+469.1577 757.2033 473.9563 755.0705 479.8764 755.0705 c
+479.8764 755.0705 m
+s
+479.8764 755.0705 m
+485.7964 755.0705 490.595 757.2033 490.595 759.8344 c
+490.595 759.8344 m
+s
+490.595 761.0253 m
+490.595 763.6564 485.7964 765.7892 479.8764 765.7892 c
+s
+1 g
+10.7188 w
+2 setlinecap
+479.8829 716.9688 m
+10.7188 x
+490.6017 719.5999 485.8029 721.7327 479.8829 721.7327 c
+473.9628 721.7327 469.1641 719.5999 469.1641 716.9688 c
+469.1641 714.3377 473.9628 712.2049 479.8829 712.2049 c
+485.8029 712.2049 490.6017 714.3377 490.6017 716.9688 c
+eofill
+1 1 1 0 C
+1.191 w
+0 setlinecap
+s
+479.8764 722.9145 m
+473.9563 722.9145 469.1577 720.7818 469.1577 718.1507 c
+469.1577 718.1507 m
+s
+469.1577 716.9597 m
+469.1577 714.3286 473.9563 712.1958 479.8764 712.1958 c
+479.8764 712.1958 m
+s
+479.8764 712.1958 m
+485.7964 712.1958 490.595 714.3286 490.595 716.9597 c
+490.595 716.9597 m
+s
+490.595 718.1507 m
+490.595 720.7818 485.7964 722.9145 479.8764 722.9145 c
+s
+2 setlinecap
+-41.6837 490.595 761.0253 Y
+-39.3018 469.1577 761.0253 Y
+1 g
+508.4595 850.3476 m
+97.659 x
+-141.7247 y
+-97.659 x
+eofill
+1 1 1 0 C
+508.4595 850.3476 m
+97.659 x
+-141.7247 y
+-97.659 x
+cp s
+0.502 0.502 0.502 0 C
+514.4143 768.1711 m
+21.4373 x
+-38.1108 y
+-21.4373 x
+eofill
+1 1 1 0 C
+514.4143 768.1711 m
+21.4373 x
+-38.1108 y
+-21.4373 x
+cp s
+0.502 0.502 0.502 0 C
+542.9974 768.1711 m
+21.4373 x
+-38.1108 y
+-21.4373 x
+eofill
+1 1 1 0 C
+542.9974 768.1711 m
+21.4373 x
+-38.1108 y
+-21.4373 x
+cp s
+0.502 0.502 0.502 0 C
+573.9625 766.9802 m
+10.7187 x
+-10.7187 y
+-10.7187 x
+eofill
+1 1 1 0 C
+573.9625 766.9802 m
+10.7187 x
+-10.7187 y
+-10.7187 x
+cp s
+0.502 0.502 0.502 0 C
+590.636 766.9802 m
+10.7187 x
+-10.7187 y
+-10.7187 x
+eofill
+1 1 1 0 C
+590.636 766.9802 m
+10.7187 x
+-10.7187 y
+-10.7187 x
+cp s
+0.502 0.502 0.502 0 C
+590.636 749.1157 m
+10.7187 x
+-10.7187 y
+-10.7187 x
+eofill
+1 1 1 0 C
+590.636 749.1157 m
+10.7187 x
+-10.7187 y
+-10.7187 x
+cp s
+0.502 0.502 0.502 0 C
+573.9625 749.1157 m
+10.7187 x
+-10.7187 y
+-10.7187 x
+eofill
+1 1 1 0 C
+573.9625 749.1157 m
+10.7187 x
+-10.7187 y
+-10.7187 x
+cp s
+5.95480 w
+83.3675 520.3691 840.8199 X
+516.7962 833.6741 m
+4.7639 x
+-4.7639 y
+-4.7639 x
+eofill
+1.191 w
+516.7962 833.6741 m
+4.7639 x
+-4.7639 y
+-4.7639 x
+cp s
+534.6607 833.6741 m
+4.7639 x
+-4.7639 y
+-4.7639 x
+eofill
+534.6607 833.6741 m
+4.7639 x
+-4.7639 y
+-4.7639 x
+cp s
+551.3342 833.6741 m
+4.7639 x
+-4.7639 y
+-4.7639 x
+eofill
+551.3342 833.6741 m
+4.7639 x
+-4.7639 y
+-4.7639 x
+cp s
+569.1986 833.6741 m
+4.7639 x
+-4.7639 y
+-4.7639 x
+eofill
+569.1986 833.6741 m
+4.7639 x
+-4.7639 y
+-4.7639 x
+cp s
+587.0631 833.6741 m
+4.7639 x
+-4.7639 y
+-4.7639 x
+eofill
+587.0631 833.6741 m
+4.7639 x
+-4.7639 y
+-4.7639 x
+cp s
+0.502 0.502 0.502 0 C
+514.4143 790.7994 m
+86.9404 x
+-16.6735 y
+-86.9404 x
+eofill
+1 1 1 0 C
+514.4143 790.7994 m
+86.9404 x
+-16.6735 y
+-86.9404 x
+cp s
+516.7962 826.5284 m
+4.7639 x
+-4.7639 y
+-4.7639 x
+eofill
+516.7962 826.5284 m
+4.7639 x
+-4.7639 y
+-4.7639 x
+cp s
+534.6607 826.5284 m
+4.7639 x
+-4.7639 y
+-4.7639 x
+eofill
+534.6607 826.5284 m
+4.7639 x
+-4.7639 y
+-4.7639 x
+cp s
+551.3342 826.5284 m
+4.7639 x
+-4.7639 y
+-4.7639 x
+eofill
+551.3342 826.5284 m
+4.7639 x
+-4.7639 y
+-4.7639 x
+cp s
+569.1986 826.5284 m
+4.7639 x
+-4.7639 y
+-4.7639 x
+eofill
+569.1986 826.5284 m
+4.7639 x
+-4.7639 y
+-4.7639 x
+cp s
+587.0631 826.5284 m
+4.7639 x
+-4.7639 y
+-4.7639 x
+eofill
+587.0631 826.5284 m
+4.7639 x
+-4.7639 y
+-4.7639 x
+cp s
+-15.4825 556.098 708.6229 Y
+F1 F
+(Mainframe) 529.8968 714.5778 T
+1 g
+140.4517 828.9103 m
+75.0307 x
+-117.9054 y
+-75.0307 x
+eofill
+1 1 1 0 C
+140.4517 828.9103 m
+75.0307 x
+-117.9054 y
+-75.0307 x
+cp s
+0.502 0.502 0.502 0 C
+183.3264 765.7892 m
+21.4373 x
+-42.8747 y
+-21.4373 x
+eofill
+1 1 1 0 C
+183.3264 765.7892 m
+21.4373 x
+-42.8747 y
+-21.4373 x
+cp s
+53.5934 151.1704 776.5079 X
+0.502 0.502 0.502 0 C
+151.1704 765.7892 m
+10.7187 x
+-10.7187 y
+-10.7187 x
+eofill
+1 1 1 0 C
+151.1704 765.7892 m
+10.7187 x
+-10.7187 y
+-10.7187 x
+cp s
+0.502 0.502 0.502 0 C
+151.1704 750.3067 m
+10.7187 x
+-16.6735 y
+-10.7187 x
+eofill
+1 1 1 0 C
+151.1704 750.3067 m
+10.7187 x
+-16.6735 y
+-10.7187 x
+cp s
+0.502 0.502 0.502 0 C
+151.1704 728.8693 m
+10.7187 x
+-10.7187 y
+-10.7187 x
+eofill
+1 1 1 0 C
+151.1704 728.8693 m
+10.7187 x
+-10.7187 y
+-10.7187 x
+cp s
+F1 F
+(Compute) 149.9794 809.8549 T
+F1 F
+(Server) 149.9794 795.5633 T
+F1 F
+0.131 0 32 (  Sun or) 140.4517 845.5838 W
+F1 F
+1.584 0 32 (  Non-Sun) 140.4517 831.2922 W
+26.2012 445.3384 807.4729 X
+F1 F
+0.131 0 32 (  Sun or) 369.1167 845.5838 W
+F1 F
+1.584 0 32 (  Non-Sun) 369.1167 831.2922 W
+-19.0554 174.9896 711.0049 Y
+575.1535 618.1097 m
+1.191 4.7639 r
+26.2012 y
+s
+0.502 0.502 0.502 0 C
+546.5703 646.6928 m
+28.5831 x
+-28.5831 y
+-28.5831 x
+eofill
+1 1 1 0 C
+546.5703 646.6928 m
+28.5831 x
+-28.5831 y
+-28.5831 x
+cp s
+575.1535 646.6928 m
+1.191 2.3819 r
+-26.2012 x
+-3.5729 -2.3819 r
+s
+542.9974 618.1097 m
+34.5379 x
+-5.9548 y
+-34.5379 x
+cp s
+542.9974 618.1097 546.5703 622.8736 l
+-5.9548 579.9173 625.2555 Y
+577.5354 612.1549 579.9173 619.3007 l
+577.5354 618.1097 579.9173 625.2555 l
+-3.5729 579.9173 625.2555 X
+538.2336 603.8181 m
+29.7741 x
+3.5729 7.1458 r
+-29.7741 x
+cp s
+566.8167 605.0091 m
+1.191 4.7639 r
+-22.6283 x
+-3.5729 -4.7639 r
+cp s
+0.502 0.502 0.502 0 C
+588.2541 602.6272 m
+4.7639 8.3367 r
+-14.2916 x
+-4.7639 -8.3367 r
+eofill
+1 1 1 0 C
+588.2541 602.6272 m
+4.7639 8.3367 r
+-14.2916 x
+-4.7639 -8.3367 r
+cp s
+1 g
+581.1083 609.7729 m
+3.5729 x
+-4.7639 y
+-3.5729 x
+eofill
+1 1 1 0 C
+581.1083 609.7729 m
+3.5729 x
+-4.7639 y
+-3.5729 x
+cp s
+1 g
+548.9523 643.1199 m
+23.8193 x
+-21.4373 y
+-23.8193 x
+eofill
+1 1 1 0 C
+548.9523 643.1199 m
+23.8193 x
+-21.4373 y
+-23.8193 x
+cp s
+582.2992 609.7729 583.4902 610.9639 l
+582.2992 609.7729 m
+583.4902 610.9639 583.4902 610.9639 584.0857 613.9413 c
+584.6812 616.9187 584.6812 616.9187 585.2766 619.3007 c
+585.8721 621.6826 585.8721 621.6826 581.1083 622.8736 c
+s
+-41.6837 562.0529 691.9494 Y
+F1 F
+3.2156 0 32 (Head Trader) 532.2788 583.5717 W
+F1 F
+2.7868 0 32 (Pos. Keep.) 377.4535 778.8898 W
+F1 F
+8.7536 0 32 (Realtime spreadsheet;) 296.4679 377.535 W
+1 g
+394.127 644.3109 m
+-19.0554 y
+-10.7187 -7.1458 r
+-15.4825 y
+50.0205 x
+5.9548 10.7187 r
+14.2916 y
+-11.9096 x
+21.4373 y
+-22.6283 x
+eofill
+394.127 644.3109 m
+27.3922 x
+-25.0102 y
+-27.3922 x
+eofill
+1 1 1 0 C
+394.127 644.3109 m
+27.3922 x
+-25.0102 y
+-27.3922 x
+cp s
+421.5191 644.3109 m
+4.7639 4.7639 r
+-21.4373 x
+-10.7187 -4.7639 r
+s
+421.5191 619.3007 m
+5.9548 8.3367 r
+21.4373 y
+s
+1 g
+383.4083 618.1097 m
+50.0205 x
+-15.4825 y
+-50.0205 x
+eofill
+1 1 1 0 C
+383.4083 618.1097 m
+50.0205 x
+-15.4825 y
+-50.0205 x
+cp s
+1 g
+385.7902 614.5368 m
+5.9548 x
+-4.7639 y
+-5.9548 x
+eofill
+1 1 1 0 C
+385.7902 614.5368 m
+5.9548 x
+-4.7639 y
+-5.9548 x
+cp s
+411.9914 614.5368 m
+19.0554 x
+-9.5277 y
+-19.0554 x
+eofill
+411.9914 614.5368 m
+19.0554 x
+-9.5277 y
+-19.0554 x
+cp s
+383.4083 618.1097 394.127 625.2555 l
+11.9096 427.474 627.6374 X
+1 g
+396.5089 641.929 m
+22.6283 x
+-20.2464 y
+-22.6283 x
+eofill
+1 1 1 0 C
+396.5089 641.929 m
+22.6283 x
+-20.2464 y
+-22.6283 x
+cp s
+433.4288 602.6272 m
+5.9548 10.7187 r
+13.1006 y
+-5.9548 -8.3367 r
+s
+1 g
+414.3734 607.391 m
+2.3819 x
+-1.191 y
+-2.3819 x
+eofill
+14.2916 414.3734 610.9639 X
+1 1 1 0 C
+-2.3819 385.7902 607.391 Y
+-2.3819 386.9812 607.391 Y
+-2.3819 388.1721 607.391 Y
+-2.3819 389.3631 607.391 Y
+-2.3819 390.5541 607.391 Y
+-2.3819 391.745 607.391 Y
+-2.3819 392.936 607.391 Y
+-2.3819 394.127 607.391 Y
+-2.3819 395.3179 607.391 Y
+-40.4928 410.8005 690.7585 Y
+F1 F
+(PC) 385.7902 659.7934 T
+F1 F
+(Sun) 126.1601 658.6025 T
+F1 F
+(386) 147.5975 658.6025 T
+/F2 /Times-Italic 14.2917 DF
+(i) 169.0348 658.6025 T
+F1 F
+(Sun-3) 291.7041 659.7934 T
+F1 F
+(Sun-4) 444.1474 659.7934 T
+F1 F
+(Sun-3) 516.7962 659.7934 T
+F1 F
+1.2148 0 32 (can query) 532.2788 568.0892 W
+F1 F
+5.5737 0 32 (database ) 532.2788 552.6067 W
+F1 F
+3.9897 0 32 (access ) 548.9523 537.1242 W
+F1 F
+(real-time) 533.4697 506.1591 T
+F1 F
+4.3589 0 32 (risk positions) 533.4697 490.6766 W
+82.0945 425.1736 244.0655 645.5019 l
+F1 F
+(Reuters) 58.2752 799.1362 T
+F1 F
+(Telerate) 57.0842 784.8446 T
+F1 F
+2.9893 0 32 (trade entry drives) 148.7884 496.6314 W
+F1 F
+2.7749 0 32 (position keeping,) 148.7884 482.3398 W
+F1 F
+1.2148 0 32 (accounting, and) 148.7884 468.0483 W
+F1 F
+(clearing) 148.7884 453.7567 T
+-0.0181 w
+104.6399 395.2724 158.3186 447.8076 l
+-0.0121 w
+110.2335 397.8296 m
+-6.5208 -3.4662 r
+3.6058 6.4446 r
+s
+F1 F
+(accounting/) 520.3691 807.4729 T
+F1 F
+(clearing) 521.5601 795.5633 T
+1.191 w
+16.6735 490.595 739.588 X
+/F3 /Times-Bold 14.2917 DF
+1.1195 0 32 (Figure 9-2.  Typical Trading Floor Solution) 220.2463 211.9911 W
+F1 F
+( ) 82.0945 297.7404 T
+F1 F
+(analytics) 171.4167 300.1224 T
+255.9752 423.9826 275.0306 610.9639 l
+F1 F
+1.2148 0 32 (Trader 2) 215.4824 582.3808 W
+F1 F
+1.2148 0 32 (Trader n) 462.0119 582.3808 W
+F1 F
+4.5733 0 32 (top spreadsheet is) 296.4679 363.2435 W
+F1 F
+1.5959 0 32 (summary of analytics) 296.4679 348.9519 W
+F1 F
+2.3819 0 32 (window system ) 80.9035 240.5742 W
+F1 F
+(graphics) 171.4167 327.5145 T
+F1 F
+2.3819 0 32 (to display) 171.4167 313.223 W
+F1 F
+(Non-Sun) 233.3469 802.7091 T
+F1 F
+(aggregate) 532.2788 521.6416 T
+F1 F
+(to) 533.4697 537.1242 T
+F1 F
+3.156 0 32 (MVS/ NFS) 522.7511 694.3314 W
+F1 F
+6.7528 0 32 (demonstrating multiprocessing) 78.5216 256.0567 W
+F1 F
+(Figure 9-2 shows an example of a typical trading floor.  An ) 223.8192 164.3525 T
+F1 F
+(enlarged Sun display shows multiple applications running con-) 223.8192 148.87 T
+F1 F
+(currently in multiple windows. This represents a significant ) 223.8192 133.3875 T
+F1 F
+(advantage over PCs that can run only one application at a time.  ) 223.8192 117.9049 T
+F1 F
+(Additionally you can also run analysis on the data received, ) 223.8192 102.4224 T
+/F4 /Times-Bold 16.6737 DF
+0.5955 0 32 ( ) 294.086 741.9699 W
+7 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Times-Italic Times-Bold 
+%%PageBoundingBox: -5 0 614 857 
+
+%%Page: 8 8 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+8 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 51.1294 42.8742 T
+F1 F
+(9-8) 589.445 42.8742 T
+F1 F
+(either on the local workstation or on the remote compute ) 223.8192 846.7747 T
+F1 F
+(servers.  With the recent announcements of NFS support for ) 223.8192 831.2922 T
+F1 F
+(MVS and VM systems,  traders workgroups can now be easily ) 223.8192 815.8097 T
+F1 F
+(integrated into existing back office systems.  For example, a ) 223.8192 800.3271 T
+F1 F
+(trade entered in the buy-sell window  updates the accounting ) 223.8192 784.8446 T
+F1 F
+(and clearing systems on the mainframe as well as a shared ) 223.8192 769.3621 T
+F1 F
+(database. This allows the head trader to look at aggregate risk ) 223.8192 753.8796 T
+F1 F
+(positions, and makes this information available to expert sys-) 223.8192 738.397 T
+F1 F
+(tems that can recommend appropriate hedges.) 223.8192 722.9145 T
+/F2 /Times-Bold 16.6737 DF
+(9.7) 51.1294 693.1404 T
+F2 F
+(Add-On Hardware/Input and Output Peripherals) 222.6282 693.1404 T
+F1 F
+(For input/output peripherals, vendors are required to provide ) 223.8192 670.5121 T
+F1 F
+(both hardware and software interface.  Examples of digital input ) 223.8192 655.0296 T
+F1 F
+(peripherals are digitizers, flat-bed scanners, and slide scan-) 223.8192 639.547 T
+F1 F
+(ners. Cameras with frame grabbers convert analog input to digi-) 223.8192 624.0645 T
+F1 F
+(tal. A typical digital interface for input peripherals could be RS-) 223.8192 608.582 T
+F1 F
+(232C, Centronics Parallel, GPIB,  SCSI, or Custom VME. Out-) 223.8192 593.0995 T
+F1 F
+(put peripherals consist of printers/plotters, film recorders; dis-) 223.8192 577.6169 T
+F1 F
+(play devices; display emulators; projection devices; and ) 223.8192 562.1344 T
+F1 F
+(VCR/TV with a digital, analog, video, video converter, or soft-) 223.8192 546.6519 T
+F1 F
+(ware interface. For output devices,  the digital interface could be ) 223.8192 531.1693 T
+F1 F
+(RS-232C, Centronics Parallel, GPIB, SCSI, Custom VME ) 223.8192 515.6868 T
+F1 F
+(Board, DR11-W, or Versatec. ) 223.8192 500.2043 T
+/F3 /Times-Bold 14.2917 DF
+(Note:) 223.8192 479.9579 T
+F1 F
+( Developing an SCSI driver is not currently recommended. ) 257.1423 479.9579 T
+F1 F
+(However, Sun Consulting is a good source for such a develop-) 223.8192 464.4754 T
+F1 F
+(ment. As an example, a printer with an RS-232C connection can ) 223.8192 448.9928 T
+F1 F
+(be ported to all Sun platforms with minimal development effort, ) 223.8192 433.5103 T
+F1 F
+(when the UNIX driver is offered by the vendor. ) 223.8192 418.0278 T
+F2 F
+(9.8) 51.1294 388.2537 T
+F2 F
+(Graphics and Imaging) 222.6282 388.2537 T
+F1 F
+(The Graphics and Imaging marketplace is comprised of 1\) ) 223.8192 365.6254 T
+F1 F
+(Graphics, which includes charting and graphing, graphics sub-) 223.8192 350.1429 T
+F1 F
+(systems, standards, libraries, and tools, 2\) art, animation, and ) 223.8192 334.6603 T
+F1 F
+(video, and 3\) imaging. In the area of graphics, charting and ) 223.8192 319.1778 T
+F1 F
+(graphing and standards, libraries, and tools are software prod-) 223.8192 303.6953 T
+F1 F
+(ucts and developers find it generally simple to port to Sun plat-) 223.8192 288.2127 T
+F1 F
+(form. Graphics subsystems consist of both hardware and soft-) 223.8192 272.7302 T
+F1 F
+(ware that need to be ported to Sun platform and the vendors ) 223.8192 257.2477 T
+F1 F
+(need to provide and develop the interface to Sun. They need to ) 223.8192 241.7652 T
+F1 F
+(determine their need for any additional card slots or VME ) 223.8192 226.2826 T
+F1 F
+(based Sun Workstations. As an example, some of these Graph-) 223.8192 210.8001 T
+F1 F
+(ics subsystem vendors have provided 24-bit frame buffers for ) 223.8192 195.3176 T
+F1 F
+(Sun and they have been very successful in porting to Sun plat-) 223.8192 179.835 T
+F1 F
+(form. In some cases they have developed their product  compati-) 223.8192 164.3525 T
+F1 F
+(ble with Sun VMEbus, with the use of Sun\325s pixrect library.) 223.8192 148.87 T
+1 g
+0 w
+51.1294 656.2205 m
+128.6241 x
+-86.9404 y
+-128.6241 x
+eofill
+1 1 1 0 C
+/F4 /Times-Italic 14.2917 DF
+(Key issues: device ) 51.1294 645.5019 T
+F4 F
+(drivers, hardware ) 51.1294 628.8284 T
+F4 F
+(interfaces) 51.1294 612.1549 T
+1 g
+49.9384 340.6151 m
+128.6241 x
+-86.9404 y
+-128.6241 x
+eofill
+1 1 1 0 C
+F4 F
+(Key issues: device ) 49.9384 329.8965 T
+F4 F
+(drivers, hardware ) 49.9384 313.223 T
+F4 F
+(interfaces) 49.9384 296.5495 T
+8 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Times-Bold Times-Italic 
+%%PageBoundingBox: 49 42 608 846 
+
+%%Page: 9 9 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+9 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 418.337 42.8742 T
+F1 F
+(9-9) 51.1294 42.8742 T
+/F2 /Times-Bold 16.6737 DF
+(9.9) 53.5113 844.3928 T
+F2 F
+(Office Automation ) 225.0101 844.3928 T
+F1 F
+(Office automation application categories include word proces-) 226.2011 821.7645 T
+F1 F
+(sors, spreadsheets, databases, personal information managers, ) 226.2011 806.282 T
+F1 F
+(outliners, business graphics, decision support systems, ) 226.2011 790.7994 T
+F1 F
+(accounting software, manufacturing tools,  document search and ) 226.2011 775.3169 T
+F1 F
+(retrieval aids.  This is a very broad category where vendors can ) 226.2011 759.8344 T
+F1 F
+(be porting to Sun from a wide range of bases) 226.2011 743.1609 T
+/F3 /Times-Roman 16.6737 DF
+( \321) 483.0212 743.1609 T
+F1 F
+( from PCs to ) 503.8631 743.1609 T
+F1 F
+(mainframes.) 226.2011 726.4874 T
+F1 F
+(Sun\325s NeWS windowing system fits well with many office ) 226.2011 706.241 T
+F1 F
+(automation applications.  Since the PostScript Language model ) 226.2011 690.7585 T
+F1 F
+(is the standard interface to printers as well as to NeWS, it is ) 226.2011 675.276 T
+F1 F
+(easier to write WYSIWYG applications using NeWS than with ) 226.2011 659.7934 T
+F1 F
+(other windowing systems.) 226.2011 644.3109 T
+F1 F
+(Many vendors coming from the DOS world find that their pro-) 226.2011 624.0645 T
+F1 F
+(grams run in a DOS window on the Sun386) 226.2011 608.582 T
+/F4 /Times-Italic 14.2917 DF
+(i) 476.2849 608.582 T
+F1 F
+( without modifica-) 480.2671 608.582 T
+F1 F
+(tion.  However, taking full advantage of Sun\325s multitasking ) 226.2011 593.0995 T
+F1 F
+(UNIX operating system and window system environment often ) 226.2011 577.6169 T
+F1 F
+(requires restructuring the application.) 226.2011 562.1344 T
+F1 F
+(One vendor porting a Macintosh program split off the user inter-) 226.2011 541.888 T
+F1 F
+(face section of the application from the computational part.  By ) 226.2011 526.4055 T
+F1 F
+(doing that, much of the code remained the same between the) 226.2011 510.923 T
+F1 F
+(Macintosh and the Sun versions of the program, and it was ) 226.2011 495.4404 T
+F1 F
+(easier to maintain both versions of the program.) 226.2011 479.9579 T
+F1 F
+(Another vendor ported a 150,000 line program written in ) 226.2011 459.7115 T
+F1 F
+(FORTRAN 66 to a Sun-3 and to a Sun386) 226.2011 444.229 T
+F4 F
+(i) 469.1577 444.229 T
+F1 F
+(.  He noted the ) 473.14 444.229 T
+F1 F
+(following:) 226.2011 428.7465 T
+F1 F
+(\245 ) 230.9649 410.882 T
+F1 F
+(In calling a C routine from FORTRAN, C represents the ) 246.4475 410.882 T
+F1 F
+(subroutine as ) 246.4475 394.2085 T
+F3 F
+(\322) 325.8371 394.2085 T
+F1 F
+(a_) 333.2449 394.2085 T
+F3 F
+(\323) 346.7266 394.2085 T
+F1 F
+(  rather than ) 354.1344 394.2085 T
+F3 F
+(\322) 426.376 394.2085 T
+F1 F
+(a.) 433.7637 394.2085 T
+F3 F
+(\323) 443.6822 394.2085 T
+F1 F
+(  Sun and HP are ) 451.0885 394.2085 T
+F1 F
+(similar in this respect, while DEC \(Ultrix\) and Apollo ) 246.4475 377.535 T
+F1 F
+(represent the routine as ) 246.4475 360.8615 T
+F3 F
+(\322) 382.9803 360.8615 T
+F1 F
+(a.) 390.3866 360.8615 T
+F3 F
+(\323) 400.3051 360.8615 T
+F1 F
+(  This is because FOR-) 407.7039 360.8615 T
+F1 F
+(TRAN and C generate the same object code, therefore it ) 246.4475 344.188 T
+F1 F
+(is necessary to distinguish the FORTRAN  ) 246.4475 327.5145 T
+F3 F
+(\322) 494.5587 327.5145 T
+F1 F
+(a) 501.965 327.5145 T
+F3 F
+(\323) 508.3292 327.5145 T
+F1 F
+(  from ) 515.7169 327.5145 T
+F1 F
+(the C ) 246.4475 309.6501 T
+F3 F
+(\322) 280.5924 309.6501 T
+F1 F
+(a) 287.9883 309.6501 T
+F3 F
+(\323) 294.3361 309.6501 T
+F1 F
+(.) 301.7439 309.6501 T
+F1 F
+(\245 ) 230.9649 287.0218 T
+F1 F
+(Byte ordering differences for the Sun386) 246.4475 287.0218 T
+F4 F
+(i ) 481.0301 287.0218 T
+F1 F
+(were reconciled ) 488.5667 287.0218 T
+F1 F
+(and the program was ported in about three days.  This ) 246.4475 271.5392 T
+F1 F
+(was a relatively simple FORTRAN 66 application with-) 246.4475 256.0567 T
+F1 F
+(out character declaration statements or FORTRAN  I/O.) 246.4475 240.5742 T
+F1 F
+(Another vendor did his port to Sun from System V code.  In this ) 226.2011 216.7549 T
+F1 F
+(case, it was necessary to change the directory access code that ) 226.2011 201.2724 T
+F1 F
+(was hardcoded into his application.  That was easily done with ) 226.2011 185.7899 T
+F1 F
+(a ) 226.2011 169.1164 T
+F3 F
+(\322) 236.1218 169.1164 T
+F4 F
+(scandir) 243.5177 169.1164 T
+F3 F
+(\323) 286.3924 169.1164 T
+F1 F
+( command. He was then able to compile with the ) 293.8002 169.1164 T
+F1 F
+(System V library.  Once TTY setting calls were changed, he ) 226.2011 152.4429 T
+F1 F
+(compiled with the Berkeley 4.2 libraries in Sun OS 3.2.  This ) 226.2011 136.9603 T
+F1 F
+(vendor noted he had also ported to Pyramid, which was more ) 226.2011 121.4778 T
+F1 F
+(difficult without the System V library routines.) 226.2011 105.9953 T
+1 g
+51.1294 805.091 m
+128.6241 x
+-85.7494 y
+-128.6241 x
+eofill
+1 1 1 0 C
+F4 F
+(Key issues: window ) 51.1294 794.3723 T
+F4 F
+(system integration, ) 51.1294 777.6988 T
+F4 F
+(networking, operat-) 51.1294 761.0253 T
+F4 F
+(ing system ) 51.1294 744.3519 T
+9 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Times-Bold Times-Italic 
+%%PageBoundingBox: 51 42 608 844 
+
+%%Page: 10 10 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+10 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 51.1294 42.8742 T
+F1 F
+(9-10) 582.2992 42.8742 T
+/F2 /Times-Bold 16.6737 DF
+(9.10) 51.1294 844.3928 T
+F2 F
+(CASE) 222.6282 844.3928 T
+F1 F
+(The CASE marketplace is comprised of three segments, com-) 223.8192 821.7645 T
+F1 F
+(mercial \(DP/MIS\), defense/aerospace/industrial, and  scientif-) 223.8192 806.282 T
+F1 F
+(ic/engineering.  Porting issues frequently cross market seg-) 223.8192 790.7994 T
+F1 F
+(ments although they differ widely by the type of CASE applica-) 223.8192 775.3169 T
+F1 F
+(tion.  Software development efforts frequently  require software ) 223.8192 759.8344 T
+F1 F
+(that  runs on multiple hardware architectures  networked ) 223.8192 744.3519 T
+F1 F
+(together.  In order to make the job of porting to  multiple sys-) 223.8192 728.8693 T
+F1 F
+(tems easier, many of Sun\325s Catalyst vendors are driving  the ) 223.8192 713.3868 T
+F1 F
+(development of standards. ) 223.8192 697.9043 T
+F1 F
+(It is difficult to generalize among CASE products.  In order to ) 223.8192 677.6579 T
+F1 F
+(demonstrate the range of issues that may need to be ) 223.8192 662.1754 T
+F1 F
+(addressed, the porting examples in this section fall into three ) 223.8192 646.6928 T
+F1 F
+(categories:  compilers, analysis and design \(front-end tools\), ) 223.8192 631.2103 T
+F1 F
+(and realtime OS/in-circuit emulators.) 223.8192 615.7278 T
+F1 F
+(Compiler vendors are primarily concerned with the machine ) 223.8192 595.4814 T
+F1 F
+(instruction sets associated with the SPARC RISC, 680X0  ) 223.8192 579.9989 T
+F1 F
+(family and 80X86 architectures; the coprocessors that work ) 223.8192 564.5163 T
+F1 F
+(with them, whether they be 68881, floating-point Weitek or ) 223.8192 549.0338 T
+F1 F
+(other chips; the output object format; and byte ordering/ data ) 223.8192 533.5513 T
+F1 F
+(alignment issues.  Porting from one hardware vendor to another ) 223.8192 518.0687 T
+F1 F
+(when both use the same chips may take as little as  two days ) 223.8192 502.5862 T
+F1 F
+(of work.  Porting a compiler from one CPU architecture to anoth-) 223.8192 487.1037 T
+F1 F
+(er may take six months or longer.  A port using Sun\325s assem-) 223.8192 471.6212 T
+F1 F
+(blers/linkers and optimizers,  especially the peephole optimizer, ) 223.8192 456.1386 T
+F1 F
+(saves a considerable amount of porting time.) 223.8192 440.6561 T
+F1 F
+(CASE developers of Analysis and Design \(front-end\) tools, on ) 223.8192 420.4097 T
+F1 F
+(the other hand, have completed ports to a new CPU architecture ) 223.8192 404.9272 T
+F1 F
+(in a day or two.  However, if a new window system, user inter-) 223.8192 389.4447 T
+F1 F
+(face, compiler \(substitute a Sun compiler for a non-compatible ) 223.8192 373.9621 T
+F1 F
+(non-Sun compiler\), and  database are included with the port to ) 223.8192 358.4796 T
+F1 F
+(the Sun, it will  take considerably longer.  Porting between Sun ) 223.8192 342.9971 T
+F1 F
+(architectures is generally simple for front-end vendors when ) 223.8192 327.5145 T
+F1 F
+(these other elements are not issues.) 223.8192 312.032 T
+F1 F
+(Realtime OS developers and developers of in-circuit emulators ) 223.8192 291.7856 T
+F1 F
+(have brought up totally different concerns.  They are primarily ) 223.8192 276.3031 T
+F1 F
+(interested in understanding the impacts on system software of ) 223.8192 260.8206 T
+F1 F
+(adding more hardware devices to the Sun.  Refer to Section 7.4 ) 223.8192 245.338 T
+F1 F
+(for characteristics of Sun bus architectures, how boards are able ) 223.8192 229.8555 T
+F1 F
+(to communicate with each other and Sun\325s policies regarding ) 223.8192 214.373 T
+F1 F
+(porting devices to the SCSI.  Sun device driver issues are  dis-) 223.8192 198.8905 T
+F1 F
+(cussed in Section 7.5.  Hardware changes and operating system ) 223.8192 183.4079 T
+F1 F
+(upgrades may have major impacts on development schedules.) 223.8192 167.9254 T
+F1 F
+(Other issues that may concern at least one CASE vendor ) 223.8192 147.679 T
+F1 F
+(include:) 223.8192 132.1965 T
+F1 F
+(\245) 228.583 110.7591 T
+F1 F
+(Hardware \(CPU, coprocessors, other boards, bus, ) 244.0655 110.7591 T
+F1 F
+(memory, disk space\)) 244.0655 95.2766 T
+1 g
+51.1294 807.4729 m
+128.6241 x
+-96.4681 y
+-128.6241 x
+eofill
+1 1 1 0 C
+/F3 /Times-Italic 14.2917 DF
+(Key issues: window ) 51.1294 796.7543 T
+F3 F
+(system integration, ) 51.1294 780.0808 T
+F3 F
+(databases, operating ) 51.1294 763.4073 T
+F3 F
+(system) 51.1294 746.7338 T
+10 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Times-Bold Times-Italic 
+%%PageBoundingBox: 51 42 608 844 
+
+%%Page: 11 11 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+11 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 418.337 42.8742 T
+F1 F
+(9-11) 51.1294 42.8742 T
+F1 F
+(\245) 228.583 846.7747 T
+F1 F
+(Operating systems \(process creation, interprocess ) 244.0655 846.7747 T
+F1 F
+(communication, priorities, permissions, directories,) 244.0655 831.2922 T
+F1 F
+(open/close system calls, environmental variables used,) 244.0655 815.8097 T
+F1 F
+(shared libraries and shared data\) ) 244.0655 800.3271 T
+F1 F
+(\245) 228.583 778.8898 T
+F1 F
+(Languages \(i.e., tools written in C are more portable than) 244.0655 778.8898 T
+F1 F
+(those written in Pascal whose implementation varies) 244.0655 763.4073 T
+F1 F
+(widely from vendor to vendor\)) 244.0655 747.9247 T
+F1 F
+(\245) 228.583 726.4874 T
+F1 F
+(Databases) 244.0655 726.4874 T
+F1 F
+(\245) 228.583 705.05 T
+F1 F
+(Windowing systems \(CASE applications on Sun ) 244.0655 705.05 T
+F1 F
+(workstations typically run on SunWindows using ) 244.0655 689.5675 T
+F1 F
+(SunView, although some run on X and NeWS.) 244.0655 674.085 T
+/F2 /Times-Bold 16.6737 DF
+(9.11) 51.1294 640.738 T
+F2 F
+(Artificial Intelligence) 222.6282 640.738 T
+F1 F
+(There are more than 75 Artificial Intelligence \(AI\) vendors in ) 223.8192 618.1097 T
+F1 F
+(Sun\325s Catalyst program.  A few of them specialize in hardware, ) 223.8192 602.6272 T
+F1 F
+(but the majority provides software.) 223.8192 587.1446 T
+F1 F
+(Hardware AI vendors mainly provide special add-on boards for ) 223.8192 566.8983 T
+F1 F
+(specific functions such as a Prolog processor. ) 223.8192 551.4157 T
+F1 F
+(Software vendors provide languages for AI application develop-) 223.8192 531.1693 T
+F1 F
+(ment, environments for AI application development, specialized ) 223.8192 515.6868 T
+F1 F
+(image processing, diagnostic applications, and realtime reason-) 223.8192 500.2043 T
+F1 F
+(ing.  Most of them are written in Lisp, C, and Prolog; they have ) 223.8192 484.7218 T
+F1 F
+(complex data structures, graphics-oriented user interface, and ) 223.8192 469.2392 T
+F1 F
+(capabilities of handling a large amount of data. ) 223.8192 453.7567 T
+F1 F
+(Of all the porting concerns AI vendors have, the windowing ) 223.8192 433.5103 T
+F1 F
+(interface is the most important.  Some packages make use of ) 223.8192 418.0278 T
+F1 F
+(Sun Core; some provide an interface to SunView.  X11 window- ) 223.8192 402.5453 T
+F1 F
+(based software is also common.  X11 has been endorsed by ) 223.8192 387.0627 T
+F1 F
+(many major computer vendors. X11 is highly portable across ) 223.8192 371.5802 T
+F1 F
+(computer platforms, is network-based, and has a device-inde-) 223.8192 356.0977 T
+F1 F
+(pendent graphic programming interface.  However, since X11 is ) 223.8192 340.6151 T
+F1 F
+(public domain software, Sun does not support it.  X11 window ) 223.8192 325.1326 T
+F1 F
+(source for all Sun platforms \(including Sun 386) 223.8192 309.6501 T
+/F3 /Times-Italic 14.2917 DF
+(i\)) 496.5312 309.6501 T
+F1 F
+( can be obtained ) 505.2774 309.6501 T
+F1 F
+(from MIT.  For details of future window systems on Suns, ) 223.8192 294.1676 T
+F1 F
+(please read the specifications of OPEN LOOK and the ) 223.8192 278.685 T
+F1 F
+(X11/NeWS merge.) 223.8192 263.2025 T
+F1 F
+(For porting software from SunOS 3.X to 4.0, the following 4.0 ) 223.8192 242.9561 T
+F1 F
+(changes may affect the design of a software and the port: the ) 223.8192 227.4736 T
+F1 F
+(introduction of shared libraries \(shared code in memory, which ) 223.8192 211.9911 T
+F1 F
+(causes less paging\), the redesign of virtual memory \(e.g., use of ) 223.8192 196.5085 T
+/F4 /Times-Roman 16.6737 DF
+(\322) 223.8192 179.835 T
+F3 F
+(mmap) 231.2269 179.835 T
+F4 F
+(\323) 266.146 179.835 T
+F1 F
+( to map files to user  address space\), greater compati-) 273.5538 179.835 T
+F1 F
+(bility with the System V Interface Definition \(SVID\),  and sup-) 223.8192 163.1615 T
+F1 F
+(port of NETdisk.  Other significant differences are: the introduc-) 223.8192 147.679 T
+F1 F
+(tion of the automounter and the loopback filesystem, and ) 223.8192 132.1965 T
+F1 F
+(changes in utilities and the  layout of the filesystem.) 223.8192 116.714 T
+F1 F
+(Software written in C and making use of the standard library ) 223.8192 96.4676 T
+1 g
+52.3204 577.6169 m
+128.6241 x
+-58.3572 y
+-128.6241 x
+eofill
+1 1 1 0 C
+F3 F
+(Key issues: window ) 52.3204 566.8983 T
+F3 F
+(system integration, ) 52.3204 550.2248 T
+F3 F
+(Lisp) 52.3204 533.5513 T
+11 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Times-Bold Times-Italic 
+%%PageBoundingBox: 51 42 608 846 
+
+%%Page: 12 12 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+12 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 51.1294 42.8742 T
+F1 F
+(9-12) 582.2992 42.8742 T
+F1 F
+(tends to be sensitive to differences in versions of SunOS and ) 223.8192 846.7747 T
+F1 F
+(differences in hardware architectures.  Changes in machine ) 223.8192 831.2922 T
+F1 F
+(instruction set, processor, and memory management may ) 223.8192 815.8097 T
+F1 F
+(have drastic effects. ) 223.8192 800.3271 T
+F1 F
+(Two porting problems are mentioned below for reference.) 223.8192 780.0808 T
+F1 F
+(One vendor\325s software is a language for AI application develop-) 223.8192 759.8344 T
+F1 F
+(ment. The port involved changing the executable files dynami-) 223.8192 744.3519 T
+F1 F
+(cally \(copying header information from the running executable, ) 223.8192 728.8693 T
+F1 F
+(modifying the headers to account for the new data size, and ) 223.8192 713.3868 T
+F1 F
+(then saving a running program in a form that can be executed ) 223.8192 697.9043 T
+F1 F
+(again\). On SunOS 4.0, the default use of shared libraries is ) 223.8192 682.4217 T
+F1 F
+(incompatible with environment saves; therefore, the vendor had ) 223.8192 666.9392 T
+F1 F
+(to specify the -Bstatic  \(static in place of dynamic linking\) in the ) 223.8192 651.4567 T
+F1 F
+(compilation of the software.) 223.8192 635.9742 T
+F1 F
+(Another vendor discovered that SunOS 3.2 was more forgiving ) 223.8192 615.7278 T
+F1 F
+(about wrong information in the header of an a.out file than ) 223.8192 600.2452 T
+F1 F
+(SunOS 4.0.   In this case the given data segment size was too ) 223.8192 584.7627 T
+F1 F
+(small.  Under SunOS 3.2 the file was read and the program exe-) 223.8192 569.2802 T
+F1 F
+(cuted anyway; under SunOS 4.0 the program ran successfully on ) 223.8192 553.7977 T
+F1 F
+(a local disk, but generated a ) 223.8192 537.1242 T
+/F2 /Times-Roman 16.6737 DF
+(\322) 386.9626 537.1242 T
+F1 F
+(segmentation violation) 394.3503 537.1242 T
+F2 F
+(\323) 524.9655 537.1242 T
+F1 F
+( error ) 532.3718 537.1242 T
+F1 F
+(message when read remotely. ) 223.8192 520.4507 T
+F1 F
+(Some packages require high-computing power and a large swap ) 223.8192 500.2043 T
+F1 F
+(space to run.   Minor adjustments like increasing swap space, ) 223.8192 484.7218 T
+F1 F
+(or making a custom kernel \(increasing MAXUSER\) can improve ) 223.8192 469.2392 T
+F1 F
+(the environment under which the application runs.  A vendor can ) 223.8192 453.7567 T
+F1 F
+(take these steps to fine tune the port. ) 223.8192 438.2742 T
+F1 F
+(To run Sun Common Lisp 3.0, you need at least 8 Mbytes of ) 223.8192 418.0278 T
+F1 F
+(physical memory and 35 Mbytes of swap space.  However, we ) 223.8192 402.5453 T
+F1 F
+(recommend 12 Mbytes of physical memory and 60 Mbytes of ) 223.8192 387.0627 T
+F1 F
+(swap space.  The nature of your Lisp application may also ) 223.8192 371.5802 T
+F1 F
+(cause you to need additional memory or swap space.  Most ) 223.8192 356.0977 T
+F1 F
+(Lisp applications tend to be big \(5 - 12 Mbytes\); therefore, a ) 223.8192 340.6151 T
+F1 F
+(141Mbytes disk is the minimum requirement to fit a kernel, ) 223.8192 325.1326 T
+F1 F
+(swap space, and /usr space.) 223.8192 309.6501 T
+/F3 /Times-Bold 14.2917 DF
+(Note:) 223.8192 289.4037 T
+F1 F
+(  Most AI vendors use the Emacs editor besides vi.  ) 257.1423 289.4037 T
+F1 F
+(GNU Emacs is running under  SunOS 4.0. ) 223.8192 273.9212 T
+12 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Times-Bold 
+%%PageBoundingBox: 51 42 608 846 
+
+%%Page: 13 13 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+13 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 418.337 42.8742 T
+F1 F
+(9-13) 51.1294 42.8742 T
+13 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman 
+%%PageBoundingBox: 51 42 608 42 
+%%Trailer
+end %PROLOGUE
+%%Pages: 13 
+%%BoundingBox: -5 0 614 857 
+%%DocumentFonts: Times-Roman Times-Bold Times-Italic 
+%%EOF

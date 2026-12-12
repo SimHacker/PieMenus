@@ -1,0 +1,3 @@
+#!/bin/csh -f
+echo "(EXPRESS_HOME) (`pwd`) putenv" | psh
+psh express_pd.ps

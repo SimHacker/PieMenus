@@ -1,0 +1,26 @@
+
+/inch {72 mul} def
+/Quit? false def
+/quit_notify { Quit? {/destroy qdia send} if} def
+/no_notify {/Quit? false store /unmap qdia send quit_notify} def
+/yes_notify {/Quit? true store /unmap qdia send quit_notify} def
+/mesg (Do you really want to Quit?) def
+
+/qdia [( YES ) ( NO )] [/yes_notify /no_notify] mesg framebuffer
+  /new ModeLess send def
+{
+        /Icon? true def
+        /PaintIcon { Asterisk } def
+        10 4 inch 6 inch 3.5 inch 1.5 inch sizeit 
+       map
+} qdia send
+
+/quit_popdia { /unmap popdia send } def
+/popdia [( OK )] [/quit_popdia] (Click on Ok!) framebuffer /new ModeLess send def
+{
+        /Icon? true def
+        /PaintIcon { Man } def
+        10 6 inch 7.5 inch 3.7 inch 1.5 inch sizeit
+       map
+} popdia send
+

@@ -1,0 +1,2670 @@
+%!PS-Adobe-2.1
+%%Title: /u/graphics/news-tape/documents/pguide/chapter3.psx
+%%Creator: Glenn Reid and still.ps (V 1.0d release 11 edit 4)
+%%BoundingBox: (atend)
+%%Pages: (atend)
+%%DocumentProcSets: Adobe_distill 0.112
+%%EndComments
+%%BeginProcSet: Adobe_distill 0.112 0
+/PROLOGUE 30 40 add dict def
+ % 30 procedure entries + room for 40 cached font dictionaries
+ PROLOGUE begin
+ /clip { } def    % causes problems. remove if "clip" is needed
+ /bdef { bind def } bind def	/ldef { load def } bdef
+ /T { moveto show } bdef	/A { moveto ashow } bdef
+ /W { moveto widthshow } bdef	/AW { moveto awidthshow } bdef
+ /f /fill ldef			/R { { rlineto } repeat } bdef
+ /r /rlineto ldef		/L { { lineto } repeat } bdef
+ /m /moveto ldef		/l { moveto lineto stroke } bdef
+ /x { 0 rlineto } bdef		/y { 0 exch rlineto } bdef
+ /X { moveto 0 rlineto stroke } bdef
+ /Y { moveto 0 exch rlineto stroke } bdef
+ /c /curveto ldef		/cp /closepath ldef
+ /s /stroke ldef		/w /setlinewidth ldef
+ /g /setgray ldef		/j /setlinejoin ldef
+ /d /setdash ldef		/F /setfont ldef
+ /C /setcmykcolor where { /setcmykcolor get }{ %ifelse
+   { %def
+     1 sub 3 { 3 index add neg dup 0 lt { pop 0 } if 3 1 roll } repeat
+     setrgbcolor
+   } bind
+ } ifelse def
+ /selectfont where { pop }{ %ifelse
+     /selectfont { exch findfont exch scalefont setfont } bdef
+ } ifelse
+ /MF { exch findfont exch makefont setfont } bdef
+ /FF /selectfont ldef
+ /DF { selectfont currentfont def } bdef
+ /BEGINPAGE { pop /pagesave save def } bdef
+ /ENDPAGE { pop pagesave restore showpage } def
+ /REMAP { %def
+   FontDirectory 2 index known { pop pop pop } { %ifelse
+     findfont dup length dict begin
+       { 1 index /FID ne {def}{pop pop} ifelse } forall
+       exch dup length 0 gt { /Encoding exch def }{ pop } ifelse
+     currentdict end definefont pop
+   } ifelse
+ } bdef
+ /RECODE { %def
+    3 -1 roll 1 index findfont /Encoding get 256 array copy exch
+    0 exch { %forall
+     dup type/nametype eq
+       { 3 {2 index} repeat put pop 1 add }{ exch pop }ifelse
+    } forall pop 3 1 roll REMAP
+ } bdef
+ end %PROLOGUE
+%%EndProcSet: Adobe_distill 0.112 0
+%%EndProlog
+%%BeginSetup
+PROLOGUE begin
+/stdvec
+[
+  /.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+  /.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+  /.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+  /.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+  /space/exclam/quotedbl/numbersign/dollar/percent/ampersand/quotesingle
+  /parenleft/parenright/asterisk/plus/comma/hyphen/period/slash
+  /zero/one/two/three/four/five/six/seven/eight/nine/colon/semicolon
+  /less/equal/greater/question/at/A/B/C/D/E/F/G/H/I/J/K/L/M/N
+  /O/P/Q/R/S/T/U/V/W/X/Y/Z/bracketleft/backslash/bracketright
+  /asciicircum/underscore/grave/a/b/c/d/e/f/g/h/i/j/k/l/m/n/o
+  /p/q/r/s/t/u/v/w/x/y/z/braceleft/bar/braceright/asciitilde/.notdef
+  /Adieresis/Aring/Ccedilla/Eacute/Ntilde/Odieresis/Udieresis
+  /aacute/agrave/acircumflex/adieresis/atilde/aring/ccedilla/eacute
+  /egrave/ecircumflex/edieresis/iacute/igrave/icircumflex/idieresis
+  /ntilde/oacute/ograve/ocircumflex/odieresis/otilde/uacute/ugrave
+  /ucircumflex/udieresis/dagger/.notdef/cent/sterling/section
+  /bullet/paragraph/germandbls/registered/copyright/trademark
+  /acute/dieresis/.notdef/AE/Oslash/.notdef/.notdef/.notdef/.notdef
+  /yen/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/ordfeminine
+  /ordmasculine/.notdef/ae/oslash/questiondown/exclamdown/logicalnot
+  /.notdef/florin/.notdef/.notdef/guillemotleft/guillemotright
+  /ellipsis/.notdef/Agrave/Atilde/Otilde/OE/oe/endash/emdash/quotedblleft
+  /quotedblright/quoteleft/quoteright/.notdef/.notdef/ydieresis
+  /Ydieresis/fraction/currency/guilsinglleft/guilsinglright/fi
+  /fl/daggerdbl/periodcentered/quotesinglbase/quotedblbase/perthousand
+  /Acircumflex/Ecircumflex/Aacute/Edieresis/Egrave/Iacute/Icircumflex
+  /Idieresis/Igrave/Oacute/Ocircumflex/.notdef/Ograve/Uacute/Ucircumflex
+  /Ugrave/dotlessi/circumflex/tilde/macron/breve/dotaccent/ring
+  /cedilla/hungarumlaut/ogonek/caron
+]def
+stdvec /CourierR /Courier REMAP
+
+%%EndSetup
+%%Page: 1 1
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+1 BEGINPAGE
+/F1 /Times-Roman 14.2917 DF
+348.1536 0 8 (Sun Microsystems Porting Guide\b3-1)51.1294 42.8742 W
+/F2 /Times-Bold 21.4376 DF
+(Chapter 3) 51.1294 840.8199 T
+(Programming Languages) 221.4372 840.8199 T
+/F3 /Times-Bold 16.6737 DF
+150.6569 0 8 (3.1\bOverview)51.1294 807.4729 W
+F1 F
+(Sun provides high-performance compilers for languages includ-) 223.8192 784.8446 T
+(ing C, FORTRAN, Pascal, Modula-2, and Common Lisp. Sun\325s ) 223.8192 769.3621 T
+(C compiler, used for systems development at Sun, is a highly ) 223.8192 753.8796 T
+(evolved implementation of the C programming language.  Sun ) 223.8192 738.397 T
+(FORTRAN) 223.8192 721.7235 T
+/F4 /Times-Roman 9.52783 DF
+(\252 ) 290.5131 726.4874 T
+F1 F
+(is GSA-certified FORTRAN 77 with VAX/VMS ) 302.2322 721.7235 T
+(FORTRAN 4.0 compiler extensions.  Sun Pascal) 223.8192 705.05 T
+F4 F
+(\252 ) 503.3048 709.8139 T
+F1 F
+(is enhanced ) 515.0098 705.05 T
+(Berkeley Pascal with many popular extensions. Sun Modula-2) 223.8192 688.3766 T
+F4 F
+(\252 ) 580.2746 693.1404 T
+F1 F
+(is based on the ETH, Zurich Modula-2 compiler with extensions ) 223.8192 672.894 T
+(for SunOS.  Sun Common Lisp) 223.8192 656.2205 T
+F4 F
+(\252 ) 403.2825 660.9844 T
+F1 F
+(is an optimizing compiler and ) 414.9874 656.2205 T
+(environment for artificial intelligence applications. In addition to ) 223.8192 640.738 T
+(these compiler languages, Sun also offers a command level lan-) 223.8192 625.2555 T
+(guage, ) 223.8192 609.7729 T
+/F5 /Times-Italic 14.2917 DF
+(the shell programming language. ) 265.0979 609.7729 T
+F1 F
+(Sun\325s languages share a common language base, composed of ) 223.8192 589.5266 T
+(Sun\325s optimizers, code generator, and libraries \(see Figure 3-) 223.8192 574.044 T
+(1\). Sun\325s leading-edge optimizing compiler technology increas-) 223.8192 558.5615 T
+(es execution performance on Sun-3 and Sun386) 223.8192 543.079 T
+F5 F
+(i ) 497.7036 543.079 T
+F1 F
+(systems by 50 ) 505.2402 543.079 T
+(percent.  The Sun-4 optimizers and code generators take maxi-) 223.8192 527.5965 T
+(mum advantage of Sun\325s Scalable Processor ARChitecture ) 223.8192 512.1139 T
+(\(SPARC) 223.8192 495.4404 T
+F4 F
+(\252) 273.8515 500.2043 T
+F1 F
+(\) technology, increasing application speed up to three ) 283.1887 495.4404 T
+(and a half times versus unoptimized code.  Sun has enhanced ) 223.8192 479.9579 T
+(the quality and speed of floating-point processing for high-preci-) 223.8192 464.4754 T
+(sion computations by offering a choice of floating-point options.  ) 223.8192 448.9928 T
+(All Sun languages have access to this technology, which ) 223.8192 433.5103 T
+(adheres to the ANSI/IEEE 754-1985 floating-point standard.  ) 223.8192 418.0278 T
+(Floating-point intensive applications further benefit from Sun\325s ) 223.8192 402.5453 T
+(optimization strategies.  With interlanguage calling, based on ) 223.8192 387.0627 T
+(common calling conventions, programs written in any of these ) 223.8192 371.5802 T
+(languages can access each other\325s libraries.  This integration ) 223.8192 356.0977 T
+(furnishes a complete software development solution with full ) 223.8192 340.6151 T
+(access to Sun\325s user interface, graphics environment, and net-) 223.8192 325.1326 T
+(working facilities. ) 223.8192 309.6501 T
+(Sun offers a variety of programming support tools, such as ) 223.8192 289.4037 T
+F5 F
+(dbx-) 563.2066 289.4037 T
+(tool) 223.8192 273.9212 T
+F1 F
+(, a window-based symbolic debugger, the ) 246.0544 273.9212 T
+F5 F
+(make ) 487.3794 273.9212 T
+F1 F
+(utility, the ) 521.1135 273.9212 T
+F5 F
+(Source Code Control System \(SCCS\), ) 223.8192 258.4386 T
+F1 F
+(and ) 442.1563 258.4386 T
+F5 F
+(execution time profil-) 466.3663 258.4386 T
+(ing analysis) 223.8192 242.9561 T
+F1 F
+(.  Integrated with Sun\325s languages and individual ) 292.502 242.9561 T
+(programming support tools, Sun\325s Network Software Environ-) 223.8192 227.4736 T
+(ment \(NSE) 223.8192 210.8001 T
+F4 F
+(\252) 287.7262 215.5639 T
+F1 F
+(\) dramatically improves team productivity.  The ) 297.0634 210.8001 T
+(NSE is a comprehensive software development platform that ) 223.8192 195.3176 T
+(improves software quality, development productivity, and pro-) 223.8192 179.835 T
+(gramming performance.  Please refer to Chapter 4, "Software ) 223.8192 164.3525 T
+(Development Tools", for detailed descriptions of other support-) 223.8192 148.87 T
+(ing tools. ) 223.8192 133.3875 T
+1 g
+2 setlinecap
+47.5565 797.9452 m
+142.9156 x
+-148.8705 y
+-142.9156 x
+eofill
+1 1 1 0 C
+F5 F
+(Sun supports all popu-) 49.9384 747.9247 T
+(lar languages, with ) 49.9384 731.2513 T
+(added functionality ) 49.9384 714.5778 T
+(for Fortran, Pascal,  ) 49.9384 697.9043 T
+(Modula-2, and C) 49.9384 681.2308 T
+1 g
+51.1294 300.1224 m
+129.815 x
+-128.6241 y
+-129.815 x
+eofill
+1 1 1 0 C
+(Sun offers languages, ) 51.1294 250.1019 T
+(and support tools ) 51.1294 233.4284 T
+(that create a ) 51.1294 216.7549 T
+(programming ) 51.1294 200.0814 T
+(environment) 51.1294 183.4079 T
+1 g
+51.1294 526.4055 m
+129.815 x
+-105.9958 y
+-129.815 x
+eofill
+1 1 1 0 C
+0.393 0 32 (Sun supports all pop-) 53.5113 508.541 W
+2.9655 0 32 (ular languages, with) 53.5113 491.8675 W
+13.1006 0 32 (added functionality) 53.5113 475.194 W
+4.3589 0 32 (for Fortran, Pascal,) 53.5113 458.5206 W
+(Modula-2) 53.5113 441.8471 T
+1 g
+51.1294 519.2597 m
+128.6241 x
+-94.0861 y
+-128.6241 x
+eofill
+1 1 1 0 C
+(Optimizers improve ) 51.1294 508.541 T
+(performance for all ) 51.1294 491.8675 T
+(languages) 51.1294 475.194 T
+1 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Times-Bold Times-Italic 
+%%PageBoundingBox: 47 42 608 840 
+
+%%Page: 2 2 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+2 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 418.337 42.8742 T
+F1 F
+(3-2) 51.1294 42.8742 T
+1 g
+51.1294 857.4934 m
+557.371 x
+-769.3626 y
+-557.371 x
+eofill
+58.2752 847.9657 m
+552.6072 x
+-711.0054 y
+-552.6072 x
+eofill
+1 1 1 0 C
+1.191 w
+70.1848 825.3374 m
+139.3428 x
+-117.9054 y
+-139.3428 x
+cp s
+220.2463 825.3374 m
+117.9054 x
+-134.5789 y
+-117.9054 x
+cp s
+359.589 825.3374 m
+117.9054 x
+-107.1867 y
+-117.9054 x
+cp s
+498.9318 825.3374 m
+107.1867 x
+-107.1867 y
+-107.1867 x
+cp s
+80.9035 740.779 m
+53.5934 x
+-16.6735 y
+-53.5934 x
+cp s
+145.2155 740.779 m
+53.5934 x
+-16.6735 y
+-53.5934 x
+cp s
+/F2 /Times-Roman 11.9098 DF
+(ccom) 96.386 728.8693 T
+F2 F
+3.7634 0 32 ( lint) 154.7433 728.8693 W
+0 setlinecap
+s
+279.7944 815.8097 m
+259.4033 815.8097 242.8746 809.9446 242.8746 802.7091 c
+242.8746 802.7091 m
+s
+242.8746 802.7091 m
+242.8746 795.4735 259.4033 789.6085 279.7944 789.6085 c
+279.7944 789.6085 m
+s
+280.9854 789.6085 m
+301.3765 789.6085 317.9053 795.4735 317.9053 802.7091 c
+317.9053 802.7091 m
+s
+317.9053 802.7091 m
+317.9053 809.9446 301.3765 815.8097 280.9854 815.8097 c
+s
+2 setlinecap
+230.9649 780.0808 m
+100.041 x
+-16.6735 y
+-100.041 x
+cp s
+0 setlinecap
+s
+280.9854 753.8796 m
+263.2254 753.8796 248.8294 748.0145 248.8294 740.779 c
+248.8294 740.779 m
+s
+248.8294 739.588 m
+248.8294 732.3524 263.2254 726.4874 280.9854 726.4874 c
+280.9854 726.4874 m
+s
+280.9854 726.4874 m
+298.7454 726.4874 313.1414 732.3524 313.1414 739.588 c
+313.1414 739.588 m
+s
+313.1414 740.779 m
+313.1414 748.0145 298.7454 753.8796 280.9854 753.8796 c
+s
+2 setlinecap
+242.8746 718.1507 m
+75.0307 x
+-19.0554 y
+-75.0307 x
+cp s
+F2 F
+2.7035 0 32 (VMS F77) 255.9752 801.5181 W
+F2 F
+0.4764 0 32 ( source) 261.93 793.1814 W
+F2 F
+3.9064 0 32 ( VMS translator) 239.3017 766.9802 W
+F2 F
+0.4525 0 32 (Sun F77) 261.93 739.588 W
+F2 F
+0.4764 0 32 ( source) 261.93 731.2513 W
+F2 F
+(f77pass1) 260.739 705.05 T
+0 setlinecap
+s
+417.9462 806.282 m
+391.6351 806.282 370.3077 798.2842 370.3077 788.4175 c
+370.3077 788.4175 m
+s
+370.3077 788.4175 m
+370.3077 778.5508 391.6351 770.5531 417.9462 770.5531 c
+417.9462 770.5531 m
+s
+419.1372 770.5531 m
+445.4483 770.5531 466.7758 778.5508 466.7758 788.4175 c
+466.7758 788.4175 m
+s
+466.7758 788.4175 m
+466.7758 798.2842 445.4483 806.282 419.1372 806.282 c
+s
+F2 F
+(Pascal) 403.6547 791.9904 T
+F2 F
+0.4764 0 32 ( source) 400.0818 780.0808 W
+2 setlinecap
+381.0264 753.8796 m
+75.0307 x
+-27.3922 y
+-75.0307 x
+cp s
+F2 F
+( pc0) 404.8456 737.2061 T
+0 setlinecap
+s
+552.5251 806.282 m
+528.8451 806.282 509.6505 798.2842 509.6505 788.4175 c
+509.6505 788.4175 m
+s
+509.6505 788.4175 m
+509.6505 778.5508 528.8451 770.5531 552.5251 770.5531 c
+552.5251 770.5531 m
+s
+552.5251 770.5531 m
+576.2051 770.5531 595.3998 778.5508 595.3998 788.4175 c
+595.3998 788.4175 m
+s
+595.3998 788.4175 m
+595.3998 798.2842 576.2051 806.282 552.5251 806.282 c
+s
+F2 F
+3.6443 0 32 ( Modula-2) 525.133 789.6085 W
+F2 F
+0.5359 0 32 (  source) 527.5149 778.8898 W
+2 setlinecap
+520.3691 753.8796 m
+64.312 x
+-27.3922 y
+-64.312 x
+cp s
+F2 F
+0.6074 0 32 ( m2cfe) 535.8517 737.2061 W
+0 setlinecap
+s
+316.7143 672.894 m
+251.5943 672.894 198.8089 661.1639 198.8089 646.6928 c
+198.8089 646.6928 m
+s
+198.8089 645.5019 m
+198.8089 631.0307 251.5943 619.3007 316.7143 619.3007 c
+316.7143 619.3007 m
+s
+316.7143 619.3007 m
+381.8343 619.3007 434.6197 631.0307 434.6197 645.5019 c
+434.6197 645.5019 m
+s
+434.6197 646.6928 m
+434.6197 661.1639 381.8343 672.894 316.7143 672.894 c
+s
+2 setlinecap
+14.6489 284.5623 676.1184 Y
+0.7979 w
+286.6465 681.9063 m
+-2.0842 -7.0862 r
+-2.0842 7.0862 r
+s
+-0.4046 w
+351.6295 674.5634 423.9069 718.1598 l
+-0.2711 w
+357.6611 675.7682 m
+-7.1441 -1.8752 r
+4.9912 5.4444 r
+s
+F1 F
+(  IR) 297.6589 656.2205 T
+F1 F
+(Internal) 290.5131 643.1199 T
+F1 F
+5.9667 0 32 ( Representation) 261.93 628.8284 W
+1.191 w
+204.7637 601.4362 m
+225.0921 x
+-36.9199 y
+-225.0921 x
+cp s
+F1 F
+(IROPT) 292.8951 584.7627 T
+F1 F
+2.0008 0 32 (Global Optimizer) 264.3119 571.6621 W
+0 setlinecap
+s
+316.7143 547.8428 m
+298.9543 547.8428 284.5583 541.9778 284.5583 534.7422 c
+284.5583 534.7422 m
+s
+284.5583 533.5513 m
+284.5583 526.3157 298.9543 520.4507 316.7143 520.4507 c
+316.7143 520.4507 m
+s
+316.7143 520.4507 m
+334.4743 520.4507 348.8703 526.3157 348.8703 533.5513 c
+348.8703 533.5513 m
+s
+348.8703 534.7422 m
+348.8703 541.9778 334.4743 547.8428 316.7143 547.8428 c
+s
+F1 F
+( IR) 302.4228 529.9784 T
+2 setlinecap
+230.9649 512.1139 m
+171.4988 x
+-28.5831 y
+-171.4988 x
+cp s
+F1 F
+0.7979 0 32 ( CG    Code Generator) 241.6836 493.0585 W
+132.1149 466.8573 m
+75.0307 x
+-35.7289 y
+-75.0307 x
+cp s
+F1 F
+3.1918 0 32 ( ) 141.6427 445.42 W
+F2 F
+3.1918 0 32 (INLINE) 148.4073 445.42 W
+248.8294 403.7362 m
+139.3428 x
+-53.5934 y
+-139.3428 x
+cp s
+-8.3367 248.8294 376.3441 Y
+139.3428 248.8294 376.3441 X
+F1 F
+3.1918 0 32 (peephole optimizer) 261.93 385.8718 W
+/F3 /Times-Roman 16.6737 DF
+6.9671 0 32 (as ) 278.6035 359.6706 W
+F1 F
+6.9671 0 32 (assembler) 303.6256 359.6706 W
+0 setlinecap
+s
+317.9053 332.2784 m
+282.3853 332.2784 253.5932 324.2806 253.5932 314.4139 c
+253.5932 314.4139 m
+s
+253.5932 314.4139 m
+253.5932 304.5473 282.3853 296.5495 317.9053 296.5495 c
+317.9053 296.5495 m
+s
+317.9053 296.5495 m
+353.4253 296.5495 382.2173 304.5473 382.2173 314.4139 c
+382.2173 314.4139 m
+s
+382.2173 314.4139 m
+382.2173 324.2806 353.4253 332.2784 317.9053 332.2784 c
+s
+F1 F
+2.7988 0 32 ( Relocatable) 282.1764 315.6049 W
+F1 F
+0.3215 0 32 ( Binary ".o") 282.1764 302.5043 W
+2 setlinecap
+277.4125 278.685 m
+75.0307 x
+-27.3922 y
+-75.0307 x
+cp s
+F3 F
+-0.4645 0 32 (ld ) 288.1312 259.6296 W
+F1 F
+-0.4645 0 32 (linker) 304.8047 259.6296 W
+F1 F
+3.1918 0 32 ( Executable) 278.6035 215.5639 W
+61.8481 247.72 m
+165.544 x
+-44.0657 y
+-165.544 x
+cp s
+F1 F
+2.0008 0 32 (Executing Application) 78.5216 228.6646 W
+F1 F
+1.9889 0 32 (\(including run-time linker\)) 67.8029 213.182 W
+0 setlinecap
+s
+438.1926 278.685 m
+414.5126 278.685 395.3179 272.82 395.3179 265.5844 c
+395.3179 265.5844 m
+s
+395.3179 264.3935 m
+395.3179 257.1579 414.5126 251.2929 438.1926 251.2929 c
+438.1926 251.2929 m
+s
+438.1926 251.2929 m
+461.8726 251.2929 481.0673 257.1579 481.0673 264.3935 c
+481.0673 264.3935 m
+s
+481.0673 265.5844 m
+481.0673 272.82 461.8726 278.685 438.1926 278.685 c
+s
+F1 F
+2.0008 0 32 ( libraries) 408.4185 260.8206 W
+2 setlinecap
+14.6489 316.7188 604.6597 Y
+0.7979 w
+318.803 610.4475 m
+-2.0842 -7.0862 r
+-2.0842 7.0862 r
+s
+1.191 w
+13.4579 316.7188 551.0656 Y
+0.7979 w
+318.803 556.8535 m
+-2.0842 -7.0862 r
+-2.0842 7.0862 r
+s
+1.191 w
+5.1212 316.7188 515.3361 Y
+0.7979 w
+318.803 521.1241 m
+-2.0842 -7.0862 r
+-2.0842 7.0862 r
+s
+1.191 w
+13.4579 316.7188 470.0791 Y
+0.7979 w
+318.803 475.8669 m
+-2.0842 -7.0862 r
+-2.0842 7.0862 r
+s
+1.1909 w
+24.1764 316.7188 406.9575 Y
+0.7979 w
+318.803 412.7451 m
+-2.0842 -7.0863 r
+-2.0842 7.0863 r
+s
+1.191 w
+14.6489 316.7188 281.9044 Y
+0.7979 w
+318.803 287.6923 m
+-2.0842 -7.0862 r
+-2.0842 7.0862 r
+s
+1.191 w
+14.6489 316.7188 236.6472 Y
+0.7979 w
+318.803 242.4351 m
+-2.0842 -7.0862 r
+-2.0842 7.0862 r
+s
+-1.1909 w
+39.6593 355.664 265.5878 X
+-0.7979 w
+361.4512 263.5037 m
+-7.0858 2.0841 r
+7.0858 2.0841 r
+s
+1.191 w
+15.8398 316.7188 334.3075 Y
+0.7979 w
+318.803 340.0953 m
+-2.0842 -7.0862 r
+-2.0842 7.0862 r
+s
+-1.191 w
+31.3224 235.3753 220.3306 X
+-0.798 w
+241.1629 218.2464 m
+-7.0862 2.0842 r
+7.0862 2.0842 r
+s
+1.191 w
+32.5133 148.7908 254.5121 Y
+0.7979 w
+150.875 260.2998 m
+-2.0842 -7.0862 r
+-2.0842 7.0862 r
+s
+-0.7833 w
+394.8231 669.0968 552.5326 718.1598 l
+-0.5249 w
+400.9659 668.8231 m
+-7.3848 -0.1148 r
+6.1467 4.0947 r
+s
+1.1909 w
+2.7393 280.9894 722.5663 Y
+0.7979 w
+283.0736 728.3545 m
+-2.0842 -7.0863 r
+-2.0842 7.0863 r
+s
+1.191 w
+12.2669 419.143 758.2959 Y
+0.7979 w
+421.2272 764.0838 m
+-2.0842 -7.0862 r
+-2.0842 7.0862 r
+s
+1.191 w
+12.2669 553.7236 758.2959 Y
+0.7979 w
+555.8078 764.0838 m
+-2.0842 -7.0862 r
+-2.0842 7.0862 r
+s
+1.191 w
+6.3121 280.9894 783.3064 Y
+0.7979 w
+283.0736 789.0944 m
+-2.0842 -7.0862 r
+-2.0842 7.0862 r
+s
+1.191 w
+0 setlinecap
+s
+108.2957 793.1814 m
+90.5357 793.1814 76.1396 786.7831 76.1396 778.8898 c
+76.1396 778.8898 m
+s
+76.1396 778.8898 m
+76.1396 770.9965 90.5357 764.5982 108.2957 764.5982 c
+108.2957 764.5982 m
+s
+108.2957 764.5982 m
+126.0557 764.5982 140.4517 770.9965 140.4517 778.8898 c
+140.4517 778.8898 m
+s
+140.4517 778.8898 m
+140.4517 786.7831 126.0557 793.1814 108.2957 793.1814 c
+s
+s
+171.4167 811.0458 m
+155.6301 811.0458 142.8336 804.6476 142.8336 796.7543 c
+142.8336 796.7543 m
+s
+142.8336 796.7543 m
+142.8336 788.8609 155.6301 782.4627 171.4167 782.4627 c
+171.4167 782.4627 m
+s
+171.4167 782.4627 m
+187.2034 782.4627 199.9999 788.8609 199.9999 796.7543 c
+199.9999 796.7543 m
+s
+199.9999 796.7543 m
+199.9999 804.6476 187.2034 811.0458 171.4167 811.0458 c
+s
+F2 F
+(C) 103.5318 780.0808 T
+F2 F
+0.4764 0 32 ( source) 90.4312 770.5531 W
+F2 F
+(lint) 163.08 797.9452 T
+F2 F
+(libs) 163.08 788.4175 T
+1.1908 w
+2 setlinecap
+37.2782 171.4194 745.1945 Y
+0.7978 w
+173.5033 750.9819 m
+-2.0839 -7.0854 r
+-2.0839 7.0854 r
+s
+1.1909 w
+19.4129 108.2975 745.1951 Y
+0.7979 w
+110.3816 750.9829 m
+-2.0841 -7.0861 r
+-2.0842 7.0861 r
+s
+1.5523 w
+235.1347 668.1618 141.6449 706.25 l
+1.04 w
+230.5622 672.2749 m
+5.7763 -4.6037 r
+-7.349 0.7434 r
+s
+/F4 /Times-Bold 14.2917 DF
+1.0719 0 32 (Figure 3-1.  Compiler Flow for Sun Languages) 199.9999 154.8248 W
+1.191 w
+5.1212 280.9894 757.1049 Y
+0.7979 w
+283.0736 762.8929 m
+-2.0842 -7.0862 r
+-2.0842 7.0862 r
+s
+-1.191 w
+28.9404 211.5557 447.8076 X
+-0.798 w
+217.3434 445.7234 m
+-7.0862 2.0842 r
+7.0862 2.0842 r
+s
+1.1908 w
+-17.0313 238.4718 447.8076 X
+0.7978 w
+232.6847 449.8915 m
+7.0852 -2.0839 r
+-7.0852 -2.0839 r
+s
+1.191 w
+0 setlinecap
+s
+317.9053 466.8573 m
+276.4653 466.8573 242.8746 458.8595 242.8746 448.9928 c
+242.8746 448.9928 m
+s
+242.8746 448.9928 m
+242.8746 439.1262 276.4653 431.1284 317.9053 431.1284 c
+317.9053 431.1284 m
+s
+317.9053 431.1284 m
+359.3453 431.1284 392.936 439.1262 392.936 448.9928 c
+392.936 448.9928 m
+s
+392.936 448.9928 m
+392.936 458.8595 359.3453 466.8573 317.9053 466.8573 c
+s
+F1 F
+(Assembly) 288.1312 452.5657 T
+F1 F
+(Language) 288.1312 438.2742 T
+s
+148.7884 332.2784 m
+122.4773 332.2784 101.1499 322.1479 101.1499 309.6501 c
+101.1499 309.6501 m
+s
+101.1499 309.6501 m
+101.1499 297.1523 122.4773 287.0218 148.7884 287.0218 c
+148.7884 287.0218 m
+s
+149.9794 287.0218 m
+176.2905 287.0218 197.618 297.1523 197.618 309.6501 c
+197.618 309.6501 m
+s
+197.618 309.6501 m
+197.618 322.1479 176.2905 332.2784 149.9794 332.2784 c
+s
+F1 F
+3.1918 0 32 ( shared) 121.3963 313.223 W
+F1 F
+2.0008 0 32 ( libraries) 119.0143 297.7404 W
+s
+315.5234 233.4284 m
+289.2122 233.4284 267.8848 227.5634 267.8848 220.3278 c
+267.8848 220.3278 m
+s
+267.8848 219.1368 m
+267.8848 211.9013 289.2122 206.0362 315.5234 206.0362 c
+315.5234 206.0362 m
+s
+316.7143 206.0362 m
+343.0254 206.0362 364.3529 211.9013 364.3529 219.1368 c
+364.3529 219.1368 m
+s
+364.3529 220.3278 m
+364.3529 227.5634 343.0254 233.4284 316.7143 233.4284 c
+s
+2 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Times-Bold 
+%%PageBoundingBox: -5 1 610 857 
+
+%%Page: 3 3 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+3 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 51.1294 42.8742 T
+F1 F
+(3-3) 589.445 42.8742 T
+/F2 /Times-Bold 16.6737 DF
+(3.2) 51.1294 844.3928 T
+F2 F
+(C) 222.6282 844.3928 T
+F1 F
+(C is the language most commonly used by developers on Sun ) 223.8192 821.7645 T
+F1 F
+(workstations.  Sun\325s C compiler is highly evolved with enhance-) 223.8192 806.282 T
+F1 F
+(ments in the areas of code generation, interlanguage calling, ) 223.8192 790.7994 T
+F1 F
+(optimization, and debugging.  Sun\325s C compiler balances syntac-) 223.8192 775.3169 T
+F1 F
+(tic and semantic extensions to the C language with standard C ) 223.8192 759.8344 T
+F1 F
+(features, promoting program portability.  Sun\325s C compiler pro-) 223.8192 744.3519 T
+F1 F
+(vides the interface between other Sun languages and the basic ) 223.8192 728.8693 T
+F1 F
+(machine facilities.  Two significant enhancements to Sun\325s C ) 223.8192 713.3868 T
+F1 F
+(compiler are the single-and double-precision compiler options, ) 223.8192 697.9043 T
+F1 F
+(which permit more FORTRAN-like floating-point expression ) 223.8192 682.4217 T
+F1 F
+(handling, allowing compute-intensive applications to be written ) 223.8192 666.9392 T
+F1 F
+(in C. ) 223.8192 651.4567 T
+F1 F
+(Some of the features of Sun\325s C compiler include:) 223.8192 631.2103 T
+F1 F
+(\245 ) 228.583 609.7729 T
+F1 F
+(Definable data types including enumerated types) 244.0655 609.7729 T
+F1 F
+(\245 ) 228.583 588.3356 T
+F1 F
+(Arbitrary-length variable names) 244.0655 588.3356 T
+F1 F
+(\245 ) 228.583 566.8983 T
+F1 F
+(Machine-independent pointer manipulation) 244.0655 566.8983 T
+F1 F
+(\245 ) 228.583 545.4609 T
+F1 F
+(General initialization, block structure, long integers, unions, ) 244.0655 545.4609 T
+F1 F
+(and ) 244.0655 529.9784 T
+F1 F
+(explicit-type conversions) 268.2778 529.9784 T
+F1 F
+(\245 ) 228.583 508.541 T
+F1 F
+(Access to all system facilities through the C runtime library) 244.0655 508.541 T
+F1 F
+(For further information on Sun\325s C compiler, please refer to the ) 223.8192 484.7218 T
+/F3 /Times-Italic 14.2917 DF
+(C Programmer\325s Guide for the Sun Workstation.) 223.8192 469.2392 T
+F2 F
+(3.3) 51.1294 439.4651 T
+F2 F
+(FORTRAN) 222.6282 439.4651 T
+F1 F
+(Sun FORTRAN is an extension to the GSA-certified ANSI ) 223.8192 416.8368 T
+F1 F
+(standard FORTRAN 77.  The extensions are compatible with ) 223.8192 401.3543 T
+F1 F
+(DEC FORTRAN 4.0 compiler.  Some of these added features ) 223.8192 385.8718 T
+F1 F
+(include records and pointer types and encode/decode state-) 223.8192 370.3892 T
+F1 F
+(ments.  These features not only facilitate porting between DEC ) 223.8192 354.9067 T
+F1 F
+(and Sun systems but also allow users to share the same code ) 223.8192 339.4242 T
+F1 F
+(on both systems for products such as SunLink DNI.  For devia-) 223.8192 323.9417 T
+F1 F
+(tions from the standard and a complete list of extended features ) 223.8192 308.4591 T
+F1 F
+(available on Sun systems, please refer to the ) 223.8192 292.9766 T
+F3 F
+(FORTRAN) 480.6393 292.9766 T
+F1 F
+( ) 543.3547 292.9766 T
+F3 F
+(Pro-) 546.9276 292.9766 T
+F3 F
+(grammer\325s Guide) 223.8192 277.4941 T
+F1 F
+(. ) 325.0272 277.4941 T
+F1 F
+(Sun FORTRAN also provides an ANSI/IEEE-standard float-) 223.8192 257.2477 T
+F1 F
+(ing-point package that enhances the code fix when used with ) 223.8192 241.7652 T
+F1 F
+(the Sun floating-point accelerator options.  Sun FORTRAN ) 223.8192 226.2826 T
+F1 F
+(floating-point routines can produce switched-object code for ) 223.8192 210.8001 T
+F1 F
+(determining the fastest available floating-point hardware at ) 223.8192 195.3176 T
+F1 F
+(runtime and select library routines for optimal hardware perfor-) 223.8192 179.835 T
+F1 F
+(mance.  Further performance gains are achieved with global ) 223.8192 164.3525 T
+F1 F
+(and peephole optimizers, which help produce FORTRAN appli-) 223.8192 148.87 T
+F1 F
+(cations that execute up to 80 percent faster and reduce code ) 223.8192 133.3875 T
+F1 F
+(size by an average of 10 percent.  For the various options ) 223.8192 117.9049 T
+F1 F
+(available to the Sun FORTRAN compiler, please refer to the ) 223.8192 102.4224 T
+1 g
+0 w
+2 setlinecap
+51.1294 259.6296 m
+128.6241 x
+-105.9958 y
+-128.6241 x
+eofill
+1 1 1 0 C
+F3 F
+(ANSI Fortran with ) 51.1294 225.0917 T
+F3 F
+(VMS extensions ) 51.1294 208.4182 T
+F3 F
+(reduces porting ) 51.1294 191.7447 T
+F3 F
+(efforts) 51.1294 175.0712 T
+1 g
+51.1294 805.091 m
+128.6241 x
+-111.9506 y
+-128.6241 x
+eofill
+52.3204 791.9904 m
+123.8602 x
+-94.0861 y
+-123.8602 x
+eofill
+1 1 1 0 C
+F3 F
+(Sun C is  an ) 52.3204 781.2717 T
+F3 F
+(enhanced ) 52.3204 764.5982 T
+F3 F
+(C compiler) 52.3204 747.9247 T
+3 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Times-Bold Times-Italic 
+%%PageBoundingBox: 51 42 608 844 
+
+%%Page: 4 4 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+4 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 418.337 42.8742 T
+F1 F
+(3-4) 51.1294 42.8742 T
+1 g
+51.1294 260.8206 m
+128.6241 x
+-105.9958 y
+-128.6241 x
+eofill
+1 1 1 0 C
+/F2 /Times-Italic 14.2917 DF
+0.393 0 32 (Sun supports all pop-) 54.7023 242.9561 W
+F2 F
+2.9655 0 32 (ular languages, with) 54.7023 226.2826 W
+F2 F
+13.1006 0 32 (added functionality) 54.7023 209.6091 W
+F2 F
+4.3589 0 32 (for Fortran, Pascal,) 54.7023 192.9356 W
+F2 F
+(Modula-2) 54.7023 176.2621 T
+1 g
+54.7023 253.6748 m
+123.8602 x
+-94.0861 y
+-123.8602 x
+eofill
+1 1 1 0 C
+F2 F
+(ISO compatible Pas-) 54.7023 242.9561 T
+F2 F
+(cal with extensions ) 54.7023 226.2826 T
+F2 F
+(for added functional-) 54.7023 209.6091 T
+F2 F
+(ity) 54.7023 192.9356 T
+1 g
+51.1294 857.4934 m
+557.371 x
+-771.7445 y
+-557.371 x
+eofill
+1 1 1 0 C
+F1 F
+(reference manual page for the FORTRAN compiler.   Other fea-) 223.8192 846.7747 T
+F1 F
+(tures of Sun FORTRAN include:) 223.8192 831.2922 T
+/F3 /Times-Roman 16.6737 DF
+(\245) 228.583 808.6639 T
+F1 F
+( ) 234.4187 808.6639 T
+F1 F
+(Support for preprocessor directives such as #ifdef and #ifndef) 244.0655 808.6639 T
+F1 F
+(\245 ) 228.583 786.0356 T
+F1 F
+(Access to command line arguments using ) 244.0655 786.0356 T
+F2 F
+(getarg) 485.4032 786.0356 T
+F1 F
+( system call ) 522.7324 786.0356 T
+F1 F
+(\245 ) 228.583 764.5982 T
+F1 F
+(Namelist-directed I/O ) 244.0655 764.5982 T
+F1 F
+(\245 ) 228.583 743.1609 T
+F1 F
+(Do/End, Do, and Do/While statements) 244.0655 743.1609 T
+F1 F
+(\245 ) 228.583 721.7235 T
+F1 F
+(Byte data type) 244.0655 721.7235 T
+F1 F
+(\245 ) 228.583 700.2862 T
+F1 F
+(Logical operators on integers and arithmetic operations ) 244.0655 700.2862 T
+F1 F
+(on logicals) 244.0655 684.8037 T
+F1 F
+(\245 ) 228.583 663.3663 T
+F1 F
+(Identifier names up to 32 characters long) 244.0655 663.3663 T
+F1 F
+(\245 ) 228.583 641.929 T
+F1 F
+(Identifiers containing _ and $) 244.0655 641.929 T
+F1 F
+(\245 ) 228.583 620.4916 T
+F1 F
+(Source lines up to 132 characters long ) 244.0655 620.4916 T
+F1 F
+(\245 ) 228.583 599.0543 T
+F1 F
+(Record, Structure, and Union statements) 244.0655 599.0543 T
+F1 F
+(\245 ) 228.583 577.6169 T
+F1 F
+(Type and Accept statements) 244.0655 577.6169 T
+F1 F
+(\245 ) 228.583 556.1796 T
+F1 F
+(Pointer data type for compatibility with ) 244.0655 556.1796 T
+F1 F
+(vectorized FORTRAN) 244.0655 540.6971 T
+F1 F
+(\245 ) 228.583 519.2597 T
+F1 F
+(Recursive subroutine and function calls) 244.0655 519.2597 T
+F1 F
+(\245 ) 228.583 497.8224 T
+F1 F
+(Relaxed input format) 244.0655 497.8224 T
+F1 F
+( Unsupported VAX/VMS 4.0 extensions include:) 228.583 472.8121 T
+F1 F
+(\245 ) 228.583 451.3748 T
+F1 F
+(DEFINE FILE statement) 244.0655 451.3748 T
+F1 F
+(\245 ) 228.583 429.9374 T
+F1 F
+(DELETE, FIND, REWRITE, and UNLOCK statements) 244.0655 429.9374 T
+F1 F
+(\245 ) 228.583 408.5001 T
+F1 F
+(Nonstandard INQUIRE and OPEN options) 244.0655 408.5001 T
+F1 F
+(\245 ) 228.583 387.0627 T
+F1 F
+(KEYID and key specifiers in READ statements) 244.0655 387.0627 T
+F1 F
+(\245 ) 228.583 365.6254 T
+F1 F
+(Variables of type REAL*16 \(quadruple precision\)) 244.0655 365.6254 T
+F1 F
+(\245 ) 228.583 344.188 T
+F1 F
+(DISPOSE = specifier in CLOSE statement) 244.0655 344.188 T
+/F4 /Times-Bold 16.6737 DF
+(3.4) 51.1294 310.841 T
+F4 F
+(Pascal) 222.6282 310.841 T
+F1 F
+(Sun Pascal is an enhanced version of Pascal that supports ISO ) 223.8192 288.2127 T
+F1 F
+(level 1 standard Pascal with extensions that include interlan-) 223.8192 272.7302 T
+F1 F
+(guage calling, conformant arrays, a variable-length string type, ) 223.8192 257.2477 T
+F1 F
+(and external C and FORTRAN declarations.  Sun Pascal global ) 223.8192 241.7652 T
+F1 F
+(optimization generates code that executes up to 50 percent ) 223.8192 226.2826 T
+F1 F
+(faster than the unoptimized code.  Sun Pascal offers a high ) 223.8192 210.8001 T
+F1 F
+(degree of portability between Sun and other environments. ) 223.8192 195.3176 T
+F1 F
+(Options for the Sun Pascal compiler include presence of a float-) 223.8192 179.835 T
+F1 F
+(ing-point processor, generation of code for symbolic debugger, ) 223.8192 164.3525 T
+F1 F
+(and definitions of names to the preprocessor.  Some of the fea-) 223.8192 148.87 T
+F1 F
+(tures of Sun Pascal include:) 223.8192 133.3875 T
+F1 F
+(\245) 228.583 115.523 T
+F1 F
+(Underscores _ and dollar $ allowed in identifiers) 244.0655 115.523 T
+F1 F
+(\245) 228.583 94.0856 T
+F1 F
+(Conformant array parameters) 244.0655 94.0856 T
+1 g
+51.1294 281.067 m
+128.6241 x
+-86.9404 y
+-128.6241 x
+eofill
+1 1 1 0 C
+F2 F
+(Sun Pascal is an ) 53.5113 251.2929 T
+F2 F
+(extension to ISO ) 53.5113 234.6194 T
+F2 F
+(level 1 standard ) 53.5113 217.9459 T
+F2 F
+(Pascal) 53.5113 201.2724 T
+1 g
+51.1294 712.1958 m
+128.6241 x
+-105.9958 y
+-128.6241 x
+eofill
+1 1 1 0 C
+F2 F
+0.393 0 32 (Sun supports all pop-) 53.5113 694.3314 W
+F2 F
+2.9655 0 32 (ular languages, with) 53.5113 677.6579 W
+F2 F
+13.1006 0 32 (added functionality) 53.5113 660.9844 W
+F2 F
+4.3589 0 32 (for Fortran, Pascal,) 53.5113 644.3109 W
+F2 F
+(Modula-2) 53.5113 627.6374 T
+1 g
+53.5113 705.05 m
+123.8602 x
+-94.0861 y
+-123.8602 x
+eofill
+1 1 1 0 C
+F2 F
+(Sun Fortran fea-) 53.5113 694.3314 T
+F2 F
+(tures aid in portabil-) 53.5113 677.6579 T
+F2 F
+(ity and development) 53.5113 660.9844 T
+4 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Times-Italic Times-Bold 
+%%PageBoundingBox: 51 42 608 857 
+
+%%Page: 5 5 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+5 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 51.1294 42.8742 T
+F1 F
+(3-5) 589.445 42.8742 T
+F1 F
+(\245) 228.583 845.5838 T
+F1 F
+(Otherwise clause in case statements) 244.0655 845.5838 T
+F1 F
+(\245) 228.583 824.1464 T
+/F2 /Times-Italic 14.2917 DF
+(sizeof) 244.0655 824.1464 T
+F1 F
+( operator) 276.6265 824.1464 T
+F1 F
+(\245) 228.583 802.7091 T
+F2 F
+(shortreal) 244.0655 802.7091 T
+F1 F
+( and ) 296.4679 802.7091 T
+F2 F
+(longreal) 324.2531 802.7091 T
+F1 F
+( types) 372.6896 802.7091 T
+F1 F
+(\245) 228.583 781.2717 T
+F1 F
+(External FORTRAN and C declarations) 244.0655 781.2717 T
+F1 F
+(\245) 228.583 759.8344 T
+F1 F
+(Bit operations on integral types) 244.0655 759.8344 T
+F1 F
+(\245) 228.583 738.397 T
+F1 F
+(Preprocessor facilities) 244.0655 738.397 T
+F1 F
+(\245) 228.583 716.9597 T
+F1 F
+(PUBLIC and PRIVATE declarations) 244.0655 716.9597 T
+F1 F
+(Sun Pascal deviates from the ISO Pascal standard in the follow-) 223.8192 693.1404 T
+F1 F
+(ing ways:) 223.8192 677.6579 T
+F1 F
+(\245) 228.583 656.2205 T
+F1 F
+(Operands of binary set of operators {*, +, -} are required to ) 244.0655 656.2205 T
+F1 F
+(have identical types.  The standard permits different types ) 244.0655 640.738 T
+F1 F
+(as long as the base types are compatible.) 244.0655 625.2555 T
+F1 F
+(\245) 228.583 603.8181 T
+F1 F
+(According to the standard, the expression [maxint...-max-) 244.0655 603.8181 T
+F1 F
+(int] should be ) 244.0655 588.3356 T
+F1 F
+(equivalent to [ ].  The Sun Pascal compiler ) 326.242 588.3356 T
+F1 F
+(does not evaluate sets with elements larger than those ) 244.0655 572.8531 T
+F1 F
+(indi-) 554.0697 572.8531 T
+F1 F
+(cated by the definition of type intset \(predefined as 0...127\).) 244.0655 557.3705 T
+F1 F
+(\245) 228.583 534.7422 T
+F1 F
+(Sun Pascal treats files declared as file of ) 244.0655 534.7422 T
+/F3 /Times-Roman 16.6737 DF
+(\324) 478.2388 534.7422 T
+F1 F
+(char\325 the same as ) 483.7842 534.7422 T
+F1 F
+(files declared as ) 244.0655 516.8778 T
+F3 F
+(\324) 339.6999 516.8778 T
+F1 F
+(text.\325   In ISO Pascal the two types are ) 345.2617 516.8778 T
+F1 F
+(distinct.) 244.0655 500.2043 T
+F1 F
+(\245) 228.583 478.7669 T
+F1 F
+(The value of ) 244.0655 478.7669 T
+F2 F
+(m mod n ) 319.8704 478.7669 T
+F1 F
+(is not computed incorrectly for nega-) 372.671 478.7669 T
+F1 F
+(tive values of ) 244.0655 463.2844 T
+F2 F
+(m) 324.6461 463.2844 T
+F1 F
+(.  According to the standard, the divisor ) 334.9599 463.2844 T
+F1 F
+(must be positive, and the result must be ) 244.0655 447.8019 T
+F1 F
+(negative.  Howev-) 473.9215 447.8019 T
+F1 F
+(er, there is a documented workaround for this problem.) 244.0655 432.3194 T
+F1 F
+(For further information on Sun\325s Pascal compiler, please refer to ) 223.8192 408.5001 T
+F1 F
+(the ) 223.8192 393.0175 T
+F2 F
+(Pascal Programmer\325s Guide for the Sun Workstation.) 244.8515 393.0175 T
+/F4 /Times-Bold 16.6737 DF
+(3.5) 51.1294 363.2435 T
+F4 F
+(Modula-2) 222.6282 363.2435 T
+F1 F
+(Sun Modula-2 is a high-level language that offers the type-) 223.8192 340.6151 T
+F1 F
+(checking and control of Pascal and a modular framework for ) 223.8192 325.1326 T
+F1 F
+(large-system design and low-level system access. Sun Modu-) 223.8192 309.6501 T
+F1 F
+(la-2 has a high degree of source portability.  With system ) 223.8192 294.1676 T
+F1 F
+(dependencies isolated in library modules, little effort is required ) 223.8192 278.685 T
+F1 F
+(to port a program to another environment.  A built-in control ) 223.8192 263.2025 T
+F1 F
+(system assures that only the current versions of object files ) 223.8192 247.72 T
+F1 F
+(build the complete program.  Sun Modula-2 can access the C ) 223.8192 232.2374 T
+F1 F
+(library or any other C routine, including those with variable ) 223.8192 216.7549 T
+F1 F
+(length argument lists.  The compiler also has special modules ) 223.8192 201.2724 T
+F1 F
+(that provide complete access to the UNIX system and many ) 223.8192 185.7899 T
+F1 F
+(other routines. Other Sun Modula-2 extensions include opti-) 223.8192 170.3073 T
+F1 F
+(mization and automatic compiler-allocated register variables.  ) 223.8192 154.8248 T
+F1 F
+(Other  Modula-2 features include:) 223.8192 139.3423 T
+F1 F
+(\245) 228.583 117.9049 T
+F1 F
+(Complete implementation based on ) 244.0655 117.9049 T
+F2 F
+(Wirth\325s Programming in ) 450.493 117.9049 T
+F2 F
+(Modula-2) 244.0655 102.4224 T
+F1 F
+( , 2nd and 3rd editions) 300.4338 102.4224 T
+F1 F
+(\245) 228.583 80.985 T
+F1 F
+(Identifiers containing _) 244.0655 80.985 T
+1 g
+51.1294 315.6049 m
+128.6241 x
+-126.2422 y
+-128.6241 x
+eofill
+1 1 1 0 C
+F2 F
+(Sun Modula-2 imple-) 53.5113 302.5043 T
+F2 F
+(mentation is based ) 53.5113 285.8308 T
+F2 F
+(on Wirth\325s Program-) 53.5113 269.1573 T
+F2 F
+(ming in Modula-2) 53.5113 252.4838 T
+1 g
+51.1294 674.085 m
+128.6241 x
+-105.9958 y
+-128.6241 x
+eofill
+1 1 1 0 C
+F2 F
+0.393 0 32 (Sun supports all pop-) 53.5113 656.2205 W
+F2 F
+2.9655 0 32 (ular languages, with) 53.5113 639.547 W
+F2 F
+13.1006 0 32 (added functionality) 53.5113 622.8736 W
+F2 F
+4.3589 0 32 (for Fortran, Pascal,) 53.5113 606.2001 W
+F2 F
+(Modula-2) 53.5113 589.5266 T
+1 g
+53.5113 666.9392 m
+123.8602 x
+-94.0861 y
+-123.8602 x
+eofill
+1 1 1 0 C
+F2 F
+(Sun Pascal deviates ) 53.5113 656.2205 T
+F2 F
+(from ISO Pascal ) 53.5113 639.547 T
+5 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Times-Italic Times-Bold 
+%%PageBoundingBox: 51 42 608 845 
+
+%%Page: 6 6 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+6 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 418.337 42.8742 T
+F1 F
+(3-6) 51.1294 42.8742 T
+F1 F
+(\245) 228.583 846.7747 T
+F1 F
+(shortint, shortcard, and longreal data types) 244.0655 846.7747 T
+F1 F
+(\245) 228.583 825.3374 T
+F1 F
+(Subranges preceded by optional base; identifiers such as ) 244.0655 825.3374 T
+F1 F
+(Shortcard [10..20].) 244.0655 809.8549 T
+F1 F
+(\245) 228.583 788.4175 T
+F1 F
+(Automatic compiler allocated register variables) 244.0655 788.4175 T
+F1 F
+(\245) 228.583 766.9802 T
+F1 F
+(Augmented identification module syntax) 244.0655 766.9802 T
+F1 F
+(\245) 228.583 745.5428 T
+F1 F
+(The Size function) 244.0655 745.5428 T
+F1 F
+(\245) 228.583 724.1055 T
+F1 F
+(Functions that can return Array and Record data types ) 244.0655 724.1055 T
+F1 F
+(\245) 228.583 702.6681 T
+F1 F
+(Compile-time evaluation of floating-point constant ) 244.0655 702.6681 T
+F1 F
+(expressions, including ABS, Float, and Trunc.) 244.0655 687.1856 T
+F1 F
+(\245) 228.583 665.7482 T
+F1 F
+(Operations on binary files) 244.0655 665.7482 T
+F1 F
+(\245) 228.583 644.3109 T
+F1 F
+(Variety of data type conversions) 244.0655 644.3109 T
+F1 F
+(\245) 228.583 622.8736 T
+F1 F
+(Operations on files, directories, and general I/O) 244.0655 622.8736 T
+F1 F
+(\245) 228.583 601.4362 T
+F1 F
+(Memory management and UNIX system support facilities) 244.0655 601.4362 T
+F1 F
+(\245) 228.583 579.9989 T
+F1 F
+(Dependency analyzer program that generates in tabular ) 244.0655 579.9989 T
+F1 F
+(form the import/export ) 244.0655 564.5163 T
+F1 F
+(For further information on Sun\325s Modula-2 compiler, please ) 223.8192 540.6971 T
+F1 F
+(refer to ) 223.8192 525.2145 T
+/F2 /Times-Italic 14.2917 DF
+(Using Modula-2 on the Sun Workstation. ) 269.0519 525.2145 T
+/F3 /Times-Bold 16.6737 DF
+(3.6) 51.1294 495.4404 T
+F3 F
+(Assembly Languages) 222.6282 495.4404 T
+F1 F
+(Because Sun) 223.8192 472.8121 T
+F2 F
+( ) 297.254 472.8121 T
+F1 F
+(promotes portability and open systems, program-) 300.8268 472.8121 T
+F1 F
+(ming at the assembly language level is inefficient.  Also, ) 223.8192 457.3296 T
+F2 F
+(Sun\325s ) 551.6915 457.3296 T
+F1 F
+(compilers generate optimized code at different levels, which ) 223.8192 441.8471 T
+F1 F
+(makes assembly language programming unnecessary.  Those ) 223.8192 426.3645 T
+F1 F
+(who want to program in assembly language may do so, mixing ) 223.8192 410.882 T
+F1 F
+(calls with other high-level languages. \(Sun supports three dif-) 223.8192 395.3995 T
+F1 F
+(ferent assembly languages: Motorola 680X0, Sun\325s) 223.8192 379.9169 T
+F2 F
+( ) 517.5592 379.9169 T
+F1 F
+(SPARC, ) 521.1321 379.9169 T
+F1 F
+(and Intel 80386.\)  However, applications developed using ) 223.8192 364.4344 T
+F1 F
+(assembly language is not portable within the Sun) 223.8192 348.9519 T
+F2 F
+( ) 504.4958 348.9519 T
+F1 F
+(environment.) 508.0687 348.9519 T
+F1 F
+(Sun supplies reference manuals for its own SPARC, as well as ) 223.8192 328.7055 T
+F1 F
+(Motorola and the Intel 80386. Please refer to the) 223.8192 313.223 T
+F2 F
+( Assembler ) 501.2765 313.223 T
+F2 F
+(Language Reference Manual for the Sun Workstation, Sun-4 ) 223.8192 297.7404 T
+F2 F
+(Assembly Language Reference Manual, ) 223.8192 282.2579 T
+F1 F
+(and the) 454.4381 282.2579 T
+F2 F
+( Sun386i Devel-) 496.1032 282.2579 T
+F2 F
+(oper\325s Guide \(814-1009\).) 223.8192 266.7754 T
+F1 F
+( ) 370.2891 266.7754 T
+F3 F
+(3.7) 51.1294 237.0013 T
+F3 F
+(Shell Programming) 222.6282 237.0013 T
+F1 F
+(UNIX has one of the most powerful command languages.  A ) 223.8192 214.373 T
+F1 F
+(shell program may be written using either the C-shell or the ) 223.8192 198.8905 T
+F1 F
+(Bourne shell.  The features supported by these two shells are ) 223.8192 183.4079 T
+F1 F
+(very similar; the difference is the syntax.  A major strength of ) 223.8192 167.9254 T
+F1 F
+(these two languages is that both have central structures similar ) 223.8192 152.4429 T
+F1 F
+(to a high-level programming language such as C or Pascal.  ) 223.8192 136.9603 T
+F1 F
+(However, since these programs are interpreted, they execute ) 223.8192 121.4778 T
+F1 F
+(slower than the compiled programs.  Shell programs are used ) 223.8192 105.9953 T
+F1 F
+(widely for a variety of purposes.  One of the main uses is for ) 223.8192 90.5128 T
+1 g
+51.1294 462.0934 m
+128.6241 x
+-134.5789 y
+-128.6241 x
+eofill
+1 1 1 0 C
+F2 F
+0.393 0 32 (Sun supports all pop-) 52.3204 415.6459 W
+F2 F
+2.9655 0 32 (ular languages, with) 52.3204 398.9724 W
+F2 F
+13.1006 0 32 (added functionality) 52.3204 382.2989 W
+F2 F
+4.3589 0 32 (for Fortran, Pascal,) 52.3204 365.6254 W
+F2 F
+(Modula-2) 52.3204 348.9519 T
+1 g
+52.3204 439.4651 m
+123.8602 x
+-111.9506 y
+-123.8602 x
+eofill
+1 1 1 0 C
+F2 F
+(Assembly Language ) 52.3204 428.7465 T
+F2 F
+(programming  is ) 52.3204 412.073 T
+F2 F
+(allowed, but not ) 52.3204 395.3995 T
+F2 F
+(recommended) 52.3204 378.726 T
+6 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Times-Italic Times-Bold 
+%%PageBoundingBox: 51 42 608 846 
+
+%%Page: 7 7 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+7 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 51.1294 42.8742 T
+F1 F
+(3-7) 589.445 42.8742 T
+F1 F
+(system administration.  Another typical use is to parse a com-) 223.8192 846.7747 T
+F1 F
+(mand line and invoke the appropriate program.  For more infor-) 223.8192 831.2922 T
+F1 F
+(mation, please refer to the Commands Reference Manual for ) 223.8192 815.8097 T
+F1 F
+(csh\(1\) and sh\(1\).) 223.8192 800.3271 T
+/F2 /Times-Bold 16.6737 DF
+(3.8) 51.1294 770.5531 T
+F2 F
+(Cross-Compilers) 222.6282 770.5531 T
+F1 F
+(With the introduction of heterogeneous networks, it has become ) 223.8192 747.9247 T
+F1 F
+(necessary to provide software developers with tools that ) 223.8192 732.4422 T
+F1 F
+(reduce the time and cost of producing software for multiple com-) 223.8192 716.9597 T
+F1 F
+(puter architectures.  The Sun cross-compiler products allow pro-) 223.8192 701.4772 T
+F1 F
+(grammers working in Sun C, FORTRAN, or Pascal to produce ) 223.8192 685.9946 T
+F1 F
+(executable binaries for all Sun architectures from a single Sun ) 223.8192 670.5121 T
+F1 F
+(system.  Because it runs PC applications, the Sun386) 223.8192 655.0296 T
+/F3 /Times-Italic 14.2917 DF
+(i) 527.1241 655.0296 T
+F1 F
+( worksta-) 531.0878 655.0296 T
+F1 F
+(tion family offers software developers a unique cross-develop-) 223.8192 639.547 T
+F1 F
+(ment environment.  Source-code compatibility lets users simply ) 223.8192 624.0645 T
+F1 F
+(recompile existing source code to use on any Sun hardware ) 223.8192 608.582 T
+F1 F
+(architecture.  Figure 3-2 is a summary of Sun\325s cross-compiler ) 223.8192 593.0995 T
+F1 F
+(availability.) 223.8192 577.6169 T
+1 g
+51.1294 570.4711 m
+554.9891 x
+-289.4042 y
+-554.9891 x
+eofill
+51.1294 559.7525 m
+554.9891 x
+-262.012 y
+-554.9891 x
+eofill
+1 1 1 0 C
+1.191 w
+481.1494 116.6324 397.7814 X
+F1 F
+(Sun-2) 138.0698 494.2495 T
+F1 F
+(Sun-4) 138.0698 435.8922 T
+F1 F
+(Sun-3,-4) 138.0698 377.535 T
+F1 F
+1.191 0 32 (* supported in the future) 271.4577 346.57 W
+F3 F
+0.5478 0 32 (   ) 209.5276 307.2682 W
+/F4 /Times-Bold 14.2917 DF
+0.5478 0 32 (Figure 3-2. Cross-Compilers Supported by Sun) 221.8779 307.2682 W
+481.1494 116.6324 427.5555 X
+481.1494 115.4415 485.9127 X
+F4 F
+(Host) 157.1252 527.5965 T
+F4 F
+(Target) 276.2216 527.5965 T
+F4 F
+(Languages) 417.9462 527.5965 T
+F4 F
+(OS) 552.5251 527.5965 T
+482.3403 115.4415 515.6868 X
+-181.0265 230.9649 549.0338 Y
+-181.0265 371.4987 549.0338 Y
+-179.8355 526.3239 547.8428 Y
+481.1494 116.6324 456.1386 X
+F1 F
+(Sun-3) 138.0698 465.6663 T
+F1 F
+(Sun-2,-3,-4) 138.0698 407.3091 T
+115.4415 549.0338 m
+482.3403 x
+-182.2175 y
+-482.3403 x
+cp s
+482.3403 115.4415 513.3049 X
+F1 F
+(Sun-3,-4) 265.5029 493.0585 T
+F1 F
+(Sun-2,-4) 265.5029 464.4754 T
+F1 F
+(Sun-2,-3) 265.5029 434.7013 T
+F1 F
+(Sun-2,-3,-4) 265.5029 407.3091 T
+F1 F
+(Sun386) 265.5029 376.3441 T
+F3 F
+(i) 309.1755 376.3441 T
+F1 F
+2.1794 0 32 (F77, C, Pascal) 404.8456 493.0585 W
+F1 F
+2.1794 0 32 (F77, C, Pascal) 404.8456 465.6663 W
+F1 F
+2.1794 0 32 (F77, C, Pascal) 404.8456 434.7013 W
+F1 F
+2.1794 0 32 (F77, C, Pascal) 404.8456 406.1181 W
+F1 F
+2.1794 0 32 (F77, C, Pascal) 404.8456 376.3441 W
+F1 F
+(3.X) 551.3342 493.0585 T
+F1 F
+(3.X) 551.3342 464.4754 T
+F1 F
+(3.X) 551.3342 435.8922 T
+F1 F
+(4.X*) 551.3342 406.1181 T
+F1 F
+(4.X*) 551.3342 376.3441 T
+F2 F
+(3.9) 51.1294 256.0567 T
+F2 F
+(Calling across Languages) 222.6282 256.0567 T
+F1 F
+(Sun supports multilanguage code in one application.  Even ) 223.8192 233.4284 T
+F1 F
+(though this support exists for all languages in general, there ) 223.8192 217.9459 T
+F1 F
+(may be some restrictions.) 223.8192 202.4633 T
+F1 F
+(Interaction of FORTRAN with other languages is different from ) 223.8192 182.217 T
+F1 F
+(others.  When a FORTRAN program calls a C function, all the ) 223.8192 166.7344 T
+F1 F
+(C entries are appended with an underscore "_" character ) 223.8192 151.2519 T
+F1 F
+(because the FORTRAN linker appends this character to all ) 223.8192 135.7694 T
+F1 F
+(external names.  The symbol is undefined to the linker.  It is ) 223.8192 120.2868 T
+F1 F
+(also important to note that some operating systems may allow ) 223.8192 104.8043 T
+F1 F
+(identical calling sequences from multiple languages. On Sun ) 223.8192 89.3218 T
+1 g
+0 w
+51.1294 734.8241 m
+129.815 x
+-138.1518 y
+-129.815 x
+eofill
+1 1 1 0 C
+F3 F
+(Cross-compilers ) 51.1294 707.432 T
+F3 F
+(allow generation of ) 51.1294 690.7585 T
+F3 F
+(code for all Sun plat-) 51.1294 674.085 T
+F3 F
+(forms from a single ) 51.1294 657.4115 T
+F3 F
+(workstation) 51.1294 640.738 T
+7 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Times-Bold Times-Italic 
+%%PageBoundingBox: 51 42 608 846 
+
+%%Page: 8 8 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+8 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 418.337 42.8742 T
+F1 F
+(3-8) 51.1294 42.8742 T
+F1 F
+(systems, some of the system calls are inherently tied to the C ) 223.8192 846.7747 T
+F1 F
+(language. For instance, calls such as ) 223.8192 831.2922 T
+/F2 /Times-Italic 14.2917 DF
+(ioctl) 434.977 831.2922 T
+F1 F
+( and ) 460.3929 831.2922 T
+F2 F
+(malloc) 488.1759 831.2922 T
+F1 F
+( do not ) 527.0869 831.2922 T
+F1 F
+(work from a FORTRAN program but function properly if invoked ) 223.8192 815.8097 T
+F1 F
+(from a C program. If you need such functions, you can build a ) 223.8192 800.3271 T
+F1 F
+(library of C functions providing these facilities, which the FOR-) 223.8192 784.8446 T
+F1 F
+(TRAN programs can call. The FORTRAN library does work ) 223.8192 769.3621 T
+F1 F
+(with a variety of system calls, for example getuid, signal. For ) 223.8192 753.8796 T
+F1 F
+(additional information on Sun FORTRAN, please refer to the ) 223.8192 738.397 T
+F2 F
+(FORTRAN Programmer\325s Guide .) 223.8192 722.9145 T
+F1 F
+(Figure 3-3 is a summary of interlanguage calling supported by ) 223.8192 702.6681 T
+F1 F
+(Sun.) 223.8192 687.1856 T
+1 g
+223.8192 677.6579 m
+388.2542 x
+-513.3054 y
+-388.2542 x
+eofill
+225.0101 668.1302 m
+393.018 x
+-490.6771 y
+-393.018 x
+eofill
+1 1 1 0 C
+F1 F
+(     ) 133.3059 252.4838 T
+1.191 w
+234.5378 659.7934 m
+348.9524 x
+-448.9933 y
+-348.9524 x
+cp s
+347.7614 234.5378 614.5368 X
+347.7614 234.5378 594.2904 X
+348.9524 235.7288 571.6621 X
+347.7614 235.7288 551.4157 X
+347.7614 234.5378 531.1693 X
+347.7614 235.7288 488.2946 X
+347.7614 234.5378 465.6663 X
+348.9524 234.5378 445.42 X
+347.7614 234.5378 422.7916 X
+347.7614 235.7288 402.5453 X
+347.7614 234.5378 382.2989 X
+347.7614 235.7288 359.6706 X
+347.7614 235.7288 338.2332 X
+347.7614 235.7288 316.7959 X
+348.9524 234.5378 296.5495 X
+347.7614 235.7288 276.3031 X
+348.9524 234.5378 253.6748 X
+347.7614 235.7288 233.4284 X
+347.7614 234.5378 508.541 X
+/F3 /Times-Roman 11.9098 DF
+(C) 266.6938 622.8736 T
+F3 F
+(FORTRAN) 371.4987 622.8736 T
+F3 F
+(Implemented) 479.8764 621.6826 T
+F3 F
+0.9885 0 32 (C ) 266.6938 602.6272 W
+F3 F
+0.9885 0 32 (C ) 266.6938 582.3808 W
+F3 F
+0.9885 0 32 (C ) 266.6938 559.7525 W
+F3 F
+1.9889 0 32 (FORTRAN  ) 266.6938 539.5061 W
+F3 F
+3.3704 0 32 (FORTRAN ) 266.6938 518.0687 W
+F3 F
+(FORTRAN) 266.6938 496.6314 T
+/F4 /Times-Bold 14.2917 DF
+( ) 445.3384 416.8368 T
+F3 F
+(Pascal) 266.6938 453.7567 T
+F3 F
+(Pascal) 266.6938 432.3194 T
+F3 F
+1.1314 0 32 (Pascal ) 266.6938 410.882 W
+F3 F
+(Pascal) 266.6938 389.4447 T
+F3 F
+3.6443 0 32 (Modula-2 ) 266.6938 369.1983 W
+F3 F
+3.6443 0 32 (Modula-2 ) 266.6938 346.57 W
+F3 F
+1.2029 0 32 (Modula-2     ) 266.6938 325.1326 W
+F3 F
+3.6443 0 32 (Modula-2 ) 266.6938 303.6953 W
+F3 F
+0.8575 0 32 (Lisp ) 266.6938 281.067 W
+F3 F
+0.8575 0 32 (Lisp ) 266.6938 259.6296 W
+F3 F
+0.8575 0 32 (Lisp ) 266.6938 238.1923 W
+F3 F
+0.8575 0 32 (Lisp ) 266.6938 215.5639 W
+F3 F
+0.9885 0 32 ( C) 370.3077 453.7567 W
+F3 F
+(Implemented) 481.0673 453.7567 T
+F3 F
+(Implemented) 479.8764 602.6272 T
+F3 F
+0.8694 0 32 (Pascal  ) 370.3077 582.3808 W
+F3 F
+1.7983 0 32 (Not Recommended) 479.8764 582.3808 W
+F3 F
+(C) 370.3077 539.5061 T
+F3 F
+(Implemented) 479.8764 539.5061 T
+F3 F
+0.8575 0 32 (Lisp ) 370.3077 559.7525 W
+F3 F
+(Implemented) 479.8764 559.7525 T
+F3 F
+1.1314 0 32 (Pascal ) 369.1167 518.0687 W
+F3 F
+1.7983 0 32 (Not Recommended) 479.8764 518.0687 W
+F3 F
+3.6443 0 32 (Modula-2 ) 369.1167 496.6314 W
+F3 F
+5.6332 0 32 (Not Implemented) 479.8764 496.6314 W
+F3 F
+(FORTRAN) 266.6938 475.194 T
+F3 F
+0.7265 0 32 ( LISP   ) 369.1167 476.385 W
+F3 F
+(Implemented) 481.0673 476.385 T
+F3 F
+1.9889 0 32 (FORTRAN  ) 371.4987 432.3194 W
+F3 F
+(Implemented) 481.0673 432.3194 T
+F3 F
+2.1199 0 32 (Modula-2  ) 371.4987 412.073 W
+F3 F
+5.6332 0 32 (Not Implemented) 481.0673 409.691 W
+F3 F
+0.8575 0 32 (Lisp ) 371.4987 389.4447 W
+F3 F
+(Implemented) 481.0673 389.4447 T
+F3 F
+0.9885 0 32 (C ) 371.4987 368.0073 W
+F3 F
+(Implemented) 481.0673 369.1983 T
+F3 F
+3.3704 0 32 (FORTRAN ) 371.4987 346.57 W
+F3 F
+5.6332 0 32 (Not Implemented) 481.0673 346.57 W
+F3 F
+1.1314 0 32 (Pascal ) 371.4987 326.3236 W
+F3 F
+5.6332 0 32 (Not Implemented) 481.0673 326.3236 W
+F3 F
+0.8575 0 32 (Lisp ) 371.4987 304.8862 W
+F3 F
+5.6332 0 32 (Not Implemented) 481.0673 304.8862 W
+F3 F
+0.9885 0 32 (C ) 371.4987 282.2579 W
+F3 F
+(Implemented) 481.0673 284.6398 T
+F3 F
+3.3704 0 32 (FORTRAN ) 371.4987 260.8206 W
+F3 F
+(Implemented) 481.0673 263.2025 T
+F3 F
+(Pascal) 371.4987 238.1923 T
+F3 F
+(Implemented) 481.0673 240.5742 T
+F3 F
+(Modula-2) 371.4987 216.7549 T
+F3 F
+5.6332 0 32 (Not Implemented) 481.0673 219.1368 W
+F3 F
+1.6078 0 32 (Modula-2   ) 370.3077 602.6272 W
+F4 F
+1.846 0 32 (Figure 3-3.  Sun\325s Interlanguage Calling Sequences) 251.2113 184.5989 W
+346.5704 235.7288 637.1651 X
+347.7614 235.7288 639.547 X
+/F5 /Times-Bold 11.9098 DF
+2.5606 0 32 (Calling Language) 250.0204 646.6928 W
+F5 F
+2.9655 0 32 (Called Language) 367.9258 646.6928 W
+F5 F
+(Comments) 507.2685 646.6928 T
+-447.8024 469.1577 659.7934 Y
+-448.9933 352.4432 659.7934 Y
+8 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Times-Italic Times-Bold 
+%%PageBoundingBox: 51 42 618 846 
+
+%%Page: 9 9 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+9 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 51.1294 42.8742 T
+F1 F
+(3-9) 589.445 42.8742 T
+/F2 /Times-Bold 16.6737 DF
+(3.10) 51.1294 844.3928 T
+F2 F
+(Common Lisp) 222.6282 844.3928 T
+F1 F
+(Sun Common Lisp is the optimal Lisp program for both develop-) 223.8192 821.7645 T
+F1 F
+(ment and delivery of symbolic computing applications, such as ) 223.8192 806.282 T
+F1 F
+(knowledge-based or expert systems, natural language process-) 223.8192 790.7994 T
+F1 F
+(ing, and vision and speech recognition systems. ) 223.8192 775.3169 T
+/F3 /Times-Italic 14.2917 DF
+( 1) 499.7133 775.3169 T
+F1 F
+( is a complete ) 510.432 775.3169 T
+F1 F
+(implementation of the Common Lisp standard as defined by the ) 223.8192 759.8344 T
+F1 F
+(Common Lisp Committee and includes a host of additional fea-) 223.8192 744.3519 T
+F1 F
+(tures.) 223.8192 728.8693 T
+F1 F
+(Typically recognized strengths of the Lisp language are three-) 223.8192 708.6229 T
+F1 F
+(fold: first, its symbolic computing capabilities for ease in repre-) 223.8192 693.1404 T
+F1 F
+(senting data with qualitative descriptions as well as numerical; ) 223.8192 677.6579 T
+F1 F
+(second, its inherently powerful debugging facilities; and third, ) 223.8192 662.1754 T
+F1 F
+(its rapid prototyping capabilities to quickly develop an applica-) 223.8192 646.6928 T
+F1 F
+(tion without the limitations of completely defining an algorithm ) 223.8192 631.2103 T
+F1 F
+(and data structures prior to coding, facilitating a more natural ) 223.8192 615.7278 T
+F1 F
+(and faster development cycle.) 223.8192 600.2452 T
+F1 F
+(Sun Common Lisp extends the Common Lisp standard with ) 223.8192 579.9989 T
+F1 F
+(development tools including an Emacs-style editor that is ) 223.8192 564.5163 T
+F1 F
+(knowledgeable about Lisp syntax and allows for easy cus-) 223.8192 549.0338 T
+F1 F
+(tomization of the editing environment for greater productivity. ) 223.8192 533.5513 T
+F1 F
+(Debugging features include a data inspector, full function break-) 223.8192 518.0687 T
+F1 F
+(ing, tracing, and single-stepping. The Pitman Error Handler, ) 223.8192 502.5862 T
+F1 F
+(another Common Lisp Committee standard, is provided as a ) 223.8192 487.1037 T
+F1 F
+(functional interface to the Lisp error handling system to cus-) 223.8192 471.6212 T
+F1 F
+(tomize procedures for managing errors. ) 223.8192 456.1386 T
+F1 F
+(To assist in porting, Common Lisp Object System \(CLOS\), a ) 223.8192 435.8922 T
+F1 F
+(widely accepted object-oriented programming system for Lisp ) 223.8192 420.4097 T
+F1 F
+(machine compatibility, and Flavors, the emerging object-orient-) 223.8192 404.9272 T
+F1 F
+(ed system, are provided.  Two compilers are available: a devel-) 223.8192 389.4447 T
+F1 F
+(opment compiler for convenient, rapid compilation speeds and a ) 223.8192 373.9621 T
+F1 F
+(production compiler, which produces fast, efficient code to be ) 223.8192 358.4796 T
+F1 F
+(used for later, more stable versions of an application.  A com-) 223.8192 342.9971 T
+F1 F
+(plete window toolkit enables fast, flexible window construction ) 223.8192 327.5145 T
+F1 F
+(and management and features 2-D drawing primitives, pop-up ) 223.8192 312.032 T
+F1 F
+(menus, mouse-sensitive regions, and multiple viewports and ) 223.8192 296.5495 T
+F1 F
+(fonts.) 223.8192 281.067 T
+F1 F
+(The Ephemeral Garbage Collection \(EGC\) system is a useful ) 223.8192 260.8206 T
+F1 F
+(feature for developers who are faced with applications in which ) 223.8192 245.338 T
+F1 F
+(large garbage collections interruptions can effect performance. ) 223.8192 229.8555 T
+F1 F
+(EGC features brief, bounded garbage collection intervals that ) 223.8192 214.373 T
+F1 F
+(are virtually imperceptible to users, improving both develop-) 223.8192 198.8905 T
+F1 F
+(ment and delivery runtime Lisp performance.) 223.8192 183.4079 T
+F1 F
+(Sun Common Lisp\325s powerful Foreign Function Interface ) 223.8192 163.1615 T
+F1 F
+(extends Lisp to take full advantage of code written in Sun\325s C, ) 223.8192 147.679 T
+F1 F
+(FORTRAN, and Pascal, enabling both calls to and from foreign ) 223.8192 132.1965 T
+F1 F
+(functions.  The Foreign Function Interface provides dynamic ) 223.8192 116.714 T
+1 g
+0 w
+51.1294 459.7115 m
+129.815 x
+-136.9608 y
+-129.815 x
+eofill
+1 1 1 0 C
+F3 F
+(Sun Common Lisp) 53.5113 398.9724 T
+F3 F
+(provides a set ) 53.5113 382.2989 T
+F3 F
+(of tools for the ) 53.5113 365.6254 T
+F3 F
+(programmer) 53.5113 348.9519 T
+1 g
+51.1294 797.9452 m
+123.8602 x
+-82.1765 y
+-123.8602 x
+eofill
+1 1 1 0 C
+F3 F
+(Sun Lisp is based ) 51.1294 787.2265 T
+F3 F
+(on the Common ) 51.1294 770.5531 T
+F3 F
+(Lisp standard, with ) 51.1294 753.8796 T
+F3 F
+(added functionality) 51.1294 737.2061 T
+9 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Times-Bold Times-Italic 
+%%PageBoundingBox: 51 42 608 844 
+
+%%Page: 10 10 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+10 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 418.337 42.8742 T
+F1 F
+(3-10) 51.1294 42.8742 T
+F1 F
+(access to foreign structures and data sharing, allowing users to ) 223.8192 846.7747 T
+F1 F
+(take full advantage of the graphics, networking, and host of Sun ) 223.8192 831.2922 T
+F1 F
+(software solutions. ) 223.8192 815.8097 T
+F1 F
+(For more information on Sun Common Lisp, the following docu-) 223.8192 795.5633 T
+F1 F
+(mentation may be of interest: ) 223.8192 780.0808 T
+F1 F
+(\245 ) 228.583 758.6434 T
+/F2 /Times-Italic 14.2917 DF
+(Sun Common Lisp Data Sheet) 244.0655 758.6434 T
+F1 F
+(\245) 228.583 737.2061 T
+F2 F
+(Sun Common Lisp Reference Manual ) 244.0655 737.2061 T
+F1 F
+(\245 ) 228.583 715.7687 T
+F2 F
+(Sun Common Lisp User\325s Guide) 244.0655 715.7687 T
+F1 F
+(\245 ) 228.583 694.3314 T
+F2 F
+(Sun Common Lisp Release Notes) 244.0655 694.3314 T
+/F3 /Times-Bold 16.6737 DF
+(3.10.1) 51.1294 660.9844 T
+F3 F
+(Symbolic Programming Environment) 223.8192 660.9844 T
+F1 F
+(Sun\325s Symbolic Programming Environment \(SPE) 223.8192 635.9742 T
+/F4 /Times-Roman 8.33685 DF
+(\252) 508.0873 643.1199 T
+F1 F
+(\), which is ) 516.2566 635.9742 T
+F1 F
+(sold separately from Sun Common Lisp, is a complete and inte-) 223.8192 620.4916 T
+F1 F
+(grated development environment that complements Sun Com-) 223.8192 605.0091 T
+F1 F
+(mon Lisp with window-based debuggers, data inspectors, a ) 223.8192 589.5266 T
+F1 F
+(source code manager, and other program analysis tools.) 223.8192 574.044 T
+F1 F
+(The Window-based Debugger allows users to examine and ) 223.8192 553.7977 T
+F1 F
+(modify the runtime state of a program and more closely follow ) 223.8192 538.3151 T
+F1 F
+(its execution to trace errors and bugs.) 223.8192 522.8326 T
+F1 F
+(In a similar fashion, the Window-based Inspector gives users ) 223.8192 502.5862 T
+F1 F
+(access to the internals of their complex data structures and vari-) 223.8192 487.1037 T
+F1 F
+(ables.  The user interface allows programmers to examine and ) 223.8192 471.6212 T
+F1 F
+(set values within these structures so they can more easily ) 223.8192 456.1386 T
+F1 F
+(debug and analyze their programs.) 223.8192 440.6561 T
+F1 F
+(The SPE Application Manager is a window-oriented facility ) 223.8192 420.4097 T
+F1 F
+(that manages large multifile applications by keeping track of the ) 223.8192 404.9272 T
+F1 F
+(order in which files must be loaded and the dependencies held ) 223.8192 389.4447 T
+F1 F
+(within the files.  The Application Manager also keeps track of ) 223.8192 373.9621 T
+F1 F
+(which files have been modified, by whom, and whether recompi-) 223.8192 358.4796 T
+F1 F
+(lation is necessary.) 223.8192 342.9971 T
+F1 F
+(The Editor is a specialized Lisp-sensitive editor with numerous ) 223.8192 322.7507 T
+F1 F
+(commands for handling Lisp syntax, programs, and operations.) 223.8192 307.2682 T
+F1 F
+(With the Source Code Finder, users can immediately access ) 223.8192 287.0218 T
+F1 F
+(any source-code definition for functions or variables by entering ) 223.8192 271.5392 T
+F1 F
+(the name of the symbol.  The Source Code Finder then locates ) 223.8192 256.0567 T
+F1 F
+(the source-code version of the symbol, whether or not it is load-) 223.8192 240.5742 T
+F1 F
+(ed in the current session or is loaded only in compiled form.  ) 223.8192 225.0917 T
+F1 F
+(This facility makes debugging and understanding large applica-) 223.8192 209.6091 T
+F1 F
+(tions manageable. ) 223.8192 194.1266 T
+F1 F
+(The Cross-Reference Analyzer analyzes a user application and ) 223.8192 173.8802 T
+F1 F
+(can graphically display the relationships within a program, such ) 223.8192 158.3977 T
+F1 F
+(as which functions are called from where and which special vari-) 223.8192 142.9152 T
+F1 F
+(ables are used by what functions.) 223.8192 127.4326 T
+1 g
+51.1294 443.038 m
+138.1518 x
+-125.0512 y
+-138.1518 x
+eofill
+52.3204 435.8922 m
+128.6241 x
+-94.0861 y
+-128.6241 x
+eofill
+1 1 1 0 C
+F2 F
+(SPE provides a vari-) 52.3204 425.1736 T
+F2 F
+(ety of tools to aid) 52.3204 408.5001 T
+F2 F
+(programmers in) 52.3204 391.8266 T
+F2 F
+(developing Lisp-) 52.3204 375.1531 T
+F2 F
+(based applications) 52.3204 358.4796 T
+10 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Times-Italic Times-Bold 
+%%PageBoundingBox: 51 42 608 846 
+
+%%Page: 11 11 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+11 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 51.1294 42.8742 T
+F1 F
+(3-11) 582.2992 42.8742 T
+F1 F
+(These tools make the SPE a powerful environment for develop-) 223.8192 846.7747 T
+F1 F
+(ing Lisp-based applications.  The SPE, used with Sun Common ) 223.8192 831.2922 T
+F1 F
+(Lisp, has been used to develop a wide range of AI applications, ) 223.8192 815.8097 T
+F1 F
+(from expert systems to vision and natural language applica-) 223.8192 800.3271 T
+F1 F
+(tions. ) 223.8192 784.8446 T
+/F2 /Times-Bold 16.6737 DF
+(3.11) 51.1294 755.0705 T
+F2 F
+(Ada) 222.6282 755.0705 T
+F1 F
+(Ada is one of the most recent programming languages to attract ) 223.8192 732.4422 T
+F1 F
+(a mandated set of followers.  The United States Department of ) 223.8192 716.9597 T
+F1 F
+(Defense was active in the development and standardization of ) 223.8192 701.4772 T
+F1 F
+(the language before 1983.  The DoD continues today in the ) 223.8192 685.9946 T
+F1 F
+(maintenance of the language via its Ada Joint Program Office ) 223.8192 670.5121 T
+F1 F
+(\(AJPO\) and now requires that all new mission-critical computer ) 223.8192 655.0296 T
+F1 F
+(applications be written in Ada.  The use of the language is also ) 223.8192 639.547 T
+F1 F
+(growing in foreign markets, especially in Europe, and it has ) 223.8192 624.0645 T
+F1 F
+(become an international standard.  Its use is also growing in ) 223.8192 608.582 T
+F1 F
+(commercial markets both here and abroad.) 223.8192 593.0995 T
+F1 F
+(The Ada language is ideal for modern software engineering ) 223.8192 572.8531 T
+F1 F
+(methodologies.  It supports such principles as object-oriented ) 223.8192 557.3705 T
+F1 F
+(design, rapid prototyping, and programming-in-the-large con-) 223.8192 541.888 T
+F1 F
+(cepts.  Some of the language\325s most powerful characteristics ) 223.8192 526.4055 T
+F1 F
+(include: capabilities for information hiding, abstract code repre-) 223.8192 510.923 T
+F1 F
+(sentations, strong type checking, exception handling, and man-) 223.8192 495.4404 T
+F1 F
+(agement of compilation order dependency rules.  Information ) 223.8192 479.9579 T
+F1 F
+(about what a particular program unit does can be selectively ) 223.8192 464.4754 T
+F1 F
+("hidden" from the user of the program unit by judicious use of ) 223.8192 448.9928 T
+F1 F
+(specification and code segments.  The language also supports ) 223.8192 433.5103 T
+F1 F
+("generics," which provides the general abstract coding of partic-) 223.8192 418.0278 T
+F1 F
+(ular functions that are applicable to a broad class of objects.  ) 223.8192 402.5453 T
+F1 F
+(Strong type checking is rigidly enforced and exception handling ) 223.8192 387.0627 T
+F1 F
+(is designed into the language definition.  Ada requires the exis-) 223.8192 371.5802 T
+F1 F
+(tence of a "library manager," which assures that dependency ) 223.8192 356.0977 T
+F1 F
+(information between program units and specification-body pairs ) 223.8192 340.6151 T
+F1 F
+(are kept in proper sequence.  In other words, required recompi-) 223.8192 325.1326 T
+F1 F
+(lation sequences are automatically detected whenever any part ) 223.8192 309.6501 T
+F1 F
+(of a program unit is recompiled.) 223.8192 294.1676 T
+F1 F
+(There are many Ada compiler products available for Sun work-) 223.8192 273.9212 T
+F1 F
+(stations.  The three most popular, validated Ada compilers are ) 223.8192 258.4386 T
+F1 F
+(supplied by TeleSoft, Verdix, and Alsys.  For other vendors and ) 223.8192 242.9561 T
+F1 F
+(further details, please refer to the ) 223.8192 227.4736 T
+/F3 /Times-Italic 14.2917 DF
+(Catalyst) 416.3087 227.4736 T
+F1 F
+( catalog.  These prod-) 463.9472 227.4736 T
+F1 F
+(ucts meet all of the Ada language requirements briefly outlined ) 223.8192 211.9911 T
+F1 F
+(above.  Each has some unique advantages to consider when ) 223.8192 196.5085 T
+F1 F
+(porting an Ada application to a Sun platform.  Each implements ) 223.8192 181.026 T
+F1 F
+(differently such things as interfaces to other languages \(usually ) 223.8192 165.5435 T
+F1 F
+(C and FORTRAN\), standard representations for variable types, ) 223.8192 150.0609 T
+F1 F
+(multitasking, interrupt handling, and operating system support.  ) 223.8192 134.5784 T
+F1 F
+(All of these three companies typically offer their same Ada tech-) 223.8192 119.0959 T
+F1 F
+(nology on other platforms.  As a general rule, when porting an ) 223.8192 103.6134 T
+1 g
+51.1294 250.1019 m
+128.6241 x
+-113.1416 y
+-128.6241 x
+eofill
+11 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Times-Bold Times-Italic 
+%%PageBoundingBox: 51 42 608 846 
+
+%%Page: 12 12 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+12 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 418.337 42.8742 T
+F1 F
+(3-12) 51.1294 42.8742 T
+F1 F
+(Ada application it is easiest to stay with the compiler that was ) 223.8192 846.7747 T
+F1 F
+(used with the original Ada application. ) 223.8192 831.2922 T
+F1 F
+(TeleSoft\325s Ada technology \(TeleGen2) 223.8192 811.0458 T
+/F2 /Times-Roman 11.9098 DF
+(\252) 442.5099 811.0458 T
+F1 F
+(\) seems to focus on ) 454.1776 811.0458 T
+F1 F
+(large Ada applications.  At least one major aerospace company ) 223.8192 795.5633 T
+F1 F
+(is using it for a very large Ada application \(over 1,000,000 lines ) 223.8192 780.0808 T
+F1 F
+(of code\). In fact, the product itself is written in Ada \(over ) 223.8192 764.5982 T
+F1 F
+(500,000 lines of code\) and is self-compiled.  The primary devel-) 223.8192 749.1157 T
+F1 F
+(opment platforms that TeleSoft\325s products operate on are ) 223.8192 733.6332 T
+F1 F
+(VAX/VMS, IBM mainframes, and Sun.  Some results have ) 223.8192 718.1507 T
+F1 F
+(shown that if the existing Ada application is running with the ) 223.8192 702.6681 T
+F1 F
+(DECAda compiler \(VMS\) or the Rational compiler, it has a rea-) 223.8192 687.1856 T
+F1 F
+(sonably good chance of being ported to Sun with the least ) 223.8192 671.7031 T
+F1 F
+(amount of work using the TeleSoft product. ) 223.8192 656.2205 T
+F1 F
+(Verdix\325s Ada technology \(VADS\) is used extensively in the ) 223.8192 635.9742 T
+F1 F
+(general UNIX marketplace.  They have written much of their ) 223.8192 620.4916 T
+F1 F
+(product in C and hence are frequently identified as the premier ) 223.8192 605.0091 T
+F1 F
+(vendor of Ada products for the UNIX platform.  If an Ada appli-) 223.8192 589.5266 T
+F1 F
+(cation is already running with UNIX on a non-Sun platform, it ) 223.8192 574.044 T
+F1 F
+(may be easier to use VADS to port it to Sun.) 223.8192 558.5615 T
+F1 F
+(Vendors porting Ada software from the IBM-PC should refer to ) 223.8192 538.3151 T
+F1 F
+(the ) 223.8192 522.8326 T
+/F3 /Times-Italic 14.2917 DF
+(Catalyst) 244.8515 522.8326 T
+F1 F
+( catalog for a compatible compiler on the Sun plat-) 292.502 522.8326 T
+F1 F
+(form. ) 223.8192 507.3501 T
+F1 F
+(The degree of difficulty in the port of an Ada application depends ) 223.8192 487.1037 T
+F1 F
+(on how many system-specific features are used in the original ) 223.8192 471.6212 T
+F1 F
+(hardware/software configuration.  Furthermore, each of the ven-) 223.8192 456.1386 T
+F1 F
+(dors mentioned have products in many of the same common ) 223.8192 440.6561 T
+F1 F
+(areas and strict compartmentalization is not to be suggested by ) 223.8192 425.1736 T
+F1 F
+(the above guidelines.  The best rule is:  If possible, use the ) 223.8192 409.691 T
+F1 F
+(same Ada compiler technology in porting from the original envi-) 223.8192 394.2085 T
+F1 F
+(ronment to the Sun workstation.) 223.8192 378.726 T
+/F4 /Times-Bold 16.6737 DF
+(3.11.1) 51.1294 348.9519 T
+F4 F
+(Ada Programming Support Environment \(APSE\)) 223.8192 348.9519 T
+F1 F
+(At the same time the Ada language was established, the con-) 223.8192 326.3236 T
+F1 F
+(cept of a companion programming support environment was ) 223.8192 310.841 T
+F1 F
+(defined. It was even outlined in terms of a kernel APSE content ) 223.8192 295.3585 T
+F1 F
+(\(KAPSE\) and a minimal APSE content  \(MAPSE\) in the origi-) 223.8192 279.876 T
+F1 F
+(nal Stoneman documents. There have been continuing standard-) 223.8192 264.3935 T
+F1 F
+(ization efforts in this area and currently out for review is a ) 223.8192 248.9109 T
+F1 F
+(description of a Common APSE Interface Specification \(CAIS.\) ) 223.8192 233.4284 T
+F1 F
+(The three Ada compiler products from TeleSoft, Verdix, and ) 223.8192 213.182 T
+F1 F
+(Alsys are accompanied by APSE tools on the Sun workstation. ) 223.8192 197.6995 T
+F1 F
+(As a minimum, the library manager and linker/loader are provid-) 223.8192 182.217 T
+F1 F
+(ed with any validated Ada compiler product. However, all of the ) 223.8192 166.7344 T
+F1 F
+(above supply additional tools to help the developer in the appli-) 223.8192 151.2519 T
+F1 F
+(cation coding and testing phases. They all supply dependency ) 223.8192 135.7694 T
+F1 F
+(listers and source debuggers. Library maintenance tools and ) 223.8192 120.2868 T
+1 g
+51.1294 632.4013 m
+123.8602 x
+-94.0861 y
+-123.8602 x
+eofill
+1 1 1 0 C
+F3 F
+(Porting Ada applica-) 51.1294 621.6826 T
+F3 F
+(tions from other ) 51.1294 605.0091 T
+F3 F
+(vendor platforms to ) 51.1294 588.3356 T
+F3 F
+(Sun workstations) 51.1294 571.6621 T
+1 g
+51.1294 303.6953 m
+123.8602 x
+-94.0861 y
+-123.8602 x
+eofill
+1 1 1 0 C
+F3 F
+(APSE is an environ-) 51.1294 292.9766 T
+F3 F
+(ment for Ada pro-) 51.1294 276.3031 T
+F3 F
+(grammers that ) 51.1294 259.6296 T
+F3 F
+(increases ) 51.1294 242.9561 T
+F3 F
+(productivity) 51.1294 226.2826 T
+12 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Times-Italic Times-Bold 
+%%PageBoundingBox: 51 42 608 846 
+
+%%Page: 13 13 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+13 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 51.1294 42.8742 T
+F1 F
+(3-13) 582.2992 42.8742 T
+F1 F
+(code optimization options are also included. Some of the prod-) 223.8192 846.7747 T
+F1 F
+(ucts also include other tools for execution profiling/tuning and ) 223.8192 831.2922 T
+F1 F
+(automatic recompilation of dependent objects.) 223.8192 815.8097 T
+F1 F
+(The exact specifics of the tool complement that each company ) 223.8192 795.5633 T
+F1 F
+(offers is continually being enhanced. Check with each vendor for ) 223.8192 780.0808 T
+F1 F
+(the exact content of their APSE when beginning a port of an ) 223.8192 764.5982 T
+F1 F
+(Ada application.  Some of the companies have also expanded ) 223.8192 749.1157 T
+F1 F
+(their tools interface to include workstation "look and feel" ) 223.8192 733.6332 T
+F1 F
+(\(window/mouse-based interaction\). ) 223.8192 718.1507 T
+F1 F
+(In addition to APSE availability, Ada bindings to other products ) 223.8192 697.9043 T
+F1 F
+(are increasingly available on Sun workstations.  Today, Tele-) 223.8192 682.4217 T
+F1 F
+(Soft offers Ada bindings to SunOS and SunView so that the ) 223.8192 666.9392 T
+F1 F
+(application developer can easily access system or window calls ) 223.8192 651.4567 T
+F1 F
+(from the Ada source code without having to use the Ada prag-) 223.8192 635.9742 T
+F1 F
+(ma interface construct to interface to C or other language bin-) 223.8192 620.4916 T
+F1 F
+(dings to these same functions.  Ada bindings also exist for GKS ) 223.8192 605.0091 T
+F1 F
+(and the newly emerging PHIGS graphics standards. In window-) 223.8192 589.5266 T
+F1 F
+(ing standards, there are public domain versions of Ada bindings ) 223.8192 574.044 T
+F1 F
+(to X11 available on Sun.) 223.8192 558.5615 T
+F1 F
+(Much work is underway to expand APSE tools availability.  Not ) 223.8192 538.3151 T
+F1 F
+(only are the Ada compiler vendors expanding this set, but also ) 223.8192 522.8326 T
+F1 F
+(third-party companies are writing tools that can be interfaced to ) 223.8192 507.3501 T
+F1 F
+(any of the available Ada compiler products.  One company, ) 223.8192 491.8675 T
+F1 F
+(Xinotech, offers a syntax-directed editor that can help prompt a ) 223.8192 476.385 T
+F1 F
+(user through the editing phases of developing Ada applications. ) 223.8192 460.9025 T
+F1 F
+(As CAIS becomes more widely accepted, it is likely that the ) 223.8192 445.42 T
+F1 F
+(richness of Ada tools will expand dramatically.  Thus, the port-) 223.8192 429.9374 T
+F1 F
+(ing and development of Ada applications will be made increas-) 223.8192 414.4549 T
+F1 F
+(ingly easier.) 223.8192 398.9724 T
+/F2 /Times-Bold 16.6737 DF
+(3.12) 51.1294 369.1983 T
+F2 F
+(Future Directions ) 222.6282 369.1983 T
+F1 F
+(Sun is committed to supporting programming language stan-) 223.8192 346.57 T
+F1 F
+(dards. In the future, as standards develop for the different pro-) 223.8192 331.0874 T
+F1 F
+(gramming languages, Sun will be actively involved in both speci-) 223.8192 315.6049 T
+F1 F
+(fication and implementation of these standards. Areas in which ) 223.8192 300.1224 T
+F1 F
+(standards are currently being developed include FORTRAN 8X, ) 223.8192 284.6398 T
+F1 F
+(ANSI C, and C++. In addition, Sun is committed to supporting ) 223.8192 269.1573 T
+F1 F
+(efforts by third-party language vendors to provide programming ) 223.8192 253.6748 T
+F1 F
+(languages that conform to standards. These languages include ) 223.8192 238.1923 T
+F1 F
+(Ada, BASIC, and COBOL.) 223.8192 222.7097 T
+1 g
+51.1294 669.3211 m
+128.6241 x
+-94.0861 y
+-128.6241 x
+eofill
+1 1 1 0 C
+/F3 /Times-Italic 14.2917 DF
+(Ada bindings to ) 51.1294 658.6025 T
+F3 F
+(graphic packages ) 51.1294 641.929 T
+F3 F
+(like GKS, PHIGS, ) 51.1294 625.2555 T
+F3 F
+(and window sys-) 51.1294 608.582 T
+F3 F
+(tems, like X11) 51.1294 591.9085 T
+13 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Times-Bold Times-Italic 
+%%PageBoundingBox: 51 42 608 846 
+%%Trailer
+end %PROLOGUE
+%%Pages: 13 
+%%BoundingBox: -5 1 618 857 
+%%DocumentFonts: Times-Roman Times-Bold Times-Italic 
+%%EOF

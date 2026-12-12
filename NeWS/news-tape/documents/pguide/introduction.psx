@@ -1,0 +1,258 @@
+%!PS-Adobe-2.1
+%%Title: /u/graphics/news-tape/documents/pguide/introduction.psx
+%%Creator: Glenn Reid and still.ps (V 1.0d release 11 edit 4)
+%%BoundingBox: (atend)
+%%Pages: (atend)
+%%DocumentProcSets: Adobe_distill 0.112
+%%EndComments
+%%BeginProcSet: Adobe_distill 0.112 0
+/PROLOGUE 30 40 add dict def
+ % 30 procedure entries + room for 40 cached font dictionaries
+ PROLOGUE begin
+ /clip { } def    % causes problems. remove if "clip" is needed
+ /bdef { bind def } bind def	/ldef { load def } bdef
+ /T { moveto show } bdef	/A { moveto ashow } bdef
+ /W { moveto widthshow } bdef	/AW { moveto awidthshow } bdef
+ /f /fill ldef			/R { { rlineto } repeat } bdef
+ /r /rlineto ldef		/L { { lineto } repeat } bdef
+ /m /moveto ldef		/l { moveto lineto stroke } bdef
+ /x { 0 rlineto } bdef		/y { 0 exch rlineto } bdef
+ /X { moveto 0 rlineto stroke } bdef
+ /Y { moveto 0 exch rlineto stroke } bdef
+ /c /curveto ldef		/cp /closepath ldef
+ /s /stroke ldef		/w /setlinewidth ldef
+ /g /setgray ldef		/j /setlinejoin ldef
+ /d /setdash ldef		/F /setfont ldef
+ /C /setcmykcolor where { /setcmykcolor get }{ %ifelse
+   { %def
+     1 sub 3 { 3 index add neg dup 0 lt { pop 0 } if 3 1 roll } repeat
+     setrgbcolor
+   } bind
+ } ifelse def
+ /selectfont where { pop }{ %ifelse
+     /selectfont { exch findfont exch scalefont setfont } bdef
+ } ifelse
+ /MF { exch findfont exch makefont setfont } bdef
+ /FF /selectfont ldef
+ /DF { selectfont currentfont def } bdef
+ /BEGINPAGE { pop /pagesave save def } bdef
+ /ENDPAGE { pop pagesave restore showpage } def
+ /REMAP { %def
+   FontDirectory 2 index known { pop pop pop } { %ifelse
+     findfont dup length dict begin
+       { 1 index /FID ne {def}{pop pop} ifelse } forall
+       exch dup length 0 gt { /Encoding exch def }{ pop } ifelse
+     currentdict end definefont pop
+   } ifelse
+ } bdef
+ /RECODE { %def
+    3 -1 roll 1 index findfont /Encoding get 256 array copy exch
+    0 exch { %forall
+     dup type/nametype eq
+       { 3 {2 index} repeat put pop 1 add }{ exch pop }ifelse
+    } forall pop 3 1 roll REMAP
+ } bdef
+ end %PROLOGUE
+%%EndProcSet: Adobe_distill 0.112 0
+%%EndProlog
+%%BeginSetup
+PROLOGUE begin
+/stdvec
+[
+  /.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+  /.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+  /.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+  /.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+  /space/exclam/quotedbl/numbersign/dollar/percent/ampersand/quotesingle
+  /parenleft/parenright/asterisk/plus/comma/hyphen/period/slash
+  /zero/one/two/three/four/five/six/seven/eight/nine/colon/semicolon
+  /less/equal/greater/question/at/A/B/C/D/E/F/G/H/I/J/K/L/M/N
+  /O/P/Q/R/S/T/U/V/W/X/Y/Z/bracketleft/backslash/bracketright
+  /asciicircum/underscore/grave/a/b/c/d/e/f/g/h/i/j/k/l/m/n/o
+  /p/q/r/s/t/u/v/w/x/y/z/braceleft/bar/braceright/asciitilde/.notdef
+  /Adieresis/Aring/Ccedilla/Eacute/Ntilde/Odieresis/Udieresis
+  /aacute/agrave/acircumflex/adieresis/atilde/aring/ccedilla/eacute
+  /egrave/ecircumflex/edieresis/iacute/igrave/icircumflex/idieresis
+  /ntilde/oacute/ograve/ocircumflex/odieresis/otilde/uacute/ugrave
+  /ucircumflex/udieresis/dagger/.notdef/cent/sterling/section
+  /bullet/paragraph/germandbls/registered/copyright/trademark
+  /acute/dieresis/.notdef/AE/Oslash/.notdef/.notdef/.notdef/.notdef
+  /yen/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/ordfeminine
+  /ordmasculine/.notdef/ae/oslash/questiondown/exclamdown/logicalnot
+  /.notdef/florin/.notdef/.notdef/guillemotleft/guillemotright
+  /ellipsis/.notdef/Agrave/Atilde/Otilde/OE/oe/endash/emdash/quotedblleft
+  /quotedblright/quoteleft/quoteright/.notdef/.notdef/ydieresis
+  /Ydieresis/fraction/currency/guilsinglleft/guilsinglright/fi
+  /fl/daggerdbl/periodcentered/quotesinglbase/quotedblbase/perthousand
+  /Acircumflex/Ecircumflex/Aacute/Edieresis/Egrave/Iacute/Icircumflex
+  /Idieresis/Igrave/Oacute/Ocircumflex/.notdef/Ograve/Uacute/Ucircumflex
+  /Ugrave/dotlessi/circumflex/tilde/macron/breve/dotaccent/ring
+  /cedilla/hungarumlaut/ogonek/caron
+]def
+stdvec /CourierR /Courier REMAP
+
+%%EndSetup
+%%Page: 1 1
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+1 BEGINPAGE
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 51.1294 42.8742 T
+/F2 /Times-Bold 21.4376 DF
+(Preface) 51.1294 840.8199 T
+F1 F
+(This document will help vendors and customers get their prod-) 223.8192 817.0006 T
+(ucts running on Sun workstations. It is not intended as a ) 223.8192 801.5181 T
+(replacement or substitute for the existing manual set, but rather ) 223.8192 786.0356 T
+(as a guide to find the information to make porting decisions. ) 223.8192 770.5531 T
+(This document also does not replace consultation with the vari-) 223.8192 755.0705 T
+(ous technical support organizations within Sun Microsystems, ) 223.8192 739.588 T
+(which exist primarily to support this audience before porting of ) 223.8192 724.1055 T
+(hardware and software.) 223.8192 708.6229 T
+(This Porting Reference Guide is organized into 9 distinct chap-) 223.8192 688.3766 T
+(ters, followed by 3 appendixes that support these chapters. ) 223.8192 672.894 T
+(Chapters 1 through 8 discuss available programming languages ) 223.8192 657.4115 T
+(and graphics alternatives and reference more detailed Sun docu-) 223.8192 641.929 T
+(mentation. The last chapter is designed to assist various mar-) 223.8192 626.4464 T
+(kets by presenting case studies and solutions to porting to the ) 223.8192 610.9639 T
+(Sun platform.) 223.8192 595.4814 T
+(Chapter 1 describes the Sun Operating System \(SunOS) 223.8192 569.2802 T
+/F3 /Times-Roman 9.52783 DF
+(\252) 538.6057 574.044 T
+F1 F
+(,\)) 547.9474 569.2802 T
+( ) 556.2841 575.235 T
+(which comprises both AT&T System V and Berkeley 4.2/4.3 ) 223.8192 553.7977 T
+(UNIX) 223.8192 537.1242 T
+F3 F
+(\250) 259.5361 541.888 T
+F1 F
+( operating system features. Chapter 2 details the vari-) 266.7772 537.1242 T
+(ous networking standards and interfaces found in the Sun envi-) 223.8192 521.6416 T
+(ronment. Chapter 3 describes the programming language prod-) 223.8192 506.1591 T
+(ucts available through Sun Microsystems. Chapter 4 discusses ) 223.8192 490.6766 T
+(software development tools only available through Sun ) 223.8192 475.194 T
+(Microsystems. Window system servers and toolkits are ) 223.8192 459.7115 T
+(explained in chapter 5, and the rich set of graphics options is ) 223.8192 444.229 T
+(described in Chapter 6. Chapter 7 presents an overview of Sun ) 223.8192 428.7465 T
+(Microsystems computer architecture, and Chapter 8 covers ) 223.8192 413.2639 T
+(porting issues that effect migration between the various SunOS ) 223.8192 397.7814 T
+(releases and into the future. Finally, chapter 9 presents market-) 223.8192 382.2989 T
+(ing case studies of porting examples, with solutions to the Sun ) 223.8192 366.8163 T
+(OS environment.) 223.8192 351.3338 T
+(Each chapter builds on previous chapters and serves as a refer-) 223.8192 331.0874 T
+(ence for experienced users. While reading through the first 8 ) 223.8192 315.6049 T
+(chapters, readers are advised to consult Appendix A, the sam-) 223.8192 300.1224 T
+(ple code of working examples. Existing Sun customers will ben-) 223.8192 284.6398 T
+(efit from a SunOS 4.0 Installation Checklist, included in ) 223.8192 269.1573 T
+(Appendix B, and all readers will benefit from the complete Sun ) 223.8192 253.6748 T
+(Microsystems documentation ordering list found in Appendix C. ) 223.8192 238.1923 T
+(For further details regarding the individual topics, refer to the ) 223.8192 222.7097 T
+(appropriate manual in your docubox or through your salesperson.) 223.8192 207.2272 T
+(In addition to the tools and products presented in this guide, the ) 223.8192 186.9808 T
+(Catalyst) 223.8192 170.3073 T
+F3 F
+(\252) 270.6717 175.0712 T
+F1 F
+( Program is an integral piece of Sun\325s overall picture. ) 280.0088 170.3073 T
+(Sun\325s Catalyst program is built on relationships established ) 223.8192 154.8248 T
+(with third-party hardware and software vendors. The program ) 223.8192 139.3423 T
+(provides the widest range of applications to serve your comput-) 223.8192 123.8597 T
+(ing needs. The many solutions available on Sun workstations ) 223.8192 108.3772 T
+(are listed in the ) 223.8192 92.8947 T
+/F4 /Times-Italic 14.2917 DF
+(Catalyst ) 315.1184 92.8947 T
+F1 F
+(catalog. Catalyst products supplement ) 366.344 92.8947 T
+1 g
+2 setlinecap
+51.1294 678.8488 m
+125.0512 x
+-116.7144 y
+-125.0512 x
+eofill
+1 1 1 0 C
+F4 F
+(The Porting Refer-) 51.1294 668.1302 T
+(ence Guide is both a ) 51.1294 651.4567 T
+(tutorial and a ) 51.1294 634.7832 T
+(reference.) 51.1294 618.1097 T
+F1 F
+(x) 598.9727 40.4923 T
+1 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Times-Bold Times-Italic 
+%%PageBoundingBox: 51 40 606 840 
+
+%%Page: 2 2 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+2 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 418.337 42.8742 T
+F1 F
+(Sun\325s own products in a variety of areas including communica-) 223.8192 846.7747 T
+F1 F
+(tion, office automation, graphics software engineering, and artifi-) 223.8192 831.2922 T
+F1 F
+(cial intelligence. With applications covering over 16 different ) 223.8192 815.8097 T
+F1 F
+(areas, Catalyst provides you with complementary packages to ) 223.8192 800.3271 T
+F1 F
+(meet your complete computing needs. ) 223.8192 784.8446 T
+F1 F
+(The Catalyst catalog is a reference manual of applications com-) 223.8192 764.5982 T
+F1 F
+(patible with the Sun family of products. The catalog can assist ) 223.8192 749.1157 T
+F1 F
+(you in selecting products you need by offering product descrip-) 223.8192 733.6332 T
+F1 F
+(tions, environment criteria, and information about where and ) 223.8192 718.1507 T
+F1 F
+(how to get these products. Each user deals directly with the ) 223.8192 702.6681 T
+F1 F
+(third-party vendor to purchase the products.) 223.8192 687.1856 T
+F1 F
+(We encourage your comments, suggestions, and ideas to help ) 223.8192 666.9392 T
+F1 F
+(us build a more useful porting guide by mailing us directly to:) 223.8192 651.4567 T
+F1 F
+(Sun Microsystems, Inc.) 223.8192 615.7278 T
+F1 F
+(Marketing Technical Support MS 10-13) 223.8192 600.2452 T
+F1 F
+(2550 Garcia Avenue) 223.8192 584.7627 T
+F1 F
+(Mountain View, California 94043.) 223.8192 569.2802 T
+1 g
+51.1294 764.5982 m
+120.2873 x
+-134.5789 y
+-120.2873 x
+eofill
+1 1 1 0 C
+/F2 /Times-Italic 14.2917 DF
+(The Catalyst cata-) 51.1294 753.8796 T
+F2 F
+(log lists a wide ) 51.1294 737.2061 T
+F2 F
+(range of supplemen-) 51.1294 720.5326 T
+F2 F
+(tary products avail-) 51.1294 703.8591 T
+F2 F
+(able through third-) 51.1294 687.1856 T
+F2 F
+(party sources.) 51.1294 670.5121 T
+F1 F
+(xi) 49.9384 40.4923 T
+2 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Times-Italic 
+%%PageBoundingBox: 49 40 608 846 
+%%Trailer
+end %PROLOGUE
+%%Pages: 2 
+%%BoundingBox: 49 40 608 846 
+%%DocumentFonts: Times-Roman Times-Bold Times-Italic 
+%%EOF

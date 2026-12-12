@@ -1,0 +1,1025 @@
+%!PS-Adobe-2.1
+%%Title: /u/graphics/news-tape/documents/pguide/chapter4.psx
+%%Creator: Glenn Reid and still.ps (V 1.0d release 11 edit 4)
+%%BoundingBox: (atend)
+%%Pages: (atend)
+%%DocumentProcSets: Adobe_distill 0.112
+%%EndComments
+%%BeginProcSet: Adobe_distill 0.112 0
+/PROLOGUE 30 40 add dict def
+ % 30 procedure entries + room for 40 cached font dictionaries
+ PROLOGUE begin
+ /clip { } def    % causes problems. remove if "clip" is needed
+ /bdef { bind def } bind def	/ldef { load def } bdef
+ /T { moveto show } bdef	/A { moveto ashow } bdef
+ /W { moveto widthshow } bdef	/AW { moveto awidthshow } bdef
+ /f /fill ldef			/R { { rlineto } repeat } bdef
+ /r /rlineto ldef		/L { { lineto } repeat } bdef
+ /m /moveto ldef		/l { moveto lineto stroke } bdef
+ /x { 0 rlineto } bdef		/y { 0 exch rlineto } bdef
+ /X { moveto 0 rlineto stroke } bdef
+ /Y { moveto 0 exch rlineto stroke } bdef
+ /c /curveto ldef		/cp /closepath ldef
+ /s /stroke ldef		/w /setlinewidth ldef
+ /g /setgray ldef		/j /setlinejoin ldef
+ /d /setdash ldef		/F /setfont ldef
+ /C /setcmykcolor where { /setcmykcolor get }{ %ifelse
+   { %def
+     1 sub 3 { 3 index add neg dup 0 lt { pop 0 } if 3 1 roll } repeat
+     setrgbcolor
+   } bind
+ } ifelse def
+ /selectfont where { pop }{ %ifelse
+     /selectfont { exch findfont exch scalefont setfont } bdef
+ } ifelse
+ /MF { exch findfont exch makefont setfont } bdef
+ /FF /selectfont ldef
+ /DF { selectfont currentfont def } bdef
+ /BEGINPAGE { pop /pagesave save def } bdef
+ /ENDPAGE { pop pagesave restore showpage } def
+ /REMAP { %def
+   FontDirectory 2 index known { pop pop pop } { %ifelse
+     findfont dup length dict begin
+       { 1 index /FID ne {def}{pop pop} ifelse } forall
+       exch dup length 0 gt { /Encoding exch def }{ pop } ifelse
+     currentdict end definefont pop
+   } ifelse
+ } bdef
+ /RECODE { %def
+    3 -1 roll 1 index findfont /Encoding get 256 array copy exch
+    0 exch { %forall
+     dup type/nametype eq
+       { 3 {2 index} repeat put pop 1 add }{ exch pop }ifelse
+    } forall pop 3 1 roll REMAP
+ } bdef
+ end %PROLOGUE
+%%EndProcSet: Adobe_distill 0.112 0
+%%EndProlog
+%%BeginSetup
+PROLOGUE begin
+/stdvec
+[
+  /.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+  /.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+  /.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+  /.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+  /space/exclam/quotedbl/numbersign/dollar/percent/ampersand/quotesingle
+  /parenleft/parenright/asterisk/plus/comma/hyphen/period/slash
+  /zero/one/two/three/four/five/six/seven/eight/nine/colon/semicolon
+  /less/equal/greater/question/at/A/B/C/D/E/F/G/H/I/J/K/L/M/N
+  /O/P/Q/R/S/T/U/V/W/X/Y/Z/bracketleft/backslash/bracketright
+  /asciicircum/underscore/grave/a/b/c/d/e/f/g/h/i/j/k/l/m/n/o
+  /p/q/r/s/t/u/v/w/x/y/z/braceleft/bar/braceright/asciitilde/.notdef
+  /Adieresis/Aring/Ccedilla/Eacute/Ntilde/Odieresis/Udieresis
+  /aacute/agrave/acircumflex/adieresis/atilde/aring/ccedilla/eacute
+  /egrave/ecircumflex/edieresis/iacute/igrave/icircumflex/idieresis
+  /ntilde/oacute/ograve/ocircumflex/odieresis/otilde/uacute/ugrave
+  /ucircumflex/udieresis/dagger/.notdef/cent/sterling/section
+  /bullet/paragraph/germandbls/registered/copyright/trademark
+  /acute/dieresis/.notdef/AE/Oslash/.notdef/.notdef/.notdef/.notdef
+  /yen/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/ordfeminine
+  /ordmasculine/.notdef/ae/oslash/questiondown/exclamdown/logicalnot
+  /.notdef/florin/.notdef/.notdef/guillemotleft/guillemotright
+  /ellipsis/.notdef/Agrave/Atilde/Otilde/OE/oe/endash/emdash/quotedblleft
+  /quotedblright/quoteleft/quoteright/.notdef/.notdef/ydieresis
+  /Ydieresis/fraction/currency/guilsinglleft/guilsinglright/fi
+  /fl/daggerdbl/periodcentered/quotesinglbase/quotedblbase/perthousand
+  /Acircumflex/Ecircumflex/Aacute/Edieresis/Egrave/Iacute/Icircumflex
+  /Idieresis/Igrave/Oacute/Ocircumflex/.notdef/Ograve/Uacute/Ucircumflex
+  /Ugrave/dotlessi/circumflex/tilde/macron/breve/dotaccent/ring
+  /cedilla/hungarumlaut/ogonek/caron
+]def
+stdvec /CourierR /Courier REMAP
+
+%%EndSetup
+%%Page: 1 1
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+1 BEGINPAGE
+/F1 /Times-Roman 14.2917 DF
+-557.3696 0 8 (Sun Microsystems Porting Guide\b4-1)418.337 42.8742 W
+/F2 /Times-Bold 21.4376 DF
+78.0212 0 8 (Chapter 4\bSoftware Development Tools)51.1294 840.8199 W
+F1 F
+(Sun has several products to assist in software development.  ) 223.8192 817.0006 T
+(This chapter gives an overview of:) 223.8192 801.5181 T
+( \245 ) 228.583 780.0808 T
+/F3 /Times-Italic 14.2917 DF
+(Programming Environment Support Tools) 244.0655 780.0808 T
+F1 F
+(: A set of ) 485.8312 780.0808 T
+(programming utilities bundled with SunOS.) 244.0655 764.5982 T
+( \245 ) 228.583 743.1609 T
+F3 F
+(Network Software Environment \(NSE\)) 244.0655 743.1609 T
+F1 F
+(: A comprehen-) 462.8121 743.1609 T
+(sive software development platform, sold separately. )244.0655 727.6784 T
+( \245 ) 228.583 706.241 T
+F3 F
+(SunTrac) 244.0655 706.241 T
+/F4 /Times-Bold 11.9098 DF
+(\252) 292.502 706.241 T
+F3 F
+( Project Management System) 304.4117 706.241 T
+F1 F
+(: A project ) 471.521 706.241 T
+(management system using sophisticated analysis )244.0655 690.7585 T
+(with the advantage of networked computing technology, ) 244.0655 675.276 T
+(sold separately.) 244.0655 659.7934 T
+/F5 /Times-Bold 16.6737 DF
+150.6569 0 8 (4.1\bProgramming Environment Support Tools)51.1294 626.4464 W
+F1 F
+(Programming Environment Support Tools \(formerly known as ) 223.8192 603.8181 T
+(SunPro\) are a set of programming utilities that come bundled ) 223.8192 588.3356 T
+(with SunOS.  These utilities form a productive programming ) 223.8192 572.8531 T
+(environment for developers of product release software.  Pro-) 223.8192 557.3705 T
+(gramming Environment Support Tools include: shell program-) 223.8192 541.888 T
+(ming capabilities, editors, floating-point operations, preproces-) 223.8192 526.4055 T
+(sors, C compiler, debuggers, performance analysis utilities, and ) 223.8192 510.923 T
+(source-code control utilities.  The following outline gives an ) 223.8192 495.4404 T
+(overview of the capabilities available, and pointers to detailed ) 223.8192 479.9579 T
+(documentation on each area. ) 223.8192 464.4754 T
+F5 F
+138.1518 0 8 (4.1.1\bOrganizing a Programming Environment )51.1294 434.7013 W
+F1 F
+(Shell programming capabilities are UNIX features that cus-) 223.8192 412.073 T
+(tomize your working environment.  These features include: set-) 223.8192 396.5904 T
+(up files \(.login and .cshrc\), root menu and SunView customiza-) 223.8192 381.1079 T
+(tion, and the use of shells and shell facilities \(online help; com-) 223.8192 365.6254 T
+(mand aliases; I/O redirection; pipelines; installing; running and ) 223.8192 350.1429 T
+(debugging shell scripts; grep; nm; and strip\).) 223.8192 334.6603 T
+F5 F
+138.1518 0 8 (4.1.2\bEditing Code)51.1294 304.8862 W
+F1 F
+(Sun\325s version of the UNIX operating system provides several ) 223.8192 282.2579 T
+(editors  for general use on text files: the ) 223.8192 266.7754 T
+F3 F
+(ed) 454.4381 266.7754 T
+F1 F
+( and ) 467.9295 266.7754 T
+F3 F
+(ex) 495.7124 266.7754 T
+F1 F
+( line editors, ) 508.4037 266.7754 T
+(and the ) 223.8192 251.2929 T
+F3 F
+(vi) 269.0638 251.2929 T
+F1 F
+( and ) 279.3895 251.2929 T
+F3 F
+(textedit) 307.1628 251.2929 T
+F1 F
+( screen editors.  In addition, other editors ) 349.2395 251.2929 T
+(\(such as Emacs\) are available from third-party vendors.  ) 223.8192 235.8103 T
+(SunOS also provides an indent facility. ) 223.8192 220.3278 T
+F3 F
+(Indent) 451.2746 220.3278 T
+F1 F
+( is a C program ) 487.8037 220.3278 T
+(source-code formatter.  It reformats a C program according to ) 223.8192 204.8453 T
+(an extensive set of options.) 223.8192 189.3627 T
+F5 F
+138.1518 0 8 (4.1.3\bOrganizing and Storing Code with SCCS)51.1294 159.5887 W
+F1 F
+(The Software Code Control System \(SCCS\) is a software man-) 223.8192 136.9603 T
+(agement tool that helps coordinate a team of programmers ) 223.8192 121.4778 T
+(working on a large software development project.  SCCS serves ) 223.8192 105.9953 T
+(as a custodian of program source files, determining who may ) 223.8192 90.5128 T
+1 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Times-Bold Times-Italic 
+%%PageBoundingBox: 51 42 608 840 
+
+%%Page: 2 2 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+2 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 51.1294 42.8742 T
+F1 F
+(4-2) 589.445 42.8742 T
+F1 F
+(have access to files and who may edit them.  SCCS maintains ) 223.8192 846.7747 T
+F1 F
+(when a file is edited, and keeps track of the revision levels of ) 223.8192 831.2922 T
+F1 F
+(each file. A check-out system prevents the possibility of multi-) 223.8192 815.8097 T
+F1 F
+(ple uncoordinated updates.  SCCS commands include ) 223.8192 800.3271 T
+/F2 /Times-Italic 14.2917 DF
+(create) 534.2513 800.3271 T
+F1 F
+( ) 569.9616 800.3271 T
+F1 F
+(\(create a file in SCCS\), ) 223.8192 784.8446 T
+F2 F
+(get) 360.3706 784.8446 T
+F1 F
+( \(get a copy of an SCCS file on which ) 377.8256 784.8446 T
+F1 F
+(to work\), ) 223.8192 769.3621 T
+F2 F
+(sccs) 279.7825 769.3621 T
+F1 F
+( edit \(edit the file copy\), and ) 303.5899 769.3621 T
+F2 F
+(sccs) 469.5112 769.3621 T
+F1 F
+( delta ) 493.3119 769.3621 T
+F1 F
+(\(incorporate changes to form the new version of the file\).) 223.8192 753.8796 T
+/F3 /Times-Bold 16.6737 DF
+(4.1.4) 51.1294 724.1055 T
+/F4 /Times-BoldItalic 16.6737 DF
+(make:) 222.6282 724.1055 T
+F3 F
+( Keeping Files Up to Date) 265.2289 724.1055 T
+F1 F
+(The ) 223.8192 700.2862 T
+F2 F
+(make ) 249.6154 700.2862 T
+F1 F
+(utility assists programmers in recompiling code thor-) 283.3435 700.2862 T
+F1 F
+(oughly  and efficiently.  A user-defined makefile lists all depen-) 223.8192 684.8037 T
+F1 F
+(dent modules that are required to construct a target program.  ) 223.8192 669.3211 T
+F1 F
+(When ) 223.8192 653.8386 T
+F2 F
+(make) 261.525 653.8386 T
+F1 F
+( is invoked, it looks at the UNIX timestamp placed ) 291.6803 653.8386 T
+F1 F
+(on each dependent file listed in the makefile to determine when ) 223.8192 638.3561 T
+F1 F
+(it was last revised.  ) 223.8192 622.8736 T
+F2 F
+(make) 336.5558 622.8736 T
+F1 F
+( then recompiles only modules that ) 366.7162 622.8736 T
+F1 F
+(have a timestamp later than the last target recompile.  ) 223.8192 607.391 T
+F2 F
+(make) 533.0231 607.391 T
+F1 F
+( is ) 563.188 607.391 T
+F1 F
+(efficient and thorough, in that only modules that have been ) 223.8192 591.9085 T
+F1 F
+(altered are recompiled.  Sun\325s implementation of ) 223.8192 576.426 T
+F2 F
+(make) 507.2313 576.426 T
+F1 F
+(  contains ) 537.3776 576.426 T
+F1 F
+(many enhancements. Most notable are hidden dependency ) 223.8192 560.9434 T
+F1 F
+(checking and command dependency checking.) 223.8192 545.4609 T
+F3 F
+(4.1.5) 51.1294 515.6868 T
+F3 F
+(Debug) 222.6282 515.6868 T
+F3 F
+(ging Code) 268.9448 515.6868 T
+F1 F
+(Sun offers two types of debuggers:) 223.8192 493.0585 T
+F2 F
+( dbx) 423.4731 493.0585 T
+F1 F
+(, a source-level debug-) 447.7017 493.0585 T
+F1 F
+(ger, and  ) 223.8192 477.576 T
+F2 F
+(adb) 276.9957 477.576 T
+F1 F
+(, an assembly-level interactive debugger. ) 298.433 477.576 T
+F1 F
+(Sun\325s ) 223.8192 457.3296 T
+F2 F
+(dbx) 259.953 457.3296 T
+F1 F
+( is an extended and debugged version of the Berkeley ) 280.5805 457.3296 T
+F1 F
+(4.2BSD ) 223.8192 441.8471 T
+F2 F
+(dbx) 273.0536 441.8471 T
+F1 F
+(.  Enhancements that Sun has added include robust-) 293.693 441.8471 T
+F1 F
+(ness; debugging capabilities for Pascal, Modula-2 , C, and ) 223.8192 426.3645 T
+F1 F
+(FORTRAN; faster initialization; source code searching; expand-) 223.8192 410.882 T
+F1 F
+(ed evaluation of C operators; improved stack-walking facilities; ) 223.8192 395.3995 T
+F1 F
+(arbitrary-process debugging; multiple-process debugging; and ) 223.8192 379.9169 T
+F1 F
+(kernel debugging.) 223.8192 364.4344 T
+F1 F
+(A window/mouse-based version of ) 223.8192 344.188 T
+F2 F
+(dbx) 427.0459 344.188 T
+F1 F
+(, called ) 447.7017 344.188 T
+F2 F
+(dbxtool) 492.5303 344.188 T
+F1 F
+(, has ) 535.405 344.188 T
+F1 F
+(become the  debugger of choice on Sun systems.  Using only the ) 223.8192 328.7055 T
+F1 F
+(mouse pointing device, users can run the program, set and clear ) 223.8192 313.223 T
+F1 F
+(breakpoints in the source code, display the values of variables, ) 223.8192 297.7404 T
+F1 F
+(display a call stack trace, single-step a program, and continue ) 223.8192 282.2579 T
+F1 F
+(execution from a stopped condition.  In addition to the mouse-) 223.8192 266.7754 T
+F1 F
+(selectable functions, ) 223.8192 251.2929 T
+F2 F
+(dbxtool) 344.0827 251.2929 T
+F1 F
+( provides a window in which you ) 386.9626 251.2929 T
+F1 F
+(can type any of the normal ) 223.8192 235.8103 T
+F2 F
+(dbx) 380.1927 235.8103 T
+F1 F
+( commands.  Although ) 400.8447 235.8103 T
+F2 F
+(dbxtool) 534.6235 235.8103 T
+F1 F
+( is ) 577.4982 235.8103 T
+F1 F
+(not a true integrated programming environment, it exhibits the ) 223.8192 220.3278 T
+F1 F
+(major features of one: you can edit, compile, link, and debug a ) 223.8192 204.8453 T
+F1 F
+(program within ) 223.8192 189.3627 T
+F2 F
+(dbxtool) 315.9164 189.3627 T
+F1 F
+(.) 358.7888 189.3627 T
+F2 F
+(adb) 223.8192 169.1164 T
+F1 F
+( is an assembly-level interactive debugger.  ) 245.2565 169.1164 T
+F2 F
+(adb) 496.1032 169.1164 T
+F1 F
+( is more dif-) 517.5406 169.1164 T
+F1 F
+(ficult to use, but it can do some things that ) 223.8192 153.6338 T
+F2 F
+(dbx) 470.3486 153.6338 T
+F1 F
+( cannot, such as ) 490.9858 153.6338 T
+F1 F
+(debug programs not compiled with the -g symbol table option ) 223.8192 138.1513 T
+F1 F
+(and patch code in memory or in a file. ) 223.8192 122.6688 T
+F2 F
+(adb) 445.3012 122.6688 T
+F1 F
+( is a good general tool ) 466.7385 122.6688 T
+F1 F
+(for interactively examining binary files.) 223.8192 107.1862 T
+1 g
+2 setlinecap
+48.7475 435.8922 m
+156.0163 x
+-220.3283 y
+-156.0163 x
+eofill
+1 1 1 0 C
+F2 F
+(Dbxtool is a graphic ) 51.1294 304.8862 T
+F2 F
+(interface to dbx that ) 51.1294 288.2127 T
+F2 F
+(eases and speeds ) 51.1294 271.5392 T
+F2 F
+(development on Suns) 51.1294 254.8658 T
+2 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Times-Italic Times-Bold Times-BoldItalic 
+%%PageBoundingBox: 48 42 608 846 
+
+%%Page: 3 3 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+3 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 418.337 42.8742 T
+F1 F
+(4-3) 51.1294 42.8742 T
+/F2 /Times-Bold 14.2917 DF
+(Note:) 223.8192 846.7747 T
+F1 F
+(  Another source-level debugger commonly found on ) 257.1423 846.7747 T
+F1 F
+(UNIX systems is ) 223.8192 831.2922 T
+/F3 /Times-Italic 14.2917 DF
+(sdb) 325.0511 831.2922 T
+F1 F
+( from Bell Laboratories.  Sun supplies ) 344.8925 831.2922 T
+F3 F
+(dbx) 566.4073 831.2922 T
+F1 F
+( ) 587.0445 831.2922 T
+F1 F
+(rather than ) 223.8192 815.8097 T
+F3 F
+(sdb) 288.9053 815.8097 T
+F1 F
+( because the former has better capabilities for ) 308.7587 815.8097 T
+F1 F
+(controlling execution and for displaying complex data-structure ) 223.8192 800.3271 T
+F1 F
+(elements.  For those already familiar with ) 223.8192 784.8446 T
+F3 F
+(sdb) 465.9421 784.8446 T
+F1 F
+(, ) 485.8126 784.8446 T
+F3 F
+(dbx) 492.9583 784.8446 T
+F1 F
+( provides a ) 513.5806 784.8446 T
+F1 F
+(command aliasing facility that lets users alter its syntax to ) 223.8192 769.3621 T
+F1 F
+(resemble that of ) 223.8192 753.8796 T
+F3 F
+(sdb) 319.4773 753.8796 T
+F1 F
+(.) 339.3188 753.8796 T
+/F4 /Times-Bold 16.6737 DF
+(4.1.6) 51.1294 724.1055 T
+F4 F
+(Performance Analysis Utilities) 222.6282 724.1055 T
+F1 F
+(Performance analysis tools are of two major types: those that ) 223.8192 701.4772 T
+F1 F
+(monitor  the performance of an individual program, and those ) 223.8192 685.9946 T
+F1 F
+(that monitor aspects of system performance as a whole.  ) 223.8192 670.5121 T
+F1 F
+(Sun\325s operating system provides four major tools that examine ) 223.8192 650.2657 T
+F1 F
+(the performance of an individual program: ) 223.8192 634.7832 T
+F3 F
+(time) 223.8192 614.5368 T
+F1 F
+(Monitors execution time.) 263.121 614.5368 T
+F3 F
+(size) 223.8192 599.0543 T
+F1 F
+(Displays the size of different sections of the program. ) 263.121 599.0543 T
+F3 F
+(prof) 223.8192 583.5717 T
+F1 F
+(Constructs a profile of time spent per routine, subroutine) 263.121 583.5717 T
+F1 F
+(call frequency, and average time spent in each routine per) 263.121 568.0892 T
+F1 F
+(call. \() 263.121 552.6067 T
+F3 F
+(gprof) 295.6581 552.6067 T
+F1 F
+( is an enhanced version of ) 326.635 552.6067 T
+F3 F
+(prof) 479.0427 552.6067 T
+F1 F
+( that produces a) 502.8619 552.6067 T
+F1 F
+(call graph that identifies the runtime relationships) 263.121 537.1242 T
+F1 F
+(between routines.\)) 263.121 521.6416 T
+F3 F
+(tcov) 223.8192 506.1591 T
+F1 F
+(Produces reports that show which parts of the program) 263.121 506.1591 T
+F1 F
+(were exercised in a test run and which parts remain to be) 263.121 490.6766 T
+F1 F
+(tested. \() 263.121 475.194 T
+F3 F
+(pxp) 308.3656 475.194 T
+F1 F
+( is the Pascal equivalent of ) 329.0051 475.194 T
+F3 F
+(tcov) 485.4032 475.194 T
+F1 F
+(.\)) 509.2224 475.194 T
+F1 F
+(For system analysis, Sun provides utilities that gather statis-) 223.8192 454.9477 T
+F1 F
+(tics on system performance:) 223.8192 439.4651 T
+F3 F
+(perfmeter) 223.8192 419.2188 T
+F1 F
+(Determines whether the program is CPU-bound.) 303.6137 419.2188 T
+F3 F
+(perfmon) 223.8192 403.7362 T
+F1 F
+(Provides statistical display of CPU use.) 303.6137 403.7362 T
+F3 F
+(vmstat ) 223.8192 388.2537 T
+F1 F
+(Reports virtual memory statistics.) 303.6137 388.2537 T
+F3 F
+(iostat ) 223.8192 372.7712 T
+F1 F
+(Reports I/O statistics.) 303.6137 372.7712 T
+F3 F
+(netstat) 223.8192 357.2886 T
+F1 F
+(Reports network memory management and ) 303.6137 357.2886 T
+F1 F
+(interface statistics.) 303.6137 341.8061 T
+F3 F
+(mfsstat) 223.8192 326.3236 T
+F1 F
+(Reports kernel-network interface statistics.) 303.6137 326.3236 T
+F4 F
+(4.1.7) 51.1294 296.5495 T
+F4 F
+(Source-Code Control within NFS) 222.6282 296.5495 T
+F1 F
+(Sun\325s Network File System \(NFS\) makes any number of ) 223.8192 273.9212 T
+F1 F
+(remote  filesystems appear to be mounted locally.  After file ) 223.8192 258.4386 T
+F1 F
+(systems are exported and mounted with NFS, a remote file can ) 223.8192 242.9561 T
+F1 F
+(be accessed with standard UNIX I/O calls, regardless of its ) 223.8192 227.4736 T
+F1 F
+(location in the network. The most important advantage of NFS ) 223.8192 211.9911 T
+F1 F
+(for programmers is the ability to import and export files trans-) 223.8192 196.5085 T
+F1 F
+(parently across the network, provide immediate access to any ) 223.8192 181.026 T
+F1 F
+(file of interest \(provided permissions have  been granted\), and ) 223.8192 165.5435 T
+F1 F
+(conserve local disk memory.  For a team of developers to take ) 223.8192 150.0609 T
+F1 F
+(advantage of NFS, the use of network groups and the use of ) 223.8192 134.5784 T
+F1 F
+(SCCS in NFS should be understood.) 223.8192 119.0959 T
+3 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Times-Bold Times-Italic 
+%%PageBoundingBox: 51 42 608 846 
+
+%%Page: 4 4 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+4 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 51.1294 42.8742 T
+F1 F
+(4-4) 589.445 42.8742 T
+F1 F
+(Network groups were invented for use with the Yellow Pages to ) 223.8192 845.5838 T
+F1 F
+(simplify the permission checking associated with remote ) 223.8192 830.1012 T
+F1 F
+(mounts, logins, and shells.  Network groups classify machines ) 223.8192 814.6187 T
+F1 F
+(and users on the network who are allowed access to files and ) 223.8192 799.1362 T
+F1 F
+(operations on other machines.  For remote mounts, the informa-) 223.8192 783.6537 T
+F1 F
+(tion in network groups is used to classify machines; for remote ) 223.8192 768.1711 T
+F1 F
+(logins and remote shells, it is used to classify users.) 223.8192 752.6886 T
+F1 F
+(Because NFS does not lock files, SCCS is commonly used to ) 223.8192 732.4422 T
+F1 F
+(control  access to source code in the NFS environment.  To con-) 223.8192 716.9597 T
+F1 F
+(trol parallel development, when a file is checked out for editing ) 223.8192 701.4772 T
+F1 F
+(on each machine, SCCS creates a local lock file so that no one ) 223.8192 685.9946 T
+F1 F
+(else can edit the file until it is returned.  In sequential develop-) 223.8192 670.5121 T
+F1 F
+(ment, a common way to share the SCCS directory is to form a ) 223.8192 655.0296 T
+F1 F
+(symbolic link between the SCCS directories.  When two pro-) 223.8192 639.547 T
+F1 F
+(grammers use the same SCCS files for their source, they elimi-) 223.8192 624.0645 T
+F1 F
+(nate the need for merging because their work proceeds sequen-) 223.8192 608.582 T
+F1 F
+(tially - they edit the same file at the same time.) 223.8192 593.0995 T
+F1 F
+(For more information, the following documents are recommended:) 223.8192 572.8531 T
+F1 F
+(\245 ) 228.583 551.4157 T
+/F2 /Times-Italic 14.2917 DF
+(The UNIX System: A Sun Technical Report) 244.0655 551.4157 T
+F1 F
+(\245 ) 228.583 529.9784 T
+F2 F
+(SunPro: The Sun Programming Environment ) 244.0655 529.9784 T
+F2 F
+(\(A Sun Technical Report\)) 244.0655 514.4958 T
+/F3 /Times-Bold 16.6737 DF
+(4.2) 51.1294 481.1489 T
+F3 F
+(Network S) 222.6282 481.1489 T
+F3 F
+(oftware Environment \(NSE\) ) 298.1115 481.1489 T
+F1 F
+(As software engineering projects become increasingly complex, ) 223.8192 458.5206 T
+F1 F
+(the adoption of a systematic approach to software planning, ) 223.8192 443.038 T
+F1 F
+(development, and tracking is imperative.  Sun\325s Network Soft-) 223.8192 427.5555 T
+F1 F
+(ware Environment \(NSE\) is a comprehensive software develop-) 223.8192 412.073 T
+F1 F
+(ment platform that improves software quality, development pro-) 223.8192 396.5904 T
+F1 F
+(ductivity, and programming performance.) 223.8192 381.1079 T
+F1 F
+(Project administration and coordination difficulties pervade the ) 223.8192 360.8615 T
+F1 F
+(entire software lifecycle.  The NSE supports the various devel-) 223.8192 345.379 T
+F1 F
+(opment objects used during the different phases of software ) 223.8192 329.8965 T
+F1 F
+(development.  These objects can include source code and associ-) 223.8192 314.4139 T
+F1 F
+(ated program files, project requirements, design documents and ) 223.8192 298.9314 T
+F1 F
+(drawings, test data and drivers, schedules, budgets, and staffing ) 223.8192 283.4489 T
+F1 F
+(plans.  The NSE Version Control System records and maintains ) 223.8192 267.9664 T
+F1 F
+(the versions and histories of all development objects.) 223.8192 252.4838 T
+F1 F
+(NSE developers work in individual work spaces called environ-) 223.8192 232.2374 T
+F1 F
+(ments. Environments provide isolation and stability, maintaining ) 223.8192 216.7549 T
+F1 F
+(object naming consistency and a hierarchy of development ) 223.8192 201.2724 T
+F1 F
+(objects and associated tools.  Developers can make changes to ) 223.8192 185.7899 T
+F1 F
+(development objects without effecting each other\325s work.  ) 223.8192 170.3073 T
+F1 F
+(Because the NSE allows developers to work concurrently on the ) 223.8192 154.8248 T
+F1 F
+(same object, they must eventually merge their changes.  Ordi-) 223.8192 139.3423 T
+F1 F
+(narily, conflicts arise when developers merge their changes ) 223.8192 123.8597 T
+F1 F
+(together into a single version of a program, but NSE detects all ) 223.8192 108.3772 T
+F1 F
+(program integration differences and automatically resolves these ) 223.8192 92.8947 T
+F1 F
+(problems or displays them for manual resolution.) 223.8192 77.4122 T
+1 g
+48.7475 431.1284 m
+163.162 x
+-251.2934 y
+-163.162 x
+eofill
+51.1294 427.5555 m
+128.6241 x
+-179.8355 y
+-128.6241 x
+eofill
+1 1 1 0 C
+F2 F
+(NSE is a comprehen-) 51.1294 416.8368 T
+F2 F
+(sive software devel-) 51.1294 400.1633 T
+F2 F
+(opment platform that ) 51.1294 383.4898 T
+F2 F
+(improves software ) 51.1294 366.8163 T
+F2 F
+(quality, development ) 51.1294 350.1429 T
+F2 F
+(productivity, and ) 51.1294 333.4694 T
+F2 F
+(programming perfor-) 51.1294 316.7959 T
+F2 F
+(mance) 51.1294 300.1224 T
+4 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Times-Italic Times-Bold 
+%%PageBoundingBox: 48 42 608 845 
+
+%%Page: 5 5 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+5 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 418.337 42.8742 T
+F1 F
+(4-5) 51.1294 42.8742 T
+F1 F
+(By facilitating parallel rather than serial methods of software ) 223.8192 846.7747 T
+F1 F
+(development, the NSE promotes network-based development.  ) 223.8192 831.2922 T
+F1 F
+(Using the network-based configuration and version control sys-) 223.8192 815.8097 T
+F1 F
+(tem, users easily control and manage complex distributed soft-) 223.8192 800.3271 T
+F1 F
+(ware projects.  From within the NSE, developers can use all ) 223.8192 784.8446 T
+F1 F
+(standard Sun software development tools, including the stan-) 223.8192 769.3621 T
+F1 F
+(dard Sun compilers, linkers, and debuggers, and all UNIX edi-) 223.8192 753.8796 T
+F1 F
+(tors and utilities.  With a consistent and standard mechanism ) 223.8192 738.397 T
+F1 F
+(for software tool integration, the NSE encourages users to ) 223.8192 722.9145 T
+F1 F
+(adopt emerging technologies as they become available. ) 223.8192 707.432 T
+F1 F
+(The NSE is a generic platform for the integration of computer-) 223.8192 687.1856 T
+F1 F
+(aided software engineering \(CASE\) tools.  A programmatic ) 223.8192 671.7031 T
+F1 F
+(interface to all NSE functions assures a consistent and stan-) 223.8192 656.2205 T
+F1 F
+(dard mechanism for software tool integration and allows users ) 223.8192 640.738 T
+F1 F
+(to configure tool sets into a single development environment.  ) 223.8192 625.2555 T
+F1 F
+(By using the standard NSE extension facilities, users can apply ) 223.8192 609.7729 T
+F1 F
+(the NSE to non-software development projects.) 223.8192 594.2904 T
+F1 F
+(Users can configure and extend the NSE open architecture to ) 223.8192 574.044 T
+F1 F
+(meet specific software development needs by using NSE capac-) 223.8192 558.5615 T
+F1 F
+(ity for defining new types.  Rather than limiting development ) 223.8192 543.079 T
+F1 F
+(objects to a predefined set, the NSE allows developers to ) 223.8192 527.5965 T
+F1 F
+(define unique application-specific objects.  Users cannot tell ) 223.8192 512.1139 T
+F1 F
+(which objects are built-in and which have been added. This fea-) 223.8192 496.6314 T
+F1 F
+(ture offers users a single view of development objects regard-) 223.8192 481.1489 T
+F1 F
+(less of their origins.  In addition to supporting extension via ) 223.8192 465.6663 T
+F1 F
+(add-in objects and tools, the NSE also provides a standard way ) 223.8192 450.1838 T
+F1 F
+(to link objects, or parts of objects, together.  Thus, new objects ) 223.8192 434.7013 T
+F1 F
+(can be integrated both with the NSE and with each other. ) 223.8192 419.2188 T
+F1 F
+(For increased accessibility, the NSE includes two user inter-) 223.8192 398.9724 T
+F1 F
+(faces. Powerful window- and mouse-based graphic interfaces ) 223.8192 383.4898 T
+F1 F
+(fully utilize the high-resolution, bit-mapped graphics available ) 223.8192 368.0073 T
+F1 F
+(on Sun systems and the alternate command line interface.) 223.8192 352.5248 T
+F1 F
+(For more information on NSE and its functions, the following ) 223.8192 332.2784 T
+F1 F
+(documents are recommended:) 223.8192 316.7959 T
+F1 F
+(\245 ) 228.583 295.3585 T
+/F2 /Times-Italic 14.2917 DF
+(Introduction to the NSE) 244.0655 295.3585 T
+F1 F
+(\245 ) 228.583 273.9212 T
+F2 F
+(Network Software Environment: Reference Manual) 244.0655 273.9212 T
+F1 F
+(\245 ) 228.583 252.4838 T
+F2 F
+(Network Software Environment: Installation and ) 244.0655 252.4838 T
+F2 F
+(Administration ) 244.0655 237.0013 T
+/F3 /Times-Bold 16.6737 DF
+(4.3) 51.1294 203.6543 T
+F3 F
+(SunTr) 222.6282 203.6543 T
+F3 F
+(ac Project Management System) 268.9686 203.6543 T
+F1 F
+(SunTrac blends sophisticated analysis with networked comput-) 223.8192 181.026 T
+F1 F
+(ing technology to put control into the hands of project man-) 223.8192 165.5435 T
+F1 F
+(agers.  By incorporating  Sun\325s bit-mapped graphics displays, ) 223.8192 150.0609 T
+F1 F
+(multitasking window system, and mouse- and menu-driven ) 223.8192 134.5784 T
+F1 F
+(user interface, SunTrac quickly responds to project changes and ) 223.8192 119.0959 T
+F1 F
+(communicates results to project participants.) 223.8192 103.6134 T
+1 g
+49.9384 177.4531 m
+166.7349 x
+-91.7042 y
+-166.7349 x
+eofill
+1 1 1 0 C
+F2 F
+(SunTrac  puts control ) 51.1294 146.4881 T
+F2 F
+(into the hands of ) 51.1294 129.8146 T
+F2 F
+(project managers) 51.1294 113.1411 T
+5 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Times-Italic Times-Bold 
+%%PageBoundingBox: 49 42 608 846 
+
+%%Page: 6 6 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+6 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 51.1294 42.8742 T
+F1 F
+(4-6) 589.445 42.8742 T
+F1 F
+(Modern management strategies produce dense, highly intercon-) 223.8192 846.7747 T
+F1 F
+(nected project networks with many near-critical paths.  ) 223.8192 831.2922 T
+F1 F
+(Although these strategies maximize resource use and aid just-) 223.8192 815.8097 T
+F1 F
+(in-time materials procurement, they are  vulnerable to disrup-) 223.8192 800.3271 T
+F1 F
+(tion by unforeseen delays. SunTrac\325s Risk Analysis feature pro-) 223.8192 784.8446 T
+F1 F
+(vides a way to plan for disruptions and recover from them.) 223.8192 769.3621 T
+F1 F
+(SunTrac is an easy-to-use risk analysis tool.  It analyzes the ) 223.8192 749.1157 T
+F1 F
+(interplay of all activities, calculates how their effects on each ) 223.8192 733.6332 T
+F1 F
+(other will affect cost, schedule, etc., then expresses the results ) 223.8192 718.1507 T
+F1 F
+(in probabilistic terms to accurately identify risk to the schedule.  ) 223.8192 702.6681 T
+F1 F
+(The manager can then run what-if analyses at different levels of ) 223.8192 687.1856 T
+F1 F
+(certainty to see additional cost and schedule effects.) 223.8192 671.7031 T
+F1 F
+(SunTrac  features:) 223.8192 651.4567 T
+F1 F
+(\245) 228.583 630.0193 T
+F1 F
+(Traditional Gantt, PERT, and Critical Path Method ) 244.0655 630.0193 T
+F1 F
+(diagramming and analysis in a ) 244.0655 614.5368 T
+F1 F
+(powerful graph-) 422.3007 614.5368 T
+F1 F
+(ic/interactive environment) 244.0655 599.0543 T
+F1 F
+(\245 ) 228.583 577.6169 T
+F1 F
+(Graphic display and presentation-quality output) 244.0655 577.6169 T
+F1 F
+(\245 ) 228.583 556.1796 T
+F1 F
+(A unique risk assessment algorithm) 244.0655 556.1796 T
+F1 F
+(\245) 228.583 534.7422 T
+F1 F
+(Automatic generation of cost-optimized overtime plans) 244.0655 534.7422 T
+F1 F
+(\245) 228.583 513.3049 T
+F1 F
+(Graphically interactive resource leveling) 244.0655 513.3049 T
+F1 F
+(\245 ) 228.583 491.8675 T
+F1 F
+(ASCII file structure) 244.0655 491.8675 T
+F1 F
+(\245) 228.583 470.4302 T
+F1 F
+(Hierarchical framework) 244.0655 470.4302 T
+F1 F
+(SunTrac benefits:) 228.583 445.42 T
+F1 F
+(\245 ) 228.583 423.9826 T
+F1 F
+(Delivers rapid what-if and realtime analysis capability) 244.0655 423.9826 T
+F1 F
+(\245 ) 228.583 402.5453 T
+F1 F
+(Provides instant communication of complex project ) 244.0655 402.5453 T
+F1 F
+(relationships) 244.0655 387.0627 T
+F1 F
+(\245 ) 228.583 365.6254 T
+F1 F
+(Assesses the probability of success at any management ) 244.0655 365.6254 T
+F1 F
+(level, at any time during ) 244.0655 350.1429 T
+F1 F
+(the project\325s lifecycle) 386.9626 350.1429 T
+F1 F
+(\245) 228.583 328.7055 T
+F1 F
+(Accelerates the schedule realistically) 244.0655 328.7055 T
+F1 F
+(\245) 228.583 307.2682 T
+F1 F
+(Pinpoints scheduling options and resource use by activity) 244.0655 307.2682 T
+F1 F
+(\245) 228.583 285.8308 T
+F1 F
+(Easily imports and exports data to other applications ) 244.0655 285.8308 T
+F1 F
+(or hardware) 244.0655 270.3483 T
+F1 F
+(\245) 228.583 248.9109 T
+F1 F
+(Encourages involvement by the entire staff and ) 244.0655 248.9109 T
+F1 F
+(leverages the power of the network) 244.0655 233.4284 T
+F1 F
+(Management quickly defines a project\325s goals and milestones, ) 223.8192 209.6091 T
+F1 F
+(then assigns principal areas of responsibility to subnetworks in ) 223.8192 194.1266 T
+F1 F
+(the top-level diagram.  Staff members then expand the subnet-) 223.8192 178.6441 T
+F1 F
+(works with bottom-up estimates of task duration and staffing ) 223.8192 163.1615 T
+F1 F
+(levels.  The expanded subnetworks form a hierarchy of plans for ) 223.8192 147.679 T
+F1 F
+(the project, any of which is instantly available over Sun\325s Net-) 223.8192 132.1965 T
+F1 F
+(work File System \(NFS\). The hierarchy offers a range of detail ) 223.8192 116.714 T
+F1 F
+(from individual tasks to summary top-level overviews.) 223.8192 101.2314 T
+6 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman 
+%%PageBoundingBox: 51 42 608 846 
+
+%%Page: 7 7 
+%%PageFonts: (atend)
+%%PageBoundingBox: (atend)
+7 BEGINPAGE
+1 1 1 0 C
+/F1 /Times-Roman 14.2917 DF
+(Sun Microsystems Porting Guide) 418.337 42.8742 T
+F1 F
+(4-7) 51.1294 42.8742 T
+F1 F
+(File formats are published in the ) 223.8192 846.7747 T
+/F2 /Times-Italic 14.2917 DF
+(SunTrac Reference Guide) 412.773 846.7747 T
+F1 F
+(.) 560.4153 846.7747 T
+F1 F
+(For additional information on SunTrac, please refer to the ) 223.8192 826.5284 T
+F1 F
+(following documents: ) 223.8192 811.0458 T
+F1 F
+(\245 ) 228.583 789.6085 T
+F2 F
+(SunTrac User\325s Guide) 244.0655 789.6085 T
+F1 F
+(\245 ) 228.583 768.1711 T
+F2 F
+(SunTrac Reference Guide) 244.0655 768.1711 T
+F1 F
+(\245 ) 228.583 746.7338 T
+F2 F
+(SunTrac Tutorial) 244.0655 746.7338 T
+F1 F
+(\245 ) 228.583 725.2964 T
+F2 F
+(SunTrac Installation Guide) 244.0655 725.2964 T
+7 ENDPAGE
+%%PageTrailer
+%%PageFonts: Times-Roman Times-Italic 
+%%PageBoundingBox: 51 42 608 846 
+%%Trailer
+end %PROLOGUE
+%%Pages: 7 
+%%BoundingBox: 48 42 608 846 
+%%DocumentFonts: Times-Roman Times-Bold Times-Italic Times-BoldItalic 
+%%EOF
