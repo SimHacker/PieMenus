@@ -8,7 +8,7 @@ notes around them: the archive, kept for study.
 | `NeWS/` | NeWS (1986 to 1992): pie menus, tab windows, PSIBER (every version, in `NeWS/PSIBER/`), the NeWS tape from the University of Maryland (`NeWS/news-tape/`), an installed NeWS 1.1, the NeWS-makers mailing list, Emacs interfaces, demos, notes. See `NeWS/README.md`. |
 | `X10/` | X10 pie menus. The 1988 experiment's uwm with pie menus is in `Misc/ftp-piemenus/`. |
 | `X11/` | piewm, tvtwm with pie menus (`X11/piewm/`). |
-| `SunView/` | SunView pie menus, Mark Weiser's in SDI. |
+| `SunView/` | SunView pie menus, Mark Weiser's in SDI: the 1988 version (`sdi.tgz`), and the 1987 comp.sources.games posting with its patch (`sdi-1987/`). |
 | `Emacs/` | Emacs and pie menus: GNU Emacs 18.57 with TNT (`Emacs/emacs-18.57-tnt/`), Don's Emacs Lisp and MLisp (`Emacs/site-archive/`), design notes. |
 | `TCLTk/`, `PyGTK/` | Tcl/Tk and GTK pie menus. |
 | `ActiveX/`, `OpenLaszlo/`, `Palm/`, `Unity3D/`, `HiFidelity/` | later pie menus: ActiveX, OpenLaszlo, Palm, Unity. |
