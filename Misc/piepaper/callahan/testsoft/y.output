@@ -1,0 +1,669 @@
+
+state 0
+	$accept : _datafile $end 
+
+	SUBJECT  shift 4
+	.  error
+
+	datafile  goto 1
+	header  goto 2
+	subjNumberLine  goto 3
+
+state 1
+	$accept :  datafile_$end 
+
+	$end  accept
+	.  error
+
+
+state 2
+	datafile :  header_body epilogue 
+
+	MENU  shift 7
+	.  error
+
+	body  goto 5
+	menuItem  goto 6
+
+state 3
+	header :  subjNumberLine_\n $$2 subjNameLine \n \n 
+
+	\n  shift 8
+	.  error
+
+
+state 4
+	subjNumberLine :  SUBJECT_NUMBER : NUM 
+
+	NUMBER  shift 9
+	.  error
+
+
+state 5
+	datafile :  header body_epilogue 
+	body :  body_menuItem \n 
+
+	MENU  shift 7
+	TEST  shift 12
+	.  error
+
+	epilogue  goto 10
+	menuItem  goto 11
+
+state 6
+	body :  menuItem_\n 
+
+	\n  shift 13
+	.  error
+
+
+state 7
+	menuItem :  MENU_$$8 menuType : \n chooseLine timeLines totalLine 
+	$$8 : _    (8)
+
+	.  reduce 8
+
+	$$8  goto 14
+
+state 8
+	header :  subjNumberLine \n_$$2 subjNameLine \n \n 
+	$$2 : _    (2)
+
+	.  reduce 2
+
+	$$2  goto 15
+
+state 9
+	subjNumberLine :  SUBJECT NUMBER_: NUM 
+
+	:  shift 16
+	.  error
+
+
+state 10
+	datafile :  header body epilogue_    (1)
+
+	.  reduce 1
+
+
+state 11
+	body :  body menuItem_\n 
+
+	\n  shift 17
+	.  error
+
+
+state 12
+	epilogue :  TEST_COMPLETED . \n 
+
+	COMPLETED  shift 18
+	.  error
+
+
+state 13
+	body :  menuItem \n_    (6)
+
+	.  reduce 6
+
+
+state 14
+	menuItem :  MENU $$8_menuType : \n chooseLine timeLines totalLine 
+
+	PP  shift 21
+	PL  shift 22
+	PO  shift 23
+	LP  shift 24
+	LL  shift 25
+	LO  shift 26
+	.  error
+
+	menuType  goto 19
+	cell  goto 20
+
+state 15
+	header :  subjNumberLine \n $$2_subjNameLine \n \n 
+
+	SUBJECT  shift 28
+	.  error
+
+	subjNameLine  goto 27
+
+state 16
+	subjNumberLine :  SUBJECT NUMBER :_NUM 
+
+	NUM  shift 29
+	.  error
+
+
+state 17
+	body :  body menuItem \n_    (7)
+
+	.  reduce 7
+
+
+state 18
+	epilogue :  TEST COMPLETED_. \n 
+
+	.  shift 30
+	.  error
+
+
+state 19
+	menuItem :  MENU $$8 menuType_: \n chooseLine timeLines totalLine 
+
+	:  shift 31
+	.  error
+
+
+state 20
+	menuType :  cell_    (10)
+
+	.  reduce 10
+
+
+state 21
+	cell :  PP_    (11)
+
+	.  reduce 11
+
+
+state 22
+	cell :  PL_    (12)
+
+	.  reduce 12
+
+
+state 23
+	cell :  PO_    (13)
+
+	.  reduce 13
+
+
+state 24
+	cell :  LP_    (14)
+
+	.  reduce 14
+
+
+state 25
+	cell :  LL_    (15)
+
+	.  reduce 15
+
+
+state 26
+	cell :  LO_    (16)
+
+	.  reduce 16
+
+
+state 27
+	header :  subjNumberLine \n $$2 subjNameLine_\n \n 
+
+	\n  shift 32
+	.  error
+
+
+state 28
+	subjNameLine :  SUBJECT_NAME : STR 
+
+	NAME  shift 33
+	.  error
+
+
+state 29
+	subjNumberLine :  SUBJECT NUMBER : NUM_    (4)
+
+	.  reduce 4
+
+
+state 30
+	epilogue :  TEST COMPLETED ._\n 
+
+	\n  shift 34
+	.  error
+
+
+state 31
+	menuItem :  MENU $$8 menuType :_\n chooseLine timeLines totalLine 
+
+	\n  shift 35
+	.  error
+
+
+state 32
+	header :  subjNumberLine \n $$2 subjNameLine \n_\n 
+
+	\n  shift 36
+	.  error
+
+
+state 33
+	subjNameLine :  SUBJECT NAME_: STR 
+
+	:  shift 37
+	.  error
+
+
+state 34
+	epilogue :  TEST COMPLETED . \n_    (34)
+
+	.  reduce 34
+
+
+state 35
+	menuItem :  MENU $$8 menuType : \n_chooseLine timeLines totalLine 
+
+	CHOOSE  shift 39
+	.  error
+
+	chooseLine  goto 38
+
+state 36
+	header :  subjNumberLine \n $$2 subjNameLine \n \n_    (3)
+
+	.  reduce 3
+
+
+state 37
+	subjNameLine :  SUBJECT NAME :_STR 
+
+	STR  shift 40
+	.  error
+
+
+state 38
+	menuItem :  MENU $$8 menuType : \n chooseLine_timeLines totalLine 
+
+	TIME  shift 43
+	.  error
+
+	timeLines  goto 41
+	timeLine  goto 42
+
+state 39
+	chooseLine :  CHOOSE_# NUM $$17 = qstrnum . \n 
+	chooseLine :  CHOOSE_NUM $$19 = qstrnum \n 
+
+	NUM  shift 45
+	#  shift 44
+	.  error
+
+
+state 40
+	subjNameLine :  SUBJECT NAME : STR_    (5)
+
+	.  reduce 5
+
+
+state 41
+	menuItem :  MENU $$8 menuType : \n chooseLine timeLines_totalLine 
+
+	TOTAL  shift 47
+	.  error
+
+	totalLine  goto 46
+
+state 42
+	timeLines :  timeLine_    (23)
+	timeLines :  timeLine_timeLines 
+
+	TIME  shift 43
+	.  reduce 23
+
+	timeLines  goto 48
+	timeLine  goto 42
+
+state 43
+	timeLine :  TIME_: REAL $$25 SEC SELECTED : specialString \n 
+
+	:  shift 49
+	.  error
+
+
+state 44
+	chooseLine :  CHOOSE #_NUM $$17 = qstrnum . \n 
+
+	NUM  shift 50
+	.  error
+
+
+state 45
+	chooseLine :  CHOOSE NUM_$$19 = qstrnum \n 
+	$$19 : _    (19)
+
+	.  reduce 19
+
+	$$19  goto 51
+
+state 46
+	menuItem :  MENU $$8 menuType : \n chooseLine timeLines totalLine_    (9)
+
+	.  reduce 9
+
+
+state 47
+	totalLine :  TOTAL_TIME : REAL $$32 SEC \n 
+
+	TIME  shift 52
+	.  error
+
+
+state 48
+	timeLines :  timeLine timeLines_    (24)
+
+	.  reduce 24
+
+
+state 49
+	timeLine :  TIME :_REAL $$25 SEC SELECTED : specialString \n 
+
+	REAL  shift 53
+	.  error
+
+
+state 50
+	chooseLine :  CHOOSE # NUM_$$17 = qstrnum . \n 
+	$$17 : _    (17)
+
+	.  reduce 17
+
+	$$17  goto 54
+
+state 51
+	chooseLine :  CHOOSE NUM $$19_= qstrnum \n 
+
+	=  shift 55
+	.  error
+
+
+state 52
+	totalLine :  TOTAL TIME_: REAL $$32 SEC \n 
+
+	:  shift 56
+	.  error
+
+
+state 53
+	timeLine :  TIME : REAL_$$25 SEC SELECTED : specialString \n 
+	$$25 : _    (25)
+
+	.  reduce 25
+
+	$$25  goto 57
+
+state 54
+	chooseLine :  CHOOSE # NUM $$17_= qstrnum . \n 
+
+	=  shift 58
+	.  error
+
+
+state 55
+	chooseLine :  CHOOSE NUM $$19 =_qstrnum \n 
+
+	\'  shift 60
+	.  error
+
+	qstrnum  goto 59
+
+state 56
+	totalLine :  TOTAL TIME :_REAL $$32 SEC \n 
+
+	REAL  shift 61
+	.  error
+
+
+state 57
+	timeLine :  TIME : REAL $$25_SEC SELECTED : specialString \n 
+
+	SEC  shift 62
+	.  error
+
+
+state 58
+	chooseLine :  CHOOSE # NUM $$17 =_qstrnum . \n 
+
+	\'  shift 60
+	.  error
+
+	qstrnum  goto 63
+
+state 59
+	chooseLine :  CHOOSE NUM $$19 = qstrnum_\n 
+
+	\n  shift 64
+	.  error
+
+
+state 60
+	qstrnum :  \'_STR \' 
+	qstrnum :  \'_NUM \' 
+
+	NUM  shift 66
+	STR  shift 65
+	.  error
+
+
+state 61
+	totalLine :  TOTAL TIME : REAL_$$32 SEC \n 
+	$$32 : _    (32)
+
+	.  reduce 32
+
+	$$32  goto 67
+
+state 62
+	timeLine :  TIME : REAL $$25 SEC_SELECTED : specialString \n 
+
+	SELECTED  shift 68
+	.  error
+
+
+state 63
+	chooseLine :  CHOOSE # NUM $$17 = qstrnum_. \n 
+
+	.  shift 69
+	.  error
+
+
+state 64
+	chooseLine :  CHOOSE NUM $$19 = qstrnum \n_    (20)
+
+	.  reduce 20
+
+
+state 65
+	qstrnum :  \' STR_\' 
+
+	\'  shift 70
+	.  error
+
+
+state 66
+	qstrnum :  \' NUM_\' 
+
+	\'  shift 71
+	.  error
+
+
+state 67
+	totalLine :  TOTAL TIME : REAL $$32_SEC \n 
+
+	SEC  shift 72
+	.  error
+
+
+state 68
+	timeLine :  TIME : REAL $$25 SEC SELECTED_: specialString \n 
+
+	:  shift 73
+	.  error
+
+
+state 69
+	chooseLine :  CHOOSE # NUM $$17 = qstrnum ._\n 
+
+	\n  shift 74
+	.  error
+
+
+state 70
+	qstrnum :  \' STR \'_    (21)
+
+	.  reduce 21
+
+
+state 71
+	qstrnum :  \' NUM \'_    (22)
+
+	.  reduce 22
+
+
+state 72
+	totalLine :  TOTAL TIME : REAL $$32 SEC_\n 
+
+	\n  shift 75
+	.  error
+
+
+state 73
+	timeLine :  TIME : REAL $$25 SEC SELECTED :_specialString \n 
+
+	NUM  shift 78
+	#  shift 77
+	[  shift 79
+	.  error
+
+	specialString  goto 76
+
+state 74
+	chooseLine :  CHOOSE # NUM $$17 = qstrnum . \n_    (18)
+
+	.  reduce 18
+
+
+state 75
+	totalLine :  TOTAL TIME : REAL $$32 SEC \n_    (33)
+
+	.  reduce 33
+
+
+state 76
+	timeLine :  TIME : REAL $$25 SEC SELECTED : specialString_\n 
+
+	\n  shift 80
+	.  error
+
+
+state 77
+	specialString :  #_NUM $$27 = qstrnum 
+
+	NUM  shift 81
+	.  error
+
+
+state 78
+	specialString :  NUM_$$29 = qstrnum 
+	$$29 : _    (29)
+
+	.  reduce 29
+
+	$$29  goto 82
+
+state 79
+	specialString :  [_NO CHOICE ] 
+
+	NO  shift 83
+	.  error
+
+
+state 80
+	timeLine :  TIME : REAL $$25 SEC SELECTED : specialString \n_    (26)
+
+	.  reduce 26
+
+
+state 81
+	specialString :  # NUM_$$27 = qstrnum 
+	$$27 : _    (27)
+
+	.  reduce 27
+
+	$$27  goto 84
+
+state 82
+	specialString :  NUM $$29_= qstrnum 
+
+	=  shift 85
+	.  error
+
+
+state 83
+	specialString :  [ NO_CHOICE ] 
+
+	CHOICE  shift 86
+	.  error
+
+
+state 84
+	specialString :  # NUM $$27_= qstrnum 
+
+	=  shift 87
+	.  error
+
+
+state 85
+	specialString :  NUM $$29 =_qstrnum 
+
+	\'  shift 60
+	.  error
+
+	qstrnum  goto 88
+
+state 86
+	specialString :  [ NO CHOICE_] 
+
+	]  shift 89
+	.  error
+
+
+state 87
+	specialString :  # NUM $$27 =_qstrnum 
+
+	\'  shift 60
+	.  error
+
+	qstrnum  goto 90
+
+state 88
+	specialString :  NUM $$29 = qstrnum_    (30)
+
+	.  reduce 30
+
+
+state 89
+	specialString :  [ NO CHOICE ]_    (31)
+
+	.  reduce 31
+
+
+state 90
+	specialString :  # NUM $$27 = qstrnum_    (28)
+
+	.  reduce 28
+
+
+32/300 terminals, 23/300 nonterminals
+35/600 grammar rules, 91/750 states
+0 shift/reduce, 0 reduce/reduce conflicts reported
+23/350 working sets used
+memory: states,etc. 359/24000, parser 28/12000
+17/600 distinct lookahead sets
+0 extra closures
+67 shift entries, 1 exceptions
+28 goto entries
+1 entries saved by goto default
+Optimizer space used: input 169/24000, output 245/12000
+245 table entries, 154 zero
+maximum spread: 278, maximum offset: 278

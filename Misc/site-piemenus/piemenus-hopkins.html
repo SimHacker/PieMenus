@@ -1,0 +1,262 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type"
+content="text/html; charset=iso-8859-1">
+<meta name="GENERATOR" content="Microsoft FrontPage Express 2.0">
+<title>Pie Menus</title>
+</head>
+
+<body>
+
+<h1><a href="http://www.catalog.com/hopkins/piemenus/index.html">Pie
+Menus</a> by <a href="http://www.catalog.com/hopkins">Don Hopkins</a></h1>
+
+<p>Here are some references to things I've written about pie
+menus: </p>
+
+<ul>
+    <li><a href="PieMenuVideo.html">Pie Menu Video</a>.<br>
+        Instructional demo of ActiveX pie menus, and demos of
+        many different pie menus developed over 12 years.</li>
+    <li><a href="ddj/piemenus.html">The Design and Implementation
+        of Pie Menus.</a><br>
+        By Don Hopkins. Dr. Dobb's Journal, Dec. 1991. Lead
+        article, user interface issue. </li>
+    <li><a href="../psiber/psiber.html">The Shape of PSIBER
+        Space: PostScript Interactive Bug Eradication Routines.</a><br>
+        By Don Hopkins. Proc. 1989 Usenix Graphics Conference,
+        Monterey California. </li>
+    <li><a href="callahan.ps">A Comparative Analysis of Pie Menu
+        Performance.</a><br>
+        By Jack Callahan, Don Hopkins, Mark Weiser, and Ben
+        Shneiderman. Proc. CHI'88 conference, Washington D.C. </li>
+    <li>Designing to Facilitate Browsing: a Look Back at the
+        HyperTIES Workstation Browser.<br>
+        By Ben Shneiderman, Catherine Plaisant, Rodrigo Botafogo,
+        Don Hopkins, and William Weiland. Hypermedia, V3 #2, 1991</li>
+    <li>Directional Selection is Easy as Pie Menus!<br>
+        By Don Hopkins. ;login: The Usenix Association
+        Newsletter, V12 #5, Sept. 1987</li>
+</ul>
+
+<p>I've implemented pie menus several times, for various window
+systems, projects, and products: </p>
+
+<ul>
+    <li>The first X10 pie menu proof of concept prototype,
+        written in C on a Sun 3/160. Convinced Professor Mark
+        Weiser that I should divert my time from system
+        administration to researching user interfaces. Convinced
+        Jack Callahan, who was taking Ben Shneiderman's human
+        factors class, to do a project comparing pie menus and
+        linear menus, which I helped him implement. </li>
+    <li>Pie menu extension to X10 uwm &quot;ultrix window
+        manager&quot;. There was no toolkit for X10 at the time,
+        so I extended the X10 &quot;uwm&quot; window manager to
+        implement pie menus as well as its normal pop up linear
+        menus. You could define your own trees of nested menus,
+        and bind them to window management commands, run
+        programs, etc. You could specify that any menu was linear
+        or pie, and it supported nested menus, mouse ahead,
+        display supression, and carefully addressed the screen
+        edge boundary condition and mouse warping problems (which
+        is tricky with an asynchronous protocol like X). </li>
+    <li><a href="../lang/forth.html">Forth</a> programmable pie
+        menu <a href="../unix-haters/x-windows/i39l.html">window
+        manager</a>. I integrated the pie-menuified
+        &quot;uwm&quot; into Mitch Bradley's Sun Forth, to
+        perform the experiment for Jack Callahan's SIGCHI paper.
+        The paper's available here: <a href="callahan.ps">callahan.ps</a>.
+    </li>
+    <li>I made my first multithreaded programmable pie menu
+        window manager, by breaking open the inner loop of the C
+        window manager, linking it into Mitch Bradley's great
+        68000 Sun Forth, and writing code in Forth that could
+        create and pop up menus, track the mouse, and call into
+        and delegate events to the uwm code. </li>
+    <li>We used it to administer, time, and record statistics for
+        the experiment we did, comparing pie menus and linear
+        menus. At one point, I wrote code that would let you
+        throw a window and it would bounce around the screen, by
+        starting a Forth thread that pushed it around. You could
+        have a whole bunch of windows boucing around the screen
+        and frantically repainting at once! I can't believe how
+        well it performed on a little Sun 3/160, compared to how
+        slow and bloated computers are today. </li>
+    <li>This multitasking <a href="../lang/forth.html">Forth</a>
+        programmable window manager forshadowed my work with <a
+        href="../lang/NeWS.html">NeWS</a>, a window manager
+        programmable in multithreaded PostScript, another stack
+        based language. Mike Gallaher and I went to visit Sun,
+        and I read the Red PostScript book on the plane. I met
+        the likes of Gilmore, Gosling, Rosenthal, Densmore, and
+        Bradley (who later hired me as a summer intern), and
+        finally saw and promptly crashed my first NeWS server
+        (then called SunDew). </li>
+    <li>PostScript code to print pie menus on an Apple
+        LaserWriter. After implementing ugly pie menus in X10, I
+        experimented with many different graphical styles, using
+        PostScript. But all I had was the Apple LaserWriter in
+        the terminal room. I wrote my own object oriented system
+        using nested dictionaries to represent nested two
+        dimensional pie menus, with multiple rings of graphical
+        items. This foreshadowed my work programming <a
+        href="../lang/NeWS.html">NeWS</a>, with Owen Densmore's
+        object oriented PostScript system. By the time I read
+        Owen's Usenet Graphics Conference paper, with its one
+        page listing of class.ps, I had already been working on
+        the same problem myself on the LaserWriter to print
+        nested graphics with inherited characteristics, so I was
+        quite excited to get NeWS and make interactive pie menus
+        on the screen instead of drawing them on paper. </li>
+    <li><a href="../lang/NeWS.html">NeWS</a> pie menus, written
+        in object oriented PostScript, with the Lite toolkit. I
+        designed, implemented, used, and re-implemented many
+        classes and subclasses of pie menus for NeWS 1.0, 1.1,
+        SGI's 4Sight, and Grasshopper's MacNeWS. I developed a
+        nice efficient pie menu based window manager, as well as
+        &quot;tab windows&quot;, windows with tabs sticking out
+        of them, that you could use to easily pop up pie menus
+        and move and organize the windows. I worked on UniPress
+        Emacs, rewriting the NeWS display driver, and integrating
+        pie menus and tab windows into it, including an automatic
+        menu compiler that translated &quot;hypertext&quot; Info
+        trees into corresponding trees of pie menus bound to
+        emacs commands. This was the first version of emacs to
+        support multiple windows, so the convenient tab windows
+        and pie menus helped a lot when you had lots of windows
+        opened. </li>
+    <li>I wrote a special subclass of pie menus for the SGI
+        4Sight version of NeWS, since 4Sight did not support
+        popup windows with &quot;SaveBehind&quot;, because it
+        couldn't read pixels back from the screen efficiently.
+        Instead, its own special SGI style NeWS menus popped up
+        in the hardware overlay plane! So I put the necessary
+        hooks into the core pie menu class, so I could write a
+        subclass for the SGI that popped them up in the overlay
+        plane. The only problem was with the rainbow color wheel
+        pie menu, because you could only have black, white, and
+        one other color in the overlay. So I made a special
+        instance variable just to override the overlay behavior,
+        which the color wheel menu set, so it could pop up in the
+        color framebuffer, but still know enough about the
+        overlay plane to punch a hole in the overlay so the other
+        menus did not appear to overlap it! </li>
+    <li>Pie menus and tab windows for the <a
+        href="../lang/NeWS.html">NeWS</a> Development Environment
+        (NDE 1.0), on OpenWindows 1.0. I wrote pie menus and tab
+        windows from scratch on top of an early version of this
+        big, new, complex, object oriented PostScript toolkit for
+        NeWS, written by Sun. It was actually possible to manage <a
+        href="../unix-haters/x-windows/disaster.html">X11</a>
+        windows with NeWS tab windows and pie menus, because the <a
+        href="../unix-haters/x-windows/i39l.html">X11 window
+        manager</a> was written in NeWS, and used the default NDE
+        window frame, which I could customize and override. NeWS
+        Development Environment (NDE 1.0) was eventually
+        completely rewritten and renamed &quot;The NeWS
+        Toolkit&quot;. </li>
+    <li>Pie menus and tab windows for The <a
+        href="../lang/NeWS.html">NeWS</a> Toolkit. When I
+        graduated, I went to work for Sun on TNT, The NeWS
+        Toolkit, for OpenWindows 2.0. TNT was loosely based on
+        NDE, also written in object oriented PostScript, but it
+        was twice the speed and half the size. Of course, I wrote
+        pie menus and tab windows from scratch again for TNT, and
+        continued to improve on the user interface, this time
+        adding spinning pop-up animation, and air-tight
+        synchronous mouse tracking (which is possible to do with
+        NeWS but not with <a
+        href="../unix-haters/x-windows/dangerous-virus.html">X11</a>).
+        The source code is available somewhere. [NOTE: make a
+        link here] </li>
+    <li>Talking pie menus in <a href="../simcity/index.html">SimCity</a>
+        for <a href="../hyperlook/index.html">HyperLook</a>. I
+        ported SimCity to <a href="../unix-haters/login.html">Unix</a>,
+        reimplementing the user interface using the HyperLook
+        environment on <a href="../lang/NeWS.html">NeWS</a>, a
+        product that I was concurrently developing at the Turing
+        Institute in Glasgow with <a
+        href="http://www.marimba.com/people/avh/">Arthur van Hoff</a>.
+        SimCity for HyperLook was a really fun project to work
+        on, but it's hard to describe in words, and you really
+        have to <a href="../simcity/hyperlook-demo.html">see it
+        to believe it</a>. I used the TNT pie menus for <a
+        href="../simcity/x11-demo.html">selecting city editing
+        tools</a>, a task that you do all the time when editing
+        the map. They spoke the name of the selected tool, so you
+        knew you had the right tool even if you flicked the mouse
+        so fast that the pie menu wasn't displayed. </li>
+    <li>The &quot;piewm&quot; <a
+        href="../unix-haters/x-windows/i39l.html">X11 window
+        manager</a> with pie menus. When I was a research
+        programmer at CMU, faced with using <a
+        href="../unix-haters/x-windows/disaster.html">X11</a>, I
+        realized that I needed pie menus to help me move my
+        windows around, so I went shopping around for a
+        reasonable window manager, and since there weren't any, I
+        choose the least unreasonable one at the time,
+        &quot;tvtwm&quot;, and hacked it up with an updated
+        version of the old X10 &quot;uwm&quot; pie menus, and
+        called it &quot;piewm&quot;. The source code is available
+        here: <a href="piewm.tar.Z">piewm.tar.Z</a>. </li>
+    <li>The TCL/Tk pie menu widget. I <a
+        href="../simcity/keynote.html">accidentally ported</a>
+        the HyperLook. version of <a href="../simcity/index.html">SimCity</a>
+        to <a href="../unix-haters/x-windows/disaster.html">X11</a>,
+        making it multi player in the process, using the TCL/Tk
+        toolkit, which was the only X11 toolkit that didn't suck.
+        I needed some fancy looking graphical pie menus, so I
+        made a TCL/Tk pie menu widget, whose window shape could
+        be shrink-wrapped around iconic labels. The source code
+        is available here: <a href="tkpie.tar.gz">tkpie.tar.gz</a>.
+        I recorded an <a href="../simcity/x11-demo.html">X11
+        SimCity demo</a>, showing pie menus in action. SimCity
+        for X11 won a &quot;best product of 1992&quot; award from
+        Unix World! </li>
+    <li>The <a href="../lang/scriptx/scriptx.html">ScriptX</a>
+        pie menu. I worked at Kaleida and wrote all kinds of
+        stuff in ScriptX, so of course one of those things was a
+        pie menu. I used it in a couple obscure places in the <a
+        href="../lang/scriptx/dream.html">DreamScape</a> demo. </li>
+    <li>ActiveX pie menu component. I wrote a pie menu OLE
+        component, now known as ActiveX. With Internet Explorer,
+        you can put it on a web page, and program it in
+        JavaScript or Visual Basic Script. Wheeee. It has a
+        property sheet that lets you type an indented outline of
+        menu items into a multi line text editor. It's much
+        simpler to configure a nested tree of menus this way than
+        trying to use some fancy tree editor with lots of buttons
+        and scroll bars and text fields. </li>
+</ul>
+
+<p>Other stuff I should mention some time: </p>
+
+<ul>
+    <li>The intense discussions and <a href="../hemp/index.html">bong
+        hits</a> with Mike Gallaher that inspired my research. </li>
+    <li>Mark Weiser's pie menu in his &quot;SDI&quot; game for
+        SunView. </li>
+    <li>The pie versus linear menu experiment and SIGCHI paper
+        that Jack Callahan, Ben Shneiderman and I wrote. </li>
+    <li>A description of the <a href="../lang/forth.html">Forth</a>
+        window manager that I developed to perform the
+        experiment. </li>
+    <li>The story of giving Steve Jobs a pie menu demo.
+        &quot;That sucks! That sucks! That sucks! Wow, that's
+        neat! That sucks!&quot; </li>
+    <li>My <a href="../psiber/psiber.html">pseudoscientific
+        psiber</a> pie menu performance at <a
+        href="../don/empowered.html">Empowered</a>, CHI '90. </li>
+    <li>The Momenta(ry) pen computer, with its patented 5-item
+        &quot;command compass&quot;. (Doh!) </li>
+    <li>Return to Zork has animated graphical drag and drop pie
+        menus. </li>
+    <li>Alias, the high end SGI 3D tool, has user definable
+        &quot;marking menus&quot;. </li>
+    <li>The Japanese version of Habitat had pie menus to trigger
+        actions of your avitar like wave, bow, jump, etc. </li>
+</ul>
+</body>
+</html>

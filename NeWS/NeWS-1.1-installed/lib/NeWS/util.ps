@@ -1,0 +1,506 @@
+%
+%		@(#)util.ps 9.5 88/01/19 Copyr 1985 Sun Micro
+%
+%  Simple utilities used by windows & input.
+%
+
+%  The smallest non-float value
+/minim	1 65536 div	def
+
+% null-types to avoid building billions of empty object-bodies!
+/NullProc	{} def
+/nullproc	{/NullProc load} def
+/nullstring	() def
+/nullarray	[] def
+/nulldict	1 dict def
+
+/setshade { %  grey or color  =>  -  (sets current color or grey)
+    dup type /colortype eq {setcolor} {setgray} ifelse
+} def
+
+/fillcanvas { %  grey  =>  -  (Fills current canvas w/ gray)
+    setshade clippath fill
+} def
+
+/strokecanvas { %  grey  =>  -  (Strokes current rectangular canvas w/ gray)
+    clippath setshade strokebbox
+%    setshade clippath pathbbox
+%    .5 .5 moveto 1 sub exch 1 sub exch rect
+%    stroke pop pop
+} def
+
+/strokebbox { %  -  =>  -  (Strokes current rectangular path)
+    pathbbox points2rect
+    4 2 roll
+    .5 add exch .5 add exch moveto 1 sub exch 1 sub exch rect
+    stroke
+} def
+
+/arrayop { %  A B proc   =>  C  (ci = ai bi proc)
+10 dict begin
+    /proc exch def /B exch def /A exch def	% store params
+    /C A length array def			% make result array
+    0 1 A length 1 sub {			% for: 0 1 (sizeA - 1)
+        A 1 index get B 2 index get proc	% i ai bi => i ci
+        C 3 1 roll put				% store ci in C
+    } for
+    C						% return C
+end
+} def
+
+/arrayinsert { % array index value  =>  - test: [/a /b /x /y] 2 0 arrayinsert
+10 dict begin
+    /val exch def /i exch 2 index length min def /a exch def
+    /a1 a 0 i getinterval def
+    /a2 a i a length i sub getinterval def
+    
+    [a1 aload pop /val load a2 aload pop]
+end
+} def
+
+/arraydelete { % array index  =>  - test: [/a /b /x /y] 2 arraydelete
+10 dict begin
+    /i exch 2 index length 1 sub min def /a exch def
+    /a1 a 0 i getinterval def
+    /a2 a i 1 add a length 1 index sub getinterval def
+    
+    [a1 aload pop a2 aload pop]
+end
+} def
+ 
+% show centered & right flush:
+/rshow { dup stringwidth exch neg exch rmoveto show } def
+/cshow { dup stringwidth exch 2 div neg exch rmoveto show } def
+
+/points2rect { %	x y x' y'  =>  x y w h
+    3 index 2 index min		% x y x' y' X
+    3 index 2 index min		% x y x' y' X Y
+    5 index 4 index sub abs	% x y x' y' X Y W
+    5 index 4 index sub abs	% x y x' y' X Y W H
+    8 -4 roll pop pop pop pop	% X Y W H
+} def
+
+/rect2points { %	x y w h    ->    x y x' y'
+    2 index add			% x y w (h+y)
+    exch 3 index add exch	% x y (w+x) (h+y)
+} def
+
+/rectsoverlap { % r1 r2 => bool (r1 & r2 = x y w h quadruples)
+    rect2points 4 array astore
+    5 1 roll rect2points 4 array astore exch
+    {2 index 1 le {max} {min} ifelse} arrayop
+    aload pop		% x y X Y (i.e. x0max y0max x1min y1min)
+    exch 4 1 roll	% X x y Y
+    lt 3 1 roll gt and	% x0max<x1min & y0max<y1min
+} def
+
+/modifyproc {	% /proc {head} {tail}  =>  {head proc tail}
+		% Note: any of proc, head, tail may be keywords.
+10 dict begin
+    /defbody {dup type /nametype eq {load} if def} def
+    /tail exch defbody
+    /head exch defbody
+    /proc exch defbody
+    [ /head load aload pop /proc load aload pop /tail load aload pop ] cvx
+end
+} def
+
+/cvis {1 string dup 0 4 -1 roll put} def	% int (char)  =>  str (one char)
+%/fontheight {/FontBBox get 3 get} def				% font => int
+%/fontascent {/FontBBox get dup 3 get exch 1 get add} def	% font => int
+%/fontdescent {/FontBBox get 1 get neg} def			% font => int
+/fontheight { begin FontBBox aload pop exch pop exch sub exch pop
+    FontMatrix 3 get mul end } ?def
+/fontascent { begin FontBBox 3 get FontMatrix 3 get mul end } ?def
+/fontdescent { begin FontBBox 1 get FontMatrix 3 get mul neg end } ?def
+/stringbbox {gsave 0 0 moveto false charpath pathbbox grestore}def % s=>x y w h
+
+%
+% Sprintf: replace %'s in format string with argument as a string.
+% Note the args can either be before or after the format string.
+% If they precede the format string, they are in reverse order:
+% argN .. arg0 formatstring   -or-  formatstring [arg0 .. argN]
+%
+/sprintf { % args fmtstr -or- fmttstr [args] => str
+    dup type /arraytype eq { % convert second form to first form
+	3 exch {			% fmtstr i+3 ai
+	    1 index 1 roll		% ai .. a1 fmtstr i+3 
+	    1 add
+	} forall
+	pop
+    } if				% aN .. ai fmtstr
+    () 250 string 3 -1 roll (%) {	% aN .. ai resultstr tempstr fmtstr (%)
+	search {			% aN .. ai result temp post (%) pre
+	    6 -1 roll			% aN .. result temp post (%) pre ai
+	    dup type /stringtype ne	% is ai a string?  If so, convert.
+	    	{4 index cvs} if	% aN .. result temp post (%) pre (ai)
+	    append			% aN .. result temp post (%) pre'
+	    5 -1 roll exch append	% aN .. temp post (%) result'
+	    4 1 roll			% aN .. result' temp post (%)
+	} {				% result temp fmt
+	    exch pop append exit
+	} ifelse
+    } loop
+} def
+%
+% Printing versions of sprintf.  Note: fprintf also flushes the file.
+%
+/printf {sprintf print} def % print sprintf on std out
+/fprintf { % file fmtstr argarray  .or. file args fmtstr  => -
+    sprintf 1 index exch writestring flushfile
+} def
+
+% dict building utility (needed by class.ps users): 
+%	/foo dictbegin
+%		/foo value def
+%		/bar value def
+%		...
+%	dictend def
+% or
+% /foo [/foo value /bar value ..] cvad def
+%/DictBEInitSize 200 def % BE => begin/end
+%/DictBEMulFudge 1.1 def
+%/DictBEAddFudge 0 def
+/dictbegin {200 dict begin} def % - => - (large, growable dict on dict stack)
+/dictend { % - => dict (pops the current dict and sizes it to it current length)
+        currentdict
+    end
+% Depending on growable dict facility:
+%    dup length DictBEMulFudge mul DictBEAddFudge add round dict copy
+} def
+/cvad { % array => dict (convert array to dict. array can be {} style!)
+    dictbegin
+        dup xcheck {exec} {aload length 2 div {def} repeat} ifelse
+    dictend
+} def
+
+% Debugging aids:
+% Print an execstack in a sensable form.
+% (Use "process /ExecutionStack get" to get the stack array itself)
+/printexecstack { % process/xstack => -
+%    /ExecutionStack get
+    dup type /processtype eq {/ExecutionStack get} if
+    dup length 2 div 1 sub -1 0 {
+        1 index exch printexeclevel
+    } for
+    pop
+} def
+/printexeclevel { % process/xstack level => -
+10 dict begin
+    /level exch def
+    /xstack exch dup type /processtype eq {/ExecutionStack get} if def
+    /p xstack level 2 mul get cvlit def
+    
+    p type /filetype eq {
+	(Level %\n    %\n) [level p] printf
+    } {
+        /ix xstack level 2 mul 1 add get def
+        /i ix def
+	(Level %\n) [level] printf
+	(  { ) print /x 4 def
+	p { /i i 1 sub def
+	    dup type /stringtype eq {litstring} if	% ai
+	    i 0 eq {(*)}{()} ifelse			% ai str
+	    (%% ) sprintf				% printstr
+	    /dx 1 index length def
+	    x dx add 75 ge {(\n    ) print /x 4 def} if
+	    print /x x dx add def
+	} forall
+	(} (*%,%)\n) [ix 1 sub p length] printf
+    } ifelse
+end
+} def
+%/printexeclevel { % xstack level => -
+%10 dict begin % for x & dx
+%    dup (Level %\n) printf
+%    2 mul 2 getinterval aload pop exch			% pos obj
+%
+%    dup type /filetype eq {
+%	(    %\n) printf pop
+%    } {
+%	(  { ) print /x 4 def
+%	1 exch {					% pos i ai
+%	    dup type /stringtype eq {litstring} if	% pos i ai
+%	    2 index 2 index eq {(*)}{()} ifelse		% pos i ai str
+%	    (%% ) sprintf				% pos i printstr
+%	    /dx 1 index length def
+%	    x dx add 75 ge {(\n    ) print /x 4 def} if
+%	    print /x x dx add def
+%	    1 add
+%	} forall
+%	pop pop
+%	(}\n) print
+%    } ifelse
+%end
+%} def
+
+% litstring replace escapes in strings with escaped escapes!
+% Thus (foo\n) products (\(foo\\n\)) which prints as (foo\n)
+% Mainly used with printf when you want the arg to print as
+% the string you typed to the interpreter.
+/litstring { % str => str'
+    [ 40 3 -1 roll {
+        dup {
+            8 9 10 12 13 {(\\ ) dup 1 (--------btn-fr) 4 index get put}
+            40 41 92 {(\\ ) 1 2 index put} % ( ) & \
+            true {
+                dup 32 lt 1 index 126 gt or {
+                    (\\000) dup			% i s s
+                    2 index dup 0 lt {256 add} if % BUG workaround
+                    8 4 string cvrs		% i s s os
+                    dup length 4 exch sub exch putinterval
+                } if
+            }
+        } case
+        dup type /stringtype eq {exch pop {} forall} if
+    } forall 41 ] cvas
+} def
+% test: /s (\b\t\n\f\r\(\\\)\200\300) def s litstring
+/cvas { % a  =>  str  (convert an array of (small) ints to a string)
+    dup length string 0 3 -1 roll { % str i ai
+        3 copy put pop 1 add
+    } forall
+    pop
+} def
+
+%
+% Mac-like bounding box graphics procs.  Very useful for edge-critical drawing.
+% The graphics prinitives are rects, ovals and round rects.
+% (A round rect has a quarter circle [radius r] at corners.)
+% The primitives are specified by their bounding box.
+% Each primitive as two flavors, path and frame:
+%    -foopath makes a path composed of a single foo, while
+%    -fooframe makes makes a path composed of two foo's, one inset
+%     from the other by "thickness".
+% This allows a "thick-line" style of frame to be drawn using eofill.
+% It also has a rather pleasing affect when stroked.
+%
+
+% The two insetting procs:
+/insetrect { % delta x y w h  =>  x' y' w' h' (return new rect inset by delta)
+    4 array astore exch			% [x y w h] delta
+    [exch dup dup 2 mul neg dup]	% [x y w h] [d d -2d -2d]
+    {add} arrayop aload pop
+} def
+/insetrrect { % delta r x y w h => r' x' y' w' h' (roundrect version of above.)
+    6 -2 roll 1 index sub 0 max exch 6 2 roll insetrect
+} def
+
+% The six path/frame procs:
+/rectpath { %	x y w h  =>  -  (make a rect path)
+    4 2 roll moveto rect
+} def
+/rectframe { % thickness x y w h => - (make a rect frame)
+    4 copy rectpath
+    insetrect rectpath
+} def
+/ovalpath { % x y w h  =>  -  (make a oval path)
+    matrix currentmatrix 5 1 roll
+    4 2 roll translate scale .5 .5 translate 0 0 .5 0 360 arc closepath
+    setmatrix
+} def
+/ovalframe { % thickness x y w h => - (make a oval frame)
+    4 copy ovalpath
+    insetrect ovalpath
+} def
+/rrectpath { %	r x y w h  =>  -  (make a round rect path)
+    matrix currentmatrix 6 1 roll	% m r x y w h
+    4 2 roll translate			% m r w h
+    10 dict begin
+	/h exch def /w exch def /r exch def
+	mark
+	    r 0 moveto
+	    w 0 w h r arcto w h 0 h r arcto
+	    0 h 0 0 r arcto 0 0 w 0 r arcto closepath
+	cleartomark
+    end
+    setmatrix
+} def
+/rrectframe { % thickness r x y w h => - (make round rect frame)
+    5 copy rrectpath
+    insetrrect rrectpath
+} def
+
+%
+% User interaction stuff; used to be in input.ps.
+%
+/dragframe? framebuffer /Color get def
+/fboverlay framebuffer createoverlay def
+/GA_constraint null def	% null=none, 0=x, 1=y
+/GA_value null def	% null=>use mouse, otherwise use value
+
+%  Why doesn't this use forkeventmgr?
+
+/getanimated {		%  proc  =>  [ x y ]
+    10 dict begin
+    /proc exch  def /y0 exch def /x0 exch def
+    currentcursorlocation /y exch def /x exch def
+    GA_constraint null ne GA_value null eq and {
+	/GA_value currentcursorlocation GA_constraint 1 eq {exch} if pop store
+    } if
+    .033333 blockinputqueue
+    {	createevent dup begin
+	  /Action [/UpTransition /DownTransition] def
+          /Exclusivity true def
+	end expressinterest
+	createevent dup /Name /MouseDragged put expressinterest
+	unblockinputqueue
+	{   
+	    GA_constraint 0 eq {/x GA_value def} if
+	    GA_constraint 1 eq {/y GA_value def} if
+	    erasepage x0 y0 moveto x y /proc load exec stroke
+	    awaitevent begin
+	      Action UpTransition eq { end exit } if
+	      /x XLocation store /y YLocation store
+	    end
+	} loop
+	erasepage
+	/GA_constraint null store
+	/GA_value null store
+	[x y] 
+    } fork
+    end
+} def
+/getrect { { x0 y lineto lineto x y0 lineto closepath } getanimated } def
+/getclick {	% -  =>  x y  (Pauses for a mouse click)
+    %framebuffer setcanvas
+    0 0 {moveto 40 -40 rect} getanimated waitprocess aload pop
+} def
+/getwholerect { { getclick 
+		  1 index 1 index
+		  getrect waitprocess aload pop 4 array astore
+		} fork
+	      } def
+
+/interactivemove {dragframe? dragcanvas} def % (currentcanvas) => -
+/dragcanvas { % dragframe? (currentcanvas) => - 
+20 dict begin
+    gsave
+    [1 0 0 1 0 0] setmatrix % initmatrix
+    /Canvas currentcanvas def
+    /dragframe? exch def
+    /absmovecanvas {
+        gsave Canvas setcanvas [1 0 0 1 0 0] setmatrix
+        yo add exch xo add exch movecanvas
+	grestore
+    } def
+    
+    currentcursorlocation /yo exch neg def /xo exch neg def
+    clippath pathbbox /height exch def /width exch def pop pop
+    
+    currentcanvas parentcanvas createoverlay setcanvas
+    0 0 dragframe? {{
+        moveto xo yo rmoveto
+        0 height rlineto width 0 rlineto 0 height neg rlineto
+        closepath
+    }} {{
+        absmovecanvas
+        newpath
+    }} ifelse getanimated waitprocess aload pop
+    dragframe? {absmovecanvas} {pop pop} ifelse
+    grestore
+end
+} def
+
+%
+%  Forks event mgr for these interests, which may be either an array or a
+%  dict. The interests MUST contain a callback procedure in their
+%  clientdata dict /CallBack entry.  (A procedure, eventmgrinterest, is
+%  provided to help build these interests).  If the interest is an executable
+%  object rather than a dictionary, it is executed, the asumption being that
+%  it will express an interest [like add_kbd_interests]
+%  
+%  We go to some extremes to not add a new dict to the dict stack.
+%  The caller may, of course, do this if so desired.  We avoid an extra
+%  dict because of the class.ps use of the event mgr.  A small dictionary
+%  is added to the operand stack for use as a place to store arguments.
+%
+%  Three standard procedures are called by forkeventmgr:
+%	EventMgrInit:	Called once just before interest is expressed.
+%	EventMgrFore:	Called before each callback.
+%	EventMgrAft:	Called after each callback.
+%  Over-ride these by redefining them in your name space.  They are
+%  initially no-ops.
+% 
+%  The operand stack is restructured to look like:
+%	|- EventMgrDict ..<user objects>.. currentevent
+%	
+%  Two other procedures are useful:
+%  CurrentEvent is a procedure returning the event being processed.
+%  EventMgrDict returns the event mgr's dict.  It contains two fields used
+%  by the eventmgr itself: InitCount & CurrentEvent.
+%
+/EventMgrInit {} def		% was: code to structure & strip stack.
+/EventMgrFore {} def		% was: /EventMgrFore {gsave} def
+/EventMgrAft {} def		% was: /EventMgrAft {grestore} def
+
+/EventMgrDict {count 1 sub index} def
+/CurrentEvent {EventMgrDict /CurrentEvent get} def
+
+/forkeventmgr { % interests => process (fork a process with these interests)
+    null blockinputqueue
+    {	20 dict count 1 roll	
+        EventMgrInit
+	mark exch {
+	    dup xcheck {exec} {expressinterest} ifelse
+	} forall cleartomark
+	unblockinputqueue
+        count EventMgrDict /InitCount 3 -1 roll put
+	{   awaitevent EventMgrDict /CurrentEvent 2 index put
+	    EventMgrFore
+	    dup /Interest get /ClientData get /CallBack get exec
+	    EventMgrAft
+	    count EventMgrDict /InitCount get sub {pop} repeat
+	} loop
+    } fork
+    pause			% Pause to let forked process run
+    exch pop			% pop the interests & return the process.
+} def
+/eventmgrinterest {	% eventname eventproc action canvas  =>  interest
+    createevent dup begin 5 1 roll		% event name p act can
+	/Canvas exch def
+	/Action exch def
+	/ClientData 10 dict dup /CallBack 5 -1 roll cvx put def
+	/Name exch def
+    end
+} def
+
+% ----------------------------------------------------------
+% Here is a simple client-side synchronizer utility: (cid=ClientID)
+% ----------------------------------------------------------
+%systemdict /currentcid known not {systemdict /currentcid 0 put} if
+systemdict /currentcid 0 put
+/uniquecid {currentcid 1 add /currentcid 1 index store} def
+/cidinterest { % id => interest
+    /CIDEvent {/ClientData get cvx exec} 3 -1 roll null eventmgrinterest
+} def
+/cidinterest1only { % id => interest
+    /CIDEvent {/ClientData get cvx exec exit} 3 -1 roll null eventmgrinterest
+} def
+/sendcidevent { % id proc => - (Send client-supplied proc to id eventmgr)
+    createevent begin
+	/Name		/CIDEvent def
+	/ClientData	exch def
+	/Action		exch def
+	currentdict
+    end sendevent
+} def
+% ----------------------------------------------------------
+
+%	Other random miscellany
+
+/sleep {	%  interval  =>   --
+    dup 0.0000167 le {			% ~ 100 usec
+	pop pause
+    } {
+	currenttime add
+	{   createevent dup 
+	    /Name 4 -1 roll put		% use the timeout for the name
+	    dup expressinterest		% leaves a copy on the stack
+	    createevent copy dup begin	% which gets copied into new one
+		/TimeStamp Name def
+		/Process currentprocess def
+	    end sendevent awaitevent exit
+	} fork waitprocess pop pop
+    } ifelse
+} def

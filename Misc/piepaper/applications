@@ -1,0 +1,40 @@
+
+Two layer window sizing menu. Inner layer is discrete common sizes,
+and outer layer is continuous sizing. 
+
+
+Stretch XY	Stretch Y	Fullscreen
+
+Stretch X	<Size?>		Size X
+
+Icon		Size Y		Size XY
+		
+
+
+From don@brillig.umd.edu Mon Jan 12 23:01:49 1987
+Date: Mon, 19 May 86 12:26:59 EDT
+From: Don Hopkins <don@brillig.umd.edu>
+To: mark@markssun.cs.umd.edu
+Cc: don@brillig.umd.edu
+Subject: theta-menus
+
+Other uses...
+
+	-Knob metaphore. Use anywhere you'd have a knob that you'd
+turn like a knob. Possibly you could have a knob. Move where you want
+it to point. 
+
+	-Inputting vectors. 
+
+A good first step would be to implement it under the X window system. 
+(3 more exams to go ...)
+
+	-Don
+
+From don@brillig.umd.edu Mon Jan 12 23:10:57 1987
+Date: Sat, 18 Oct 86 00:54:25 EDT
+From: Don Hopkins <don@brillig.umd.edu>
+To: don@brillig.umd.edu
+Subject: pie scroll bars
+
+the bigger the radius, the more you scroll.

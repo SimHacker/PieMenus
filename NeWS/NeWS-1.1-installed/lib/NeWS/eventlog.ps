@@ -1,0 +1,58 @@
+% @(#) eventlog.ps 9.2 88/01/19
+
+%   eventlog.ps:	see all events going by
+%	Copyright (C) 1987 Sun Microsystems, Inc.
+
+/UnloggedEvents 20 dict dup begin
+     /Damaged dup def
+     /CaretTimeOut dup def
+%    /EnterEvent dup def
+%    /ExitEvent dup def
+%    /ContinueBounce dup def
+    /MouseDragged dup def
+end def
+
+/eventlog_dict dictbegin
+
+/buf 40 string def
+/iflag (\(Interest\) ) def
+/qflag (\(Queued\) ) def
+/sp ( ) def
+/pspace { sp print } def
+/pfield { buf cvs print } def
+/pfldsp { buf cvs print sp print } def
+
+/p_event {	% event  =>  -
+    begin
+	(#) print Serial 65536 mul pfldsp TimeStamp pfldsp
+	([) print XLocation pfldsp YLocation pfield (] ) print
+	Name pfldsp Action pfldsp Canvas pfldsp Process pfldsp
+	([) print KeyState {pfldsp} forall (] ) print
+	IsInterest { iflag print } if
+	IsQueued { qflag print } if
+	ClientData ==
+    end
+} def
+
+/_probe null def
+
+dictend def	%  eventlog_dict
+
+/eventlog {	%  bool  =>  --
+    eventlog_dict begin
+	{   newprocessgroup
+	    _probe null ne { _probe killprocess } if
+	    /_probe {
+		createevent dup /Name /Logger put expressinterest
+		{   awaitevent UnloggedEvents 1 index /Name get known not {
+			p_event
+		    } { pop } ifelse
+		    
+		} loop
+	    } fork dup seteventlogger def
+	} {
+	    _probe null ne { _probe killprocess } if
+	    /_probe null store
+	} ifelse
+    end
+} def

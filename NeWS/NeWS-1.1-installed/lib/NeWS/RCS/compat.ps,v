@@ -1,0 +1,156 @@
+head     1.1;
+access   ;
+symbols  ;
+locks    ;
+comment  @@;
+
+
+1.1
+date     88.05.24.12.53.46;  author don;  state Exp;
+branches ;
+next     ;
+
+
+desc
+@NeWS 1.1 FCS
+@
+
+
+
+1.1
+log
+@Initial revision
+@
+text
+@%	@@(#)compat.ps 9.2 88/01/19
+%
+%	compat.ps: compatibility across the input cataclysm
+%		(ie. compatibility for pre-beta packages)
+
+% systemdict begin
+
+/DefaultMenuButton /RightMouseButton def
+/geteventname		{ /Name get } def
+/geteventaction		{ /Action get } def
+/geteventclientdata	{ /ClientData get } def
+/geteventtimestamp	{ /TimeStamp get } def
+/geteventcanvas		{ /Canvas get } def
+/geteventlocation	{ dup /XLocation get exch /YLocation get } def
+/seteventname		{ exch dup /Name 4 -1 roll put } def
+/seteventaction		{ exch dup /Action 4 -1 roll put } def
+/seteventclientdata	{ exch dup /ClientData 4 -1 roll put } def
+/seteventtimestamp	{ exch dup /TimeStamp 4 -1 roll put } def
+/seteventcanvas		{ exch dup /Canvas 4 -1 roll put } def
+/seteventlocation	{ 2 index /YLocation 2 index put pop
+			  1 index /XLocation 2 index put pop} def
+/createcanvas { gsave initmatrix 0 0 moveto rect newcanvas
+		dup reshapecanvas grestore } def
+/setcanvasshape { gsave initmatrix pathbbox pop pop translate
+		  reshapecanvas grestore } def
+
+/currentmouse		/currentcursorlocation load	def
+
+/bottomcanvas		{ /BottomCanvas get } def
+/canvasabove		{ /CanvasAbove get } def
+/canvasbelow		{ /CanvasBelow get } def
+/colorcanvas		{ currentcanvas /Color get } def
+/monochromecanvas	{ currentcanvas /Color get not } def
+/mapped			{ /Mapped get } def
+/mapcanvas		 { /Mapped true put } def
+/unmapcanvas		 { /Mapped false put } def
+/getcanvasopacity	{
+    /EventsConsumed get {
+	/AllEvents	{ /Opaque }
+	/MatchedEvents	{ /Partial }
+	/NoEvents	{ /Clear }
+    } case
+} def
+/setcanvasopacity {		%  event kwd  =>
+    {
+	/Opaque		{ /AllEvents }
+	/Partial	{ /MatchedEvents }
+	/Clear		{ /NoEvents }
+    } case
+    /EventsConsumed exch put
+} def
+/parentcanvas		{ /Parent get } def
+/makecanvasnonretained	{ /Retained false put } def
+/makecanvasretained	{ /Retained true put } def
+/retained		{ /Retained get } def
+/savebehindcanvas	{ /SaveBehind true put } def
+/topcanvas		{ /TopCanvas get } def
+/topchildcanvas		{ /TopChild get } def
+/makecanvasopaque	{ /Transparent false put } def
+/makecanvastransparent	{ /Transparent true put } def
+/transparent		{ /Transparent get } def
+
+
+% Class cataclysm:
+/makewindow { %  hook width height => window
+    framebuffer /new DefaultWindow send		% hook width height win
+    0 0 6 3 roll 3 -1 roll			% win 0 0 width height hook
+    /doit 6 index send				% win 0 0 width height
+    /reshape 5 index send			% win
+} def
+/makewindowfromuser { %  hook => window
+    framebuffer /new DefaultWindow send	exch	% win hook
+    /doit 2 index send				% win
+    /reshapefromuser 1 index send		% win
+    /map 1 index send				% win
+} def
+/showwindow { %  win x y => -  (Moves window/icon to x y)
+    /move 3 index send
+    /map exch send
+} def
+% Fake windowpackage
+/windowpackage 20 dict dup begin
+    /getclientcanvas {begin ClientCanvas end} def % may be a proc!
+    /getframecanvas {/FrameCanvas get} def
+    /geticoncanvas {/IconCanvas get} def
+    /iconic {/Iconic? get} def
+
+    /getfbrect {gsave fboverlay setcanvas getrect grestore} def
+    /getfbwholerect {gsave fboverlay setcanvas getwholerect grestore} def
+
+    /movewindow {/move 4 -1 roll send} def
+    /windowtotop {/totop exch send} def
+
+    /thiswindow { self } def
+    /paintwindow { /paint exch send } def
+end def
+/makemenu { %      keys actions => menu
+	    % -or- keys/actions (one array) => menu
+    /new DefaultMenu send
+} def
+/showmenu { %  menu => -  (Forks menu at mouse)
+    /popup exch send
+} def
+% Fake menupackage
+/menupackage 20 dict dup begin
+    /addmenuitem { % menu index key proc => -
+	/insertitem 5 -1 roll send
+    } def
+    
+    /deletemenuitem { % menu index => -
+	/deleteitem 3 -1 roll send
+    } def
+end def
+
+% Remove if nobody screams!
+%/pickframecolors {
+%    random dup .3 1 sethsbcolor
+%    textcolor contrastswithcurrent not { 1 setgray } if
+%    textcolor contrastswithcurrent not { 0 setgray } if
+%    /backgroundcolor currentcolor def
+%    dup .5 add dup .9 1 sethsbcolor
+%    backgroundcolor contrastswithcurrent not { 0 setgray } if
+%    /bordercolor currentcolor def
+%    .1 1 sethsbcolor
+%    bordercolor contrastswithcurrent { backgroundcolor setcolor } if
+%    textcolor contrastswithcurrent { 1 setgray } if
+%    /borderfillcolor currentcolor def
+%} def
+%/catstr {append} def
+
+% end
+@

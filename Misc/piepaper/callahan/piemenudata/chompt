@@ -1,0 +1,4 @@
+#! /bin/csh -f
+foreach name ($*)
+	cat $name | ~callahan/testsoft/cruncher -t
+end

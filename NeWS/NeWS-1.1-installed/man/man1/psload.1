@@ -1,0 +1,32 @@
+.\" @(#)psload.1 9.2 88/01/19
+.TH PSLOAD 1  "10 March 1987"
+.IX psload#(1) "" "\fIpsload\fP(1) \(em display load average under NeWS
+.SH NAME
+psload \- display load average under NeWS.
+.SH SYNOPSIS
+.B "psload"
+[
+.B -u
+.I update
+]
+[
+.B -h
+.I history
+]
+.SH DESCRIPTION
+.I Psload
+displays a graph in a NeWS window of the system load average.  The graph is
+updated every
+.I update
+minutes,
+and contains information spanning an interval of
+.I history
+minutes.
+.I Update
+defaults to 0.083 minutes (5 seconds) and
+.I history
+defaults to 10 minutes.
+
+.SH "SEE ALSO"
+.LP
+.I "NeWS Manual"

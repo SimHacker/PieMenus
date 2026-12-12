@@ -1,0 +1,61 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type"
+content="text/html; charset=iso-8859-1">
+<meta name="GENERATOR" content="Microsoft FrontPage Express 2.0">
+<title>ActiveX Pie Menus</title>
+</head>
+
+<body>
+
+<h1>ActiveX <a
+href="http://www.catalog.com/hopkins/piemenus/index.html">Pie
+Menus</a></h1>
+
+<h4>By <a href="http://www.catalog.com/hopkins/">Don Hopkins</a>
+(<a href="mailto:don@toad.com">don@toad.com</a>)</h4>
+
+<p>I've developed an ActiveX Pie Menu Control, so many people
+will be able to use pie menus in their own applications and on
+their web pages. It's designed to be robust and easy to use, and
+it's free and unpatented, so there are no legal problems with
+using pie menus however you want. </p>
+
+<ul>
+    <li><a
+        href="http://www.catalog.com/hopkins/piemenus/PieMenu.ocx">ActiveX
+        Pie Menu Control (PieMenu.ocx)</a><br>
+        This is the compiled binary ActiveX Pie Menu control for
+        Windows.</li>
+    <li><a
+        href="http://www.catalog.com/hopkins/piemenus/ActiveXPieMenuSource.zip">ActiveX
+        Pie Menu Source Code (ActiveXPieMenuSource.zip)</a><br>
+        This is the complete source code for ActiveX Pie Menus. </li>
+    <li><a href="PieMenuVideo.html">Pie Menu Video</a>:<br>
+        An instructional demo of ActiveX pie menus, as well as
+        demos of many different pie menus developed over 12
+        years.</li>
+    <li><a href="PieMenuDescription.html">A Description of Pie
+        Menus</a>: <br>
+        A brief illustrated introduction to pie menus, with an
+        overview of ActiveX pie menu features. </li>
+    <li><a href="PieMenuInstructions.html">Pie Menu Instructions</a>:
+        <br>
+        How to choose with pie menus. </li>
+    <li><a href="PieMenuDocumentation.html">ActiveX Pie Menu
+        Documentation</a>: <br>
+        Documentation for the ActiveX pie menu control:
+        integrating, programming, properties, methods, and
+        events. </li>
+    <li><a href="PieMenuDemo.html">Pie Menu Demos</a>: <br>
+        Examples of pie menus on a web page. </li>
+    <li><a href="PieMenuEditor.html">Pie Menu Editor</a>: <br>
+        Edit the properties of a pie menu on a web page. </li>
+    <li><a href="PieMenuJavaBean.html">Pie Menu Java Bean</a><br>
+        In case you're only interested in 100% Pure Java...</li>
+</ul>
+
+<p>&nbsp;</p>
+</body>
+</html>

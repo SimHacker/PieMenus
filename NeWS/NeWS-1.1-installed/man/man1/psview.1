@@ -1,0 +1,34 @@
+.\" @(#)psview.1 9.5 88/01/19
+.TH PSVIEW 1  "2 December 1987"
+.IX psview#(1) "" "\fIpsview\fP(1) \(em \*(Ps previewer"
+.SH NAME
+psview \- \*(Ps previewer for NeWS
+.SH SYNOPSIS
+.B psview
+.RI [ " \*(Ps-file " ]
+.SH DESCRIPTION
+\fIPsview\fP puts up a window and runs the user's \*(Ps code in it.
+\fIPsview\fP uses a portion of the window that has the proper aspect ratio
+for a standard letter-size page in portrait orientation.
+.LP
+If \fI\*(Ps-file\fP is specified, the \*(Ps code is taken from
+that file.
+If no argument is given, or if a `-' is given as the
+argument, \fIpsview\fP reads the \*(Px program from standard input.
+
+\fIPsview\fP lets you flip through the pages. Page boundaries are
+determined by locating the %%Page: comments. \fIPsview\fP provides
+a slider to move to any page, and a menu to go to the first, previous,
+next or last page. Clicking the left mouse button goes to the next
+page.
+.SH "SEE ALSO"
+psh(1), say(1), newsdemos(6)
+.LP
+.I "NeWS Manual"
+.LP
+.I "PostScript Language Reference Manual" ,
+Adobe Systems Inc., Addison-Wesley
+.SH TRADEMARK
+\*(Px is a registered trademark of Adobe Systems Inc.
+.SH BUGS
+Assumes a syntactically valid \*(Ps file.

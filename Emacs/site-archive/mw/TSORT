@@ -1,0 +1,10 @@
+acursor.o aprint.o aread.o auxcursor.o back.o bclear.o bclearline.o
+bcursor.o bdelchars.o bdelcols.o bdellines.o binschars.o binscols.o
+binslines.o box.o boxfind.o bprint.o bread.o bscroll.o btowcursor.o
+clear.o closeall.o close.o delchars.o delcols.o dellines.o filedump.o
+find.o frame.o border.o front.o getframe.o hide.o inschars.o
+inscols.o inslines.o label.o link.o move.o oncursor.o open.o read.o
+retro.o setframe.o size.o cover.o setbuf.o setmargins.o wcursor.o
+init.o suspend.o wexit.o cleanup.o print.o disp.o scroll.o clearline.o
+display.o TrmAmb.o TrmBitG.o TrmTEK4025.o TrmTERM.o TrmVT100.o
+bcopy.o globals.o

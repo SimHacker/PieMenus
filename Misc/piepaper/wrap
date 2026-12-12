@@ -1,0 +1,12 @@
+To: don
+Subject: menus
+--text follows this line--
+menu stack.
+submenus push. Commands to manipulate stack available in a menu with
+some button. Directory editor using menu stack. 
+
+If mouse goes off edge
+of screen, wrap it around and add screen size to offset added to
+mouse loc to calculate menu selection, so you can get infinite
+accuracy! Solved screen edge problem, too!
+

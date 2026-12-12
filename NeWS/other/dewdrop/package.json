@@ -1,0 +1,36 @@
+{
+  "name": "dewdrop",
+  "version": "1.0.0",
+  "description": "NeWS implementation.",
+  "main": "build/lib/index.js",
+  "directories": {
+    "example": "examples",
+    "test": "test"
+  },
+  "scripts": {
+    "build": "webpack",
+    "start": "webpack-dev-server",
+    "test": "webpack"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/osnr/dewdrop.git"
+  },
+  "author": "Omar Rizwan <omar.rizwan@gmail.com>",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/osnr/dewdrop/issues"
+  },
+  "homepage": "https://github.com/osnr/dewdrop#readme",
+  "devDependencies": {
+    "jq-console": "^2.13.2",
+    "jquery": "^3.1.1",
+    "mocha": "^3.0.2",
+    "mocha-loader": "^1.0.0",
+    "raw-loader": "^0.5.1",
+    "ts-loader": "^0.8.2",
+    "webpack": "^1.13.2",
+    "webpack-dev-server": "^1.16.1"
+  },
+  "dependencies": {}
+}

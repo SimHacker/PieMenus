@@ -1,0 +1,178 @@
+This is TeX, Version 1.5 for 4.3BSD UNIX (preloaded format=lplain 88.9.25)  23 APR 1989 00:42
+**empirical.tex
+(empirical.tex
+LaTeX Version 2.09 <26 Apr 1988>
+(/usr/local/lib/tex/macros/article.sty
+Document Style `article' <16 Mar 88>.
+(/usr/local/lib/tex/macros/art10.sty)
+\c@part=\count78
+\c@section=\count79
+\c@subsection=\count80
+\c@subsubsection=\count81
+\c@paragraph=\count82
+\c@subparagraph=\count83
+\c@figure=\count84
+\c@table=\count85
+)
+No file empirical.aux.
+LaTeX Warning: Citation `Schneiderman87' on page 1 undefined.
+[1
+
+]
+LaTeX Warning: Citation `Dray81' on page 2 undefined.
+LaTeX Warning: Citation `Card82' on page 2 undefined.
+LaTeX Warning: Citation `Perlman84' on page 2 undefined.
+LaTeX Warning: Citation `McDonald83' on page 2 undefined.
+LaTeX Warning: Reference `f:typical-linear' on page 2 undefined.
+
+Overfull \hbox (3.56735pt too wide) in paragraph at lines 115--120
+[]\tenrm These are im-por-tant ques-tions for the de-sign-ers of many
+
+\hbox(6.94444+1.94444)x234.87749, glue set - 1.0
+.\hbox(0.0+0.0)x0.0
+.\tenrm T
+.\tenrm h
+.\tenrm e
+.\tenrm s
+.etc.
+
+LaTeX Warning: Citation `Hopkins87' on page 2 undefined.
+LaTeX Warning: Citation `Gettys85' on page 2 undefined.
+LaTeX Warning: Citation `Gosling86' on page 2 undefined.
+LaTeX Warning: Reference `f:crude-pie' on page 2 undefined.
+[2]
+LaTeX Warning: Citation `Adobe85' on page 3 undefined.
+LaTeX Warning: Citation `Xerox84' on page 3 undefined.
+LaTeX Warning: Citation `Card83' on page 3 undefined.
+LaTeX Warning: Reference `f:activation-region' on page 3 undefined.
+[3]
+LaTeX Warning: Reference `t:task-groupings' on page 4 undefined.
+
+Overfull \hbox (2.8359pt too wide) in paragraph at lines 216--225
+[]\tenrm The ex-per-i-ment is a 2x3 ran-dom-ized block de-sign. Each
+
+\hbox(6.94444+1.94444)x234.87749, glue set - 1.0
+.\hbox(0.0+0.0)x0.0
+.\tenrm T
+.\tenrm h
+.\tenrm e
+.\glue 3.33333 plus 1.66666 minus 1.11111
+.etc.
+
+LaTeX Warning: Citation `Kirk68' on page 4 undefined.
+[4] [5]
+Overfull \hbox (6.28943pt too wide) in paragraph at lines 305--313
+[] []\tenrm Once se-lec-tion is made, the user re-leases the mouse
+
+\hbox(6.94444+1.94444)x209.87749, glue set - 1.0
+.\hbox(0.0+0.0)x0.0
+.\glue 0.0
+.\hbox(4.44444+0.0)x0.0
+..\glue 0.0
+..\glue -20.0
+..\glue -5.0
+..\hbox(4.44444+0.0)x20.0, glue set 20.0fil
+...\glue 0.0 plus 1.0fil minus 1.0fil
+...\hbox(4.44444+0.0)x0.0, glue set - 5.00002fil []
+..\glue 5.0
+.\penalty 0
+.\tenrm O
+.etc.
+
+[6]
+LaTeX Warning: Reference `t:seektimes' on page 7 undefined.
+LaTeX Warning: Reference `t:seekANOVA' on page 7 undefined.
+
+Overfull \hbox (3.87181pt too wide) in paragraph at lines 379--389
+[]\tenrm A re-peated mea-sures anal-y-sis of vari-ance was per-formed
+
+\hbox(6.94444+1.94444)x234.87749, glue set - 1.0
+.\hbox(0.0+0.0)x0.0
+.\tenrm A
+.\glue 3.33333 plus 1.66498 minus 1.11221
+.\tenrm r
+.\tenrm e
+.etc.
+
+LaTeX Warning: Citation `Card82' on page 7 undefined.
+LaTeX Warning: Citation `McDonald83' on page 7 undefined.
+[7]
+LaTeX Warning: Reference `f:seekMeansHist' on page 8 undefined.
+[8]
+LaTeX Warning: Reference `f:errorMeansHist' on page 9 undefined.
+LaTeX Warning: Citation `Card82' on page 9 undefined.
+LaTeX Warning: Reference `t:errorMeans' on page 9 undefined.
+LaTeX Warning: Reference `t:errorANOVA' on page 9 undefined.
+[9]
+Overfull \hbox (2.3061pt too wide) in paragraph at lines 516--526
+[]\tenrm One sub-ject com-plained of hav-ing a prob-lem with \tenit menu
+
+\hbox(6.94444+1.94444)x234.87749, glue set - 1.0
+.\hbox(0.0+0.0)x0.0
+.\tenrm O
+.\tenrm n
+.\tenrm e
+.\glue 3.33333 plus 1.66666 minus 1.11111
+.etc.
+
+
+Overfull \hbox (7.28961pt too wide) in paragraph at lines 536--544
+[]\tenrm First, this ex-per-i-ment only ad-dresses fixed length menus,
+
+\hbox(6.94444+1.94444)x234.87749, glue set - 1.0
+.\hbox(0.0+0.0)x0.0
+.\tenrm F
+.\tenrm i
+.\tenrm r
+.\tenrm s
+.etc.
+
+LaTeX Warning: Citation `Hopkins87' on page 10 undefined.
+LaTeX Warning: Reference `f:futurePies' on page 10 undefined.
+LaTeX Warning: Citation `Hopkins87' on page 10 undefined.
+[10]
+Underfull \hbox (badness 2903) in paragraph at lines 591--593
+[] []\tenrm Card, S.K., Moran, T.P., and Newell, A.
+
+\hbox(7.5+2.5)x214.32188, glue set 3.07721
+.\hbox(0.0+0.0)x0.0
+.\glue 0.0
+.\hbox(7.5+2.5)x0.0
+..\glue 0.0
+..\glue -15.5556
+..\glue -5.0
+..\hbox(7.5+2.5)x15.5556, glue set 5.00002fil
+...\glue 0.0 plus 1.0fil
+...\tenrm [
+...\tenrm 3
+...\tenrm ]
+..\glue 5.0
+.\penalty 0
+.\tenrm C
+.etc.
+
+[11]
+Underfull \hbox (badness 1616) in paragraph at lines 605--608
+[] []\tenrm Hopkins, D., Calla-han, J., and Weiser, M.
+
+\hbox(7.5+2.5)x214.32188, glue set 2.53008
+.\hbox(0.0+0.0)x0.0
+.\glue 0.0
+.\hbox(7.5+2.5)x0.0
+..\glue 0.0
+..\glue -15.5556
+..\glue -5.0
+..\hbox(7.5+2.5)x15.5556, glue set 5.00002fil
+...\glue 0.0 plus 1.0fil
+...\tenrm [
+...\tenrm 7
+...\tenrm ]
+..\glue 5.0
+.\penalty 0
+.\tenrm H
+.etc.
+
+[12] (empirical.aux)
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+Output written on empirical.dvi (12 pages, 36136 bytes).

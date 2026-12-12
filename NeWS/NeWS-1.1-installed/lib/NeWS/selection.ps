@@ -1,0 +1,244 @@
+%	@(#) selection.ps 9.4 88/02/17
+
+%   selections.ps:	machinery for handling selections in the  NeWS server
+
+%       Copyright (C) 1986 Sun Microsystems, Inc.
+%       J. Farrell      September 15, 1986
+
+systemdict begin
+/Selections		128 dict def	% the namespace
+
+/clearselection		null	 def
+/getselection		null	 def
+/setselection		null	 def
+/selectionrequest	null	 def
+/selectionresponse	null	 def
+end
+
+Selections begin		    % Package externals
+
+/selection_dicts	128 dict def	% holds the sdict for each rank
+
+%	Semi-official keywords:
+
+%	    Selection Ranks
+
+%		/PrimarySelection
+%		/SecondarySelection
+%		/ShelfSelection
+%		/LastGetSelection
+%		/SelectionBuffer0	% for Andrew-style ring-buffer
+%		/SelectionBuffer1
+%		/SelectionBuffer2
+%		/SelectionBuffer3
+%		/SelectionBuffer4
+%		/SelectionBuffer5
+%		/SelectionBuffer6
+%		/SelectionBuffer7
+%		/SelectionBuffer8
+%		/SelectionBuffer9
+
+%	    Event names
+
+%		/SetSelectionAt		% Please select at ...
+%		/ExtendSelectionTo
+%		/DeSelect		% You're no longer it. 
+%		/RestoreSelection	% You're it again; recover if you can
+%		/SelectionRequest	% Please do or tell me about ... 
+%		/SelectionResponse	% Re your request ...
+
+%	    Common Keys & Commands
+
+%		/ContentsAscii	
+%		/ContentsPostScript
+%		/DeleteContents	
+%		/ReplaceContents
+
+%		/SelectionObjsize
+%		/SelectionStartIndex
+%		/SelectionLastIndex
+
+%		/SelectionHolder
+%		/SelectionRequester
+%		/SelectionResponder
+%		/UnknownRequest		% I didn't understand that request
+
+
+%	External procedures
+
+/clearselection {		%	rank  =>  -
+    Selections begin
+	selection_dicts exch 2 copy known {
+	    get dup null ne {			% sdict
+		dup /Rank get			% sdict rank
+		dup send_deselect		% sdict rank
+		selection_dicts exch undef	% sdict
+		begin
+		    /Canvas null def
+		    /SelectionHolder null def
+		    /SelectionResponder null def
+		end
+	    } {
+		pop
+	    } ifelse
+	} {
+	    pop pop
+	} ifelse
+    end
+} store
+
+/getselection {			%	rank  =>  dict|null
+    Selections /selection_dicts get
+    exch 2 copy known {
+	get
+    } {
+	pop pop null
+    } ifelse
+} store
+
+/setselection {			%	sdict rank  =>  -
+    Selections begin
+	exch dup clearselection			% rdict rank
+	dup /SelectionResponder known not {
+	    dup /SelectionResponder null put
+	} if
+	dup /Canvas known not {
+	    dup /Canvas null put
+	} if
+	dup /SelectionHolder known not {
+	    dup /SelectionHolder currentprocess put
+	} if
+	dup /Rank 3 index put
+	dup /SelectionHolder get null ne {
+	    holders_dict 1 index			% rdict holders rdict
+	    /SelectionHolder get dup put		% rdict
+	} if
+	selection_dicts 3 1 roll put
+    end
+} store
+
+/selectionrequest {		%	rdict rank  =>  dict|null
+    Selections begin
+	2 copy /Rank exch put				% rdict rank
+	getselection dup null ne {			% rdict sdict
+	    dup /SelectionResponder get dup null ne {	% rdict sdict pr
+		exch /Canvas get send_request		% rdict
+	    } {						% rdict sdict null
+		pop 1 index {				% rdict sdict rk rv
+		    pop 2 copy known {			% rdict sdict rk
+			2 copy get			% rdict sdict rk sv
+			3 index 3 1 roll put		% rdict sdict
+		    } {					% rdict sdict k
+			2 index /UnknownRequest		% rdict sdict k rdict /u
+			3 -1 roll put			% rdict sdict
+		    } ifelse				% rdict sdict
+		} forall pop				% rdict
+	    } ifelse
+	} {						% rdict null
+	     exch pop		% no such selection
+	} ifelse
+    end
+} store
+
+/selectionresponse {		%	event  =>  -
+    begin
+	/Name /SelectionResponse def
+	/Process Action /SelectionRequester get def
+	/Canvas null def
+    currentdict end sendevent
+} store
+
+
+%	Package-internal routines
+
+/send_deselect {		% rank  =>  -
+    dup getselection dup null ne {			% rank sdict
+	begin Canvas SelectionHolder end		% rank cv pr
+	dup null ne {
+	    createevent begin
+		/Name /DeSelect def
+		/Process exch def
+		/Canvas exch def
+		/Action exch def
+		/TimeStamp lasteventtime def	% get it to the head of the q
+	    currentdict end sendevent			% 
+	} {
+	    pop pop pop
+	}ifelse
+    } {							% rank null
+	pop pop						% 
+    } ifelse
+} def
+
+/selection_timeout	.125	def		% 7.5 seconds
+
+/send_request {			% rdict process canvas  => rdict
+    {	createevent dup begin
+	    /Name [ /SelectionTimeout /SelectionResponse ] def
+	end expressinterest
+	createevent begin			% rdict proc can
+	    /Name /SelectionRequest def
+	    /Canvas exch def
+	    /Process exch def
+	    /Action exch def
+	    Action /SelectionRequester currentprocess put
+	    /TimeStamp lasteventtime def
+	currentdict end sendevent
+	createevent dup begin
+	    /Name /SelectionTimeout def
+	    /TimeStamp currenttime selection_timeout add def
+	    /Process currentprocess def
+	end dup sendevent		% copy on stack for recallevent below
+	awaitevent begin Name {
+	    /SelectionTimeout
+		{ pop null }		% won't recallevent; pop copy
+	    /SelectionResponse
+		{ recallevent Action }
+	} case end
+    } fork 4 1 roll pop pop pop waitprocess
+} def
+
+
+%	selection_reaper cleans up references to canvases
+
+/holders_dict 100 dict  def			%  process: sdict
+
+/debuggingReaper?	false def
+
+/reap_holders {		%	ev(ProcDied, proc)  =>  --
+    debuggingReaper? { (reaping\n) print } if
+    /Action get selection_dicts {		% proc rank sdict
+	dup /SelectionHolder get 3 index eq {
+	    debuggingReaper? { (\nreap %\n) [ 3 index ] printf } if
+	    dup /SelectionResponder get null eq {
+		dup /Canvas null put
+		/SelectionHolder null put
+		pop
+	    } {
+		pop clearselection
+	    } ifelse
+	} { pop pop } ifelse
+    } forall
+    holders_dict exch undef
+} def
+
+/reaper_interest createevent dup begin
+    /Name	1 dict dup begin
+	    /ProcessDied	/reap_holders cvx	def
+			end	def
+    /Action	holders_dict	def
+end def
+
+/SelectionReaper {
+    newprocessgroup
+    {	{   reaper_interest expressinterest
+	    {	awaitevent
+		debuggingReaper? { (reaped\n) print } if
+	    } loop
+	} stopped debuggingReaper? and {
+	    (\nselection_reaper errored.\n) print breakpoint
+	}if
+    } loop
+} fork def
+
+end	    % Selections

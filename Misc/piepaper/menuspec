@@ -1,0 +1,141 @@
+/myHelvetica
+  (Helvetica) /Helvetica
+  [10 12 14 18 24]
+  /new FontTrackThing send def
+/myHelvetica-Bold
+  (Bold) /Helvetica-Bold
+  [10 12 14 18 24]
+  /new FontTrackThing send def
+/myHelvetica-Oblique
+  (Oblique) /Helvetica-Oblique
+  [10 12 14 18 24]
+  /new FontTrackThing send def
+/myHelvetica-BoldOblique
+  (BoldOblique) /Helvetica-BoldOblique
+  [10 12 14 18 24]
+  /new FontTrackThing send def
+
+/funkyhelveticamenu
+  [ myHelvetica myHelvetica-Oblique myHelvetica-BoldOblique myHelvetica-Bold ]
+  [ { currentkey begin TrackFontName TrackFontSizes end 
+      MenuArg get
+      /setfontnamesize win send } ]
+  /new PieSliderMenu send def
+funkyhelveticamenu /LabelMinRadius 117 put
+funkyhelveticamenu /LabelRadiusPerKey 0 put
+
+/myTimes
+  (Times-Roman) /Times-Roman
+  [10 12 14 18 24]
+  /new FontTrackThing send def
+/myTimes-Bold
+  (Bold) /Times-Bold
+  [10 12 14 18 24]
+  /new FontTrackThing send def
+/myTimes-Italic
+  (Italic) /Times-Italic
+  [10 12 14 18 24]
+  /new FontTrackThing send def
+/myTimes-BoldItalic
+  (BoldItalic) /Times-BoldItalic
+  [10 12 14 18 24]
+  /new FontTrackThing send def
+
+/funkytimesmenu
+  [ myTimes myTimes-Italic myTimes-BoldItalic myTimes-Bold ]
+  [ { currentkey begin TrackFontName TrackFontSizes end 
+      MenuArg get
+      /setfontnamesize win send } ]
+  /new PieSliderMenu send def
+funkytimesmenu /LabelMinRadius 107 put
+funkytimesmenu /LabelRadiusPerKey 0 put
+
+/myCourier
+  (Courier) /Courier
+  [10 12 14 16 18 24]
+  /new FontTrackThing send def
+/myCourier-Bold
+  (Bold) /Courier-Bold
+  [10 12 14 16 18 24]
+  /new FontTrackThing send def
+/myCourier-Oblique
+  (Oblique) /Courier-Oblique
+  [10 12 14 16 18 24]
+  /new FontTrackThing send def
+/myCourier-BoldOblique
+  (BoldOblique) /Courier-BoldOblique
+  [10 12 14 16 18 24]
+  /new FontTrackThing send def
+
+/funkycouriermenu
+  [ myCourier myCourier-Oblique myCourier-BoldOblique myCourier-Bold ]
+  [ { currentkey begin TrackFontName TrackFontSizes end 
+      MenuArg get
+      /setfontnamesize win send } ]
+  /new PieSliderMenu send def
+funkycouriermenu /LabelMinRadius 142 put
+funkycouriermenu /ArgDivisions 6 put
+
+/funkyfontmenu
+  [ 
+    [(Helvetica) /Helvetica findfont 24 scalefont]
+    [(Courier) /Courier findfont 24 scalefont]
+    [[(Times-Roman) -3 0] /Times-Roman findfont 24 scalefont]
+    /eye
+  ]
+  [
+    funkyhelveticamenu
+    funkycouriermenu
+    funkytimesmenu
+    { /Icon 1 /setfontnamesize win send }
+  ]
+  /new NicePieMenu send def
+
+
+
+<.menu funkyfontmenu NicePieMenu
+  <<.font Helvetica 24>Helvetica>
+    <.menu funkyhelveticamenu
+      <.object myhelvetica FontTrackThing
+        <.new BoldOblique /Helvetica-BoldOblique [10 12 14 18 24]
+  [ myHelvetica myHelvetica-Oblique myHelvetica-BoldOblique myHelvetica-Bold ]
+  [ { currentkey begin TrackFontName TrackFontSizes end 
+      MenuArg get
+      /setfontnamesize win send } ]
+      
+  <<.font Courier 24>Courier>
+    <action>
+
+  <<.font Times-Roman 24>Times-Roman>
+    <action>
+  <.icon eye>
+    <.ps { /Icon 1 /setfontnamesize win send }>
+>
+
+----------
+
+data types:
+
+struct region {
+  marker start		; masker right after the <
+  marker end		; marker right before the >
+}
+
+If program state is represented by text in a buffer, then the undo
+facility can reverse computation.  Variables are stored in regions of
+a buffer, defined giving their initial values:
+
+<.var foo <Hello>>
+
+Foo is a variable whose value is the string <Hello>.  Puts into a
+dictionary the pair (<foo>, <Hello>), which are the actual substrings
+in the buffer.
+
+To change the value of variable foo:
+
+<.copy <Goodbye> foo>
+
+It would be more efficient to have lots of little buffers, rather that
+one big one.
+
+THE CURSOR IS THE PROGRAM COUNTER!!!!!!!

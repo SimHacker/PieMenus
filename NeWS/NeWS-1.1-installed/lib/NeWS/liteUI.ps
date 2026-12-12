@@ -1,0 +1,430 @@
+%       @(#) liteUI.ps 9.4 88/02/17
+%
+%  liteUI.ps:   SunView level of mouse & keyboard user interface
+%
+%       Copyright (C) 1986 Sun Microsystems, Inc.
+%       J. Farrell      Fri Dec 19 01:18:28 PST 1986
+%
+%	Now the SunView Selection & Function-key stuff
+
+systemdict /UI_private known not {
+    (NeWS/UI.ps) run
+} if
+
+systemdict begin		%  external definitions
+    /addkbdinterests		null	def
+    /revokekbdinterests		null	def
+    /addselectioninterests	null	def
+    /revokeselectioninterests	null	def
+    /addfocusinterest		null	def
+    /removefocusinterest	null	def
+end	%systemdict
+
+UserProfile begin
+    /ViewStop		/FunctionL1		userdefault
+    /ViewAgain		/FunctionL2		userdefault
+    /ViewProps		/FunctionL3		userdefault
+    /ViewUndo		/FunctionL4		userdefault
+    /ViewFront		/FunctionL5		userdefault
+    /ViewPut		/FunctionL6		userdefault
+    /ViewOpen		/FunctionL7		userdefault
+    /ViewGet		/FunctionL8		userdefault
+    /ViewFind		/FunctionL9		userdefault
+    /ViewDelete		/FunctionL10		userdefault
+
+    /ViewPoint		/LeftMouseButton	userdefault
+    /ViewFocus		/LeftMouseButton	userdefault
+    /ViewAdjust		/MiddleMouseButton	userdefault
+    /ViewRestore	/MiddleMouseButton	userdefault
+    /ViewMenu		/RightMouseButton	userdefault
+end	%  UserProfile
+
+
+UI_private begin
+
+    /pending_focus		null	def
+    
+    /select_dict		8 dict	def
+    
+    /select_make_or_adjust	null	def
+    
+    /View_handler_active	false	def
+    /View_functions_active	0	def
+    /View_active_function	null	def
+    /View_2ary_select_made	false	def
+    
+    /DefaultContentsFormat	/ContentsAscii	def
+
+
+/addkbdinterests {	%  can  =>  [ int1 int2 int3 ]
+    [	0 2 index addasciiinterest
+	0 3 index null /InsertValue makepriorinterest
+	4 -1 roll addfocusinterest
+    ] 
+} store
+
+/revokekbdinterests {	%  [ int1 int2 int3 ]  =>  -
+    removefocusinterest
+    aload pop revokeinterest revokeinterest revokeinterest
+} store
+
+
+/selection_event_names [
+    /SetSelectionAt
+    /ExtendSelectionTo
+    /ShelveSelection
+    /DeSelect
+    /InsertValue
+    /SelectionRequest
+] def
+
+/addselectioninterests {	%  can  =>  [ 2 interests ]
+    UI_private begin
+	[   1 index null selection_event_names makeinterest	% cv [ i1
+	    3 -1 roll add_mouse_events_interest			% [ i1 i2
+	]							% [ interests ]
+    end  %  UI_private
+} store
+
+/revokeselectioninterests {	%  [ interests ]
+    aload pop revokeinterest revokeinterest
+} store
+
+
+%	add & remove interest in the focus
+
+/addfocusinterest { 		%  canvas  =>  event
+    dup createevent dup begin
+	/Name	/AddFocusClient			def
+	/Action	[ currentprocess 5 -1 roll ]	def
+    end sendevent
+    null [ /AcceptFocus /DeSelect /RestoreFocus ] makeinterest
+} store
+
+/removefocusinterest { 	%  can  =>  -
+    createevent dup begin
+	/Name	/RemoveFocusClient	def
+	/Action	3 -1 roll		def
+    end sendevent
+} store
+
+
+%		Function-Key handlers
+%			these run in the global input handler
+%			they consume their event
+
+/View_handle_Stop {		%  event  =>  -
+    % HOLE	For now, this merely clears the function key state.
+    dup begin
+	Action /UpTransition eq {
+	    UI_private /View_functions_active 0 put
+	    all_functions_up
+	    reset_shift_state
+	    KeyState {
+		1 index createevent copy begin
+		    /Name exch def
+		    /Action /UpTransition def
+		currentdict end sendevent
+	    } forall
+	} if
+    end redistributeevent
+} def
+
+/View_handle_Again {
+    % HOLE	maybe should just pass the event through (redistributed,
+    %		not delivered to keyboard focus, since it might be a
+    %		scroll action, etc.  But would be nice to implement
+    %		Again-Get or Again-Find sometime
+} def
+
+
+/View_handle_Props {
+    % HOLE	this will stay unimplemented for a while
+} def
+
+
+/View_handle_Undo {
+    % HOLE	just redistribute?
+} def
+
+
+/View_handle_Front {		%  event  =>  -
+    dup begin
+	Action /DownTransition eq {
+	    /Name	/WindowFunction	def
+	    /Action	/FlipFront	def
+	} if
+    end redistributeevent
+} def
+
+
+/View_handle_Put {		%  event  =>  -
+    dup /Action get {				% e
+	/DownTransition {
+	     pop inc_functions_count
+	}
+	/UpTransition {
+	    dec_functions_count 0 eq {		% e
+		/PrimarySelection getselection
+		dup null ne {			% e s1d
+		    do_Put_function
+		} {
+		    pop pop
+		} ifelse
+		all_functions_up
+	    } {					% e 
+		pop
+	    } ifelse
+	}
+	/Default { pop }
+    } case
+} def
+	
+/do_Put_function {		%  event primary_sdict  =>  -
+    /SecondarySelection getselection			% e s1d s2d
+    dup null ne {					% e s1d s2d
+	exch pop
+	5 dict dup DefaultContentsFormat null put	% e s2d rdict
+	/PrimarySelection selectionrequest
+	dup null eq {		% no answer from primary selection
+	    pop pop pop
+	} { 						% e s2d rdict
+	    2 index begin
+		  /Name /InsertValue def
+		  /Action exch				% e s2d /Act rdict
+		    DefaultContentsFormat get def	% e s2d
+		  /Process
+		   1 index /SelectionHolder get def	% e s2d
+		  /Canvas exch /Canvas get def	% e
+	    end sendevent				%
+	} ifelse
+    } {		% no secondary selection		% e s1d null
+	pop View_2ary_select_made {
+	    pop pop			% cancelled
+	} {	% tell Primary holder to shelve it	% e s1d
+	    dup /SelectionResponder get null ne {	% e s1d
+		1 index begin
+		    /Name /ShelveSelection def
+		    /Action /PrimarySelection def
+		    /Process
+		     1 index /SelectionResponder get def % e s1d
+		    /Canvas exch /Canvas get def	% e
+		end sendevent
+	    } {		% buffer-model primary	% e s1d
+		dup length dict copy
+		/ShelfSelection setselection 
+	    } ifelse
+	} ifelse
+    } ifelse
+} def 
+
+
+/View_handle_Open {		%  event  =>  -
+    dup begin
+	Action /DownTransition eq {
+	    /Name	/WindowFunction	def
+	    /Action	/FlipIconic	def
+	} if
+    end redistributeevent
+} def
+
+
+/View_handle_Get {	% event  =>  -
+    dup /Action get {
+	/DownTransition {
+	     pop inc_functions_count
+	}
+	/UpTransition {
+	    dec_functions_count 0 eq {
+		Selections begin
+		    currentinputfocus dup dup 
+		    null ne exch /Redistribute ne and {	% e caret
+			do_Get_function
+		    } {					% e null
+			pop pop
+		    } ifelse
+		end % Selections
+	    } {
+		pop
+	    } ifelse
+	    all_functions_up
+	}
+	/Default { pop }
+    } case
+} def
+
+/do_Get_function {	%  event caret-arr  =>  -
+    /SecondarySelection getselection null ne {		% e caret
+	/SecondarySelection true			% e caret /2 t
+    } {							% e caret
+	View_2ary_select_made {
+	    false		%  cancelled		% e caret f
+	} {
+	    /ShelfSelection true			% e caret /3 t
+	} ifelse
+    } ifelse						% e caret [s-rnk] bool
+    %  is there a source?
+    {
+	5 dict dup DefaultContentsFormat null put	% e caret rnk req-dict
+	exch selectionrequest dup null ne {		% e caret ans-dict
+	    DefaultContentsFormat get /InsertValue	% e caret act nam
+	} {						% e caret null
+	    /Ignore					% e caret null nam
+	} ifelse					% e caret act nam
+	3 index begin
+	    /Name exch def				% e caret act
+	    /Action exch def				% e caret
+	    /Canvas 1 index 0 get def			% e caret
+	    /Process exch 1 get def			% e
+	end sendevent
+    } {				%	no source	% e caret
+	pop pop
+    } ifelse
+} def
+
+/View_handle_Find {
+    % HOLE
+} def
+
+
+/View_handle_Delete {
+    % HOLE
+} def
+
+/dec_functions_count {		%  -  =>  result
+    UI_private /View_functions_active View_functions_active 1 sub
+    dup 4 1 roll put
+} def
+
+/inc_functions_count {
+    UI_private /View_functions_active View_functions_active 1 add put
+} def
+
+/all_functions_up {		%  -  =>  -
+do_all_up_break
+    pending_focus null ne {
+	focus_interests pending_focus get	% ev
+	dup /Canvas get exch /ClientData get	% cv pr
+	2 copy setinputfocus			% cv pr
+	/RestoreFocus send_focus_notice
+	UI_private /pending_focus null put
+    } if
+    /SecondarySelection clearselection
+    /View_2ary_select_made false store
+} def
+/do_all_up_break {
+%     /all_up dbgbreak
+} def
+
+%	Mouse-selection handlers
+%		these run in the client
+%		they do NOT consume the event
+
+/add_mouse_events_interest {	%  Canvas  => Interest
+    UI_private begin
+	/DownTransition 8 dict dup begin
+	    UserProfile /ViewPoint get    /View_handle_point load	def
+	    UserProfile /ViewAdjust get   /View_handle_adjust load	def
+	end makeinterest
+    end
+} def
+
+/View_handle_point {	% ev =>
+%	leave an /Ignore event on the stack for client;
+%	and construct & send a /SetSelectionAt event
+%	(so it will match the selection interest)
+    UI_private begin
+	dup /Action get /DownTransition ne {
+	    /BadPointEvent dbgbreak
+	} if						% ev
+	dup /Name /Ignore put dup createevent copy
+	UI_private /select_make_or_adjust /SetSelectionAt put
+	set_select_dict
+	select_dict /Rank get clearselection
+	dup begin
+	    /Name /SetSelectionAt def
+	    /Action select_dict dup begin
+		/X	     XLocation	def 
+		/Y	     YLocation	def
+		/Preview false	def
+	      end		def
+	    note_select_end
+	end sendevent
+    end    %  UI_private
+} def
+
+/View_handle_adjust {	% ev =>
+%	same drill as for Point
+    UI_private begin
+    dup /Action get /DownTransition ne {
+	/BadAdjustEvent dbgbreak
+    } if
+    dup createevent copy dup /Name /Ignore put exch
+    UI_private /select_make_or_adjust /ExtendSelectionTo put
+    set_select_dict
+%	decide whether to clear an old selection
+    dup /Interest get begin
+	select_dict /Rank get getselection	% e sdict
+	dup dup null ne {			% e sdict sdict
+	    /SelectionHolder get Process ne	% e sdict bool
+	    exch /Canvas get Canvas ne or {	% e
+		select_dict /Rank get clearselection
+	    } if
+	} {
+	    pop pop
+	} ifelse
+    end	% the interest
+    dup begin	 % the event
+	/Name /ExtendSelectionTo def
+	/Action select_dict dup begin
+	    /X	     XLocation	def 
+	    /Y	     YLocation	def
+	    /Preview false	def
+	  end		def
+	note_select_end
+    end sendevent
+    end    %  UI_private
+} def
+
+
+/set_select_dict {
+    select_dict begin
+	/PendingDelete	false	def
+	/Preview	true	def
+	/Rank		View_functions_active 0 gt
+			    {/SecondarySelection}{/PrimarySelection} ifelse
+				def
+	/Size		1	def
+    end
+} def
+
+
+%	Placeholder for multi-clicking
+%	but watch out for refcnt leak on Canvas!
+
+/note_select_end {
+%    UI_private /select_last_coords
+%	[ Canvas XLocation YLocation TimeStamp ] put
+} def
+
+%	Initialization code
+
+/add_View_interest {	% procname Name  => 
+    keyfromchar exch cvx set_global_shifts_entry
+} def
+
+UserProfile begin
+    /View_handle_Stop	ViewStop	add_View_interest
+%    /View_handle_Again	ViewAgain	add_View_interest
+%    /View_handle_Props	ViewProps	add_View_interest
+%    /View_handle_Undo	ViewUndo	add_View_interest
+    /View_handle_Front	ViewFront	add_View_interest
+    /View_handle_Put	ViewPut		add_View_interest
+    /View_handle_Open	ViewOpen	add_View_interest
+    /View_handle_Get	ViewGet		add_View_interest
+%    /View_handle_Find	ViewFind	add_View_interest
+%    /View_handle_Delete	ViewDelete	add_View_interest
+end	 %   UserProfile
+
+
+end	%  UI_private

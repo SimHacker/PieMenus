@@ -1,0 +1,1955 @@
+NaviText SAM* Report
+
+Number of Guidelines:     63
+Report Date:              Sat Dec 13 22:19:50 1986
+
+Authorized User:          Prof. Ben Shneiderman         
+Authorized Site:          U. Maryland, College Park MD  
+
+Source:                   Smith, Sidney L., & Mosier, Jane. N.
+                          Guidelines for Designing User Interface Software
+                          MITRE Corporation, Bedford MA 01730
+Report:                   ESD-TR-86-278 MTR-10090
+
+Report Generation:        Northern Lights Software Corporation
+                          1407-7 Beacon Street, Brookline, MA 02146 USA
+                          (617) 566-8500
+
+*NaviText is a trademark of Northern Lights Software Corporation
+
+
+1 DATA ENTRY 
+  1.1    Position Designation 
+    1.1/12   *      Direct Pointing 
+    1.1/13   *      +  Large Pointing Area for Option Selection 
+  1.2    Direction Designation 
+    1.2/1    *      Analog Entry of Estimated Direction 
+2 DATA DISPLAY 
+  2.4    Graphics 
+    2.4/11   *      +  Normal Orientation for Labels 
+    2.4/12   *      Standard Symbols 
+    2.4/13   *      +  Pictorial Symbols 
+  2.7.4  Display Control - Suppression 
+    2.7.4/1  *      Temporary Suppression of Displayed Data 
+    2.7.4/2  *      +  Labeling Display Suppression 
+    2.7.4/3  *      +  Signaling Changes to Suppressed Data 
+    2.7.4/4  *      +  Resuming Display of Suppressed Data 
+  2.7.5  Display Control - Window Overlays 
+    2.7.5/1  *      Temporary Window Overlays 
+    2.7.5/2  *      Predefined Windows 
+    2.7.5/3  *      User-Specified Windows 
+    2.7.5/4  *      Consistent Window Control 
+    2.7.5/5  *      Easy Suppression of Window Overlays 
+    2.7.5/6  *      Labeling Windows 
+3 SEQUENCE CONTROL 
+  3.0    General 
+    3.0/1    *      Flexible Sequence Control 
+    3.0/2    *      Minimal User Actions 
+    3.0/3    *      Control Matched to User Skill 
+    3.0/4    *      User Initiative in Sequence Control 
+    3.0/5    *      Control by Explicit User Action 
+    3.0/7    *      Logical Transaction Sequences 
+    3.0/8    *      Distinctive Display of Control Information 
+    3.0/11   *      +  Congruent Names for Control Functions 
+  3.1.3  Dialogue Type - Menu Selection 
+    3.1.3/1  *      Menu Selection 
+    3.1.3/3  *      Single-Column List Format 
+    3.1.3/4  *      Menu Selection by Pointing 
+    3.1.3/5  *      +  Large Pointing Area for Option Selection 
+    3.1.3/6  *      +  Dual Activation for Pointing 
+    3.1.3/9  *      Feedback for Menu Selection 
+    3.1.3/11 *      Menu Options Worded as Commands 
+    3.1.3/21 *      Logical Ordering of Menu Options 
+    3.1.3/22 *      Logical Grouping of Menu Options 
+    3.1.3/23 *      +  Logical Ordering of Grouped Options 
+    3.1.3/25 *      Hierarchic Menus for Sequential Selection 
+    3.1.3/26 *      +  General Menu 
+    3.1.3/27 *      +  Minimal Steps in Sequential Menu Selection 
+    3.1.3/28 *      +  Easy Selection of Important Options 
+    3.1.3/33 *      +  Return to Higher-Level Menus 
+    3.1.3/35 *      By-Passing Menu Selection with Command Entry 
+    3.1.3/36 *      +  Stacking Menu Selections 
+  3.1.8  Dialogue Type - Graphic Interaction 
+    3.1.8/3  *      Iconic Menus 
+    3.1.8/4  *      +  Supplementary Verbal Labels 
+    3.1.8/5  *      Direct Manipulation 
+  3.2    Transaction Selection 
+    3.2/9    *      Task-Oriented Wording for Options 
+    3.2/13   *      Stacked Control Entries 
+    3.2/14   *      +  Consistent Order in Entry Stacking 
+  3.3    Interrupt 
+    3.3/3    *      CANCEL Option 
+    3.3/4    *      BACKUP Option 
+4 USER GUIDANCE 
+  4.0    General 
+    4.0/6    *      Consistent Display Format 
+    4.0/7    *      +  Consistent Format for User Guidance 
+    4.0/15   *      Consistent Wording 
+    4.0/16   *      +  Familiar Wording 
+    4.0/17   *      +  Task-Oriented Wording 
+    4.0/18   *      +  Wording Consistent with Control Entry 
+    4.0/19   *      +  Speaking Directly to Users 
+    4.0/20   *      +  Affirmative Statements 
+    4.0/21   *      +  Active Voice 
+    4.0/22   *      +  Temporal Sequence 
+    4.0/23   *      +  Consistent Grammatical Structure 
+  4.4    Job Aids 
+    4.4/2    *      General List of Control Options 
+    4.4/3    *      Logical Menu Structure 
+    4.4/4    *      Hierarchic Menus 
+
+
+1 DATA ENTRY 
+  1.1    Position Designation 
+    1.1/12   *      Direct Pointing 
+
+        When position designation is the sole or primary means of data entry, as
+        in selection among displayed alternatives, provide cursor placement by
+        direct pointing (e.g., with a touch display or lightpen) rather than
+        incremental stepping or slewing controls (e.g., keys, joystick, etc.).
+      Reference
+          MS 5.15.2.5.1
+        MS = MIL-STD-1472C, Revised.  (1983, 1 September).  Military Standard:
+        Human Engineering Design Criteria for Military System, Equipment and
+        Facilities.  Washington, DC: Department of Defense.
+          Albert 1982
+        Albert, A. E. (1982).  The effect of graphic input devices on
+        performance in a cursor positioning task.  In Proceedings of the Human
+        Factors Society 26th Annual Meeting (pp.  54-58).  Santa Monica, CA:
+        Human Factors Society.
+          Goodwin 1975
+        Goodwin, N. C. (1975).  Cursor positioning on an electronic display
+        using lightpen, lightgun, or keyboard for three basic tasks.  Human
+        Factors, 17, 289-295.
+          Shinar Stern Bubis Ingram 1985
+        Shinar, D., Stern, H. I., Bubis, G., and Ingram, D. (1985).  The
+        relative effectiveness of alternative strategies in menu driven computer
+        programs.  In Proceedings of the Human Factors Society 29th Annual
+        Meeting (pp.  645-649).  Santa Monica, CA: Human Factors Society.
+
+
+1 DATA ENTRY 
+  1.1    Position Designation 
+    1.1/13   *      +  Large Pointing Area for Option Selection 
+
+        In selection of displayed alternatives, design the acceptable area for
+        pointing (i.e., cursor placement) to be as large as consistently
+        possible, including at least the area of the displayed label plus a
+        half-character distance around the label.
+      Comment
+        The larger the effective target area, the easier the pointing action
+        will be, and the less risk of error in selecting the wrong label by
+        mistake.  Some researchers have recommended a target separation on the
+        display of no less than 6 mm.
+      Reference
+          BB 2.12
+        BB = Brown, C. M., Brown, D. B., Burkleo, H. V., Mangelsdorf, J. E.,
+        Olsen, R. A., and Perkins, R. D. (1983, June 15).  Human Factors
+        Engineering Standards for Information Processing Systems (LMSC-D877141).
+        Sunnyvale, CA: Lockheed Missiles and Space Company.
+          EG 2.3.13 6.1.3
+        EG = Engel, S. E., and Granda, R. E. (1975, December).  Guidelines for
+        Man/Display Interfaces (Technical Report TR 00.2720).  Poughkeepsie, NY:
+        IBM.
+          Whitfield Ball Bird 1983
+        Whitfield, D., Ball R. G., and Bird, J. M. (1983).  Some comparisons of
+        on-display and off-display touch input devices for interaction with
+        computer generated displays.  Ergonomics, 26, 1033-1053.
+      See also
+        3.1.3/5  *      +  Large Pointing Area for Option Selection 
+
+
+1 DATA ENTRY 
+  1.2    Direction Designation 
+    1.2/1    *      Analog Entry of Estimated Direction 
+
+        When direction designation is based on graphic representation, provide
+        some analog means of entry, such as vector rotation on the display
+        and/or a suitably designed rotary switch.
+      Example
+        A rotary switch might be used to indicate heading estimations for
+        displayed radar trails.
+      Exception
+        When approximate direction designation will suffice, for just eight
+        cardinal points, keyed entry can be used.
+      Comment
+        For matching the directional elements in a graphic display, an entry
+        device providing a visual analog will prove both faster and more
+        accurate.
+      Reference
+          Smith 1962a
+        Smith, S. L. (1962a).  Angular estimation.  Journal of Applied
+        Psychology, 46, 240-246.
+
+
+2 DATA DISPLAY 
+  2.4    Graphics 
+    2.4/11   *      +  Normal Orientation for Labels 
+
+        Display the annotation of graphic displays, including labels for the
+        axes of graphs, in a normal orientation for reading text.
+      Example
+        For users reading English, labels should be displayed horizontally, even
+        for the vertical axis of a graph.
+      Comment
+        A conventional text orientation of labels will permit faster, more
+        accurate reading.  With a printed graph, it may be possible to tilt the
+        page to read a disoriented label.  With an electronic display, a user
+        usually cannot tilt the display screen but instead must tilt his/her
+        head.
+      Comment
+        More specific recommendations for labeling different kinds of graphic
+        displays are provided elsewhere in this section.
+      Reference
+          Noyes 1980
+        Noyes, L. (1980).  The positioning of type on maps: The effect of
+        surrounding material on word recognition.  Human Factors, 22, 353-360.
+          Tufte 1983
+        Tufte, E. R. (1983).  The Visual Display of Quantitative Information.
+        Cheshire, CT: Graphics Press.
+
+
+2 DATA DISPLAY 
+  2.4    Graphics 
+    2.4/12   *      Standard Symbols 
+
+        Establish standard meanings for graphic symbols and use them
+        consistently within a system and among systems with the same users.
+      Example
+        As a negative example, if an aircraft symbol is used to denote an
+        aircraft on one display, that symbol should not be used to mark
+        airfields on another display.
+      Comment
+        If users may be unfamiliar with the graphic symbology used, consider
+        incorporating a legend to define displayed symbols.  Alternatively,
+        users might be allowed to request a supplementary display of symbol
+        definitions or to request the definition of a particular displayed
+        symbol by pointing at it.
+      Reference
+          Foley Van Dam 1982
+        Foley, J. D., and Van Dam, A. (1982).  Fundamentals of Interactive
+        Computer Graphics.  Reading, MA: Addison-Wesley.
+          Hopkin Taylor 1979
+        Hopkin, V. D., and Taylor, R. M. (1979).  Human Factors in the Design
+        and Evaluation of Aviation Displays (Report AGARD-AG-225).  Neuilly sur
+        Seine: NATO Advisory Group for Aerospace Research and Development.
+        (NTIS No.  AD A076 631)
+
+
+2 DATA DISPLAY 
+  2.4    Graphics 
+    2.4/13   *      +  Pictorial Symbols 
+
+        Design pictorial symbols (e.g., icons, pictograms) to look like the
+        objects or processes they represent, and test the resulting symbol set
+        with a representative group of users to ensure that the intended
+        meanings will be understood.
+      Comment
+        Some pictorial symbols have conventional meanings within a user
+        population, which must be followed to ensure their correct
+        interpretation.  Novel symbol design must always be tested.  It can
+        happen that a symbol whose meaning seems perfectly clear to its designer
+        may not be understood by system users.
+      Reference
+          Barnard Marcel 1984
+        Barnard, P., and Marcel, T. (1984).  Representation and understanding in
+        the use of symbols and pictograms.  In Easterby, R., and Zwaga, H.
+        (Eds.), Information Design (pp.  37-75).  Chichester: Wiley.
+          Smith Irby Kimball Verplank 1982
+        Smith, D. C., Irby, C., Kimball, R., and Verplank, B. (1982).  Designing
+        the Star user interface.  BYTE, 7(4), 242-282.
+      See also
+        3.1.8/3  *      Iconic Menus 
+
+
+2 DATA DISPLAY 
+  2.7.4  Display Control - Suppression 
+    2.7.4/1  *      Temporary Suppression of Displayed Data 
+
+        When standard data displays are used for special purposes, allow users
+        to temporarily suppress the display of data not needed for the current
+        task.
+      Comment
+        Data selections made originally for one purpose may not be appropriate
+        for another.  When task requirements shift rapidly, it may be more
+        efficient to suppress temporarily the display of unneeded data
+        categories, rather than to regenerate a display with different selection
+        criteria.
+      See also
+        2.0/1           Necessary Data Displayed 
+
+
+2 DATA DISPLAY 
+  2.7.4  Display Control - Suppression 
+    2.7.4/2  *      +  Labeling Display Suppression 
+
+        When data have been suppressed from a display, annotate the display with
+        some appropriate label to remind users that data have been suppressed.
+
+
+2 DATA DISPLAY 
+  2.7.4  Display Control - Suppression 
+    2.7.4/3  *      +  Signaling Changes to Suppressed Data 
+
+        When data have been suppressed from a display, warn users if some
+        significant (but not displayed) change is detected in the computer
+        processing of new data.
+
+
+2 DATA DISPLAY 
+  2.7.4  Display Control - Suppression 
+    2.7.4/4  *      +  Resuming Display of Suppressed Data 
+
+        When data have been suppressed from a display, provide users with some
+        means to quickly restore the display to its complete, originally
+        generated form.
+      Comment
+        If a function key is used to restore suppressed data, that key action
+        should have no other consequences.  For instance, if a user must press
+        RETURN to restore suppressed data, that key should only restore data and
+        should not also move a displayed cursor to some other position.
+      Comment
+        In some applications, it may be desirable to restore suppressed data
+        automatically, after expiration of a predetermined time-out, rather than
+        relying on a user to remember to do it.
+
+
+2 DATA DISPLAY 
+  2.7.5  Display Control - Window Overlays 
+    2.7.5/1  *      Temporary Window Overlays 
+
+        When it is necessary to add requested data or other features temporarily
+        to a current display, consider providing window overlays for that
+        purpose.
+      Example
+        On a map display, if a user requests detailed data about a particular
+        location, the computer might display an overlaid window with tabular or
+        textual description, which could later be removed by user action.
+      Comment
+        Here temporary window overlays should be distinguished from the more
+        stable "windows" consistently provided in display formatting, such as
+        the various defined display areas that might be dedicated to showing the
+        display title, a date-time group, user prompting, a composed control
+        entry, an error message, etc.
+      Comment
+        Window overlays can be used to show data of temporary or extraneous
+        interest.  By contrast, if a set of data must be viewed continuously or
+        in an integrated display with other data, then that data set should be
+        available as a selectable data category.
+      See also
+        2.7.1/5         Selectable Data Categories 
+        2.5    Format 
+
+
+2 DATA DISPLAY 
+  2.7.5  Display Control - Window Overlays 
+    2.7.5/2  *      Predefined Windows 
+
+        When the value of particular window overlays can be determined during
+        interface design, those overlays should be predefined and offered to
+        users under computer control.
+      Example
+        A menu of currently appropriate control options might be superimposed on
+        a current display by user selection of the displayed menu title.
+      Comment
+        The aim here is to allow a user to select window overlays that have
+        already been designed, rather than having to specify a desired window
+        from scratch.  User display control should be kept as simple as
+        possible, so that a user can spend time assimilating data instead of
+        manipulating the display of data.
+
+
+2 DATA DISPLAY 
+  2.7.5  Display Control - Window Overlays 
+    2.7.5/3  *      User-Specified Windows 
+
+        When the need to view several different kinds of data jointly cannot be
+        determined in advance, allow a user to specify and select separate data
+        windows that will share a single display frame.
+      Comment
+        Users may abuse such a capability for arbitrary window definition,
+        adding so many windows to a display that the resulting hodgepodge defies
+        interpretation.  A designer can do little to prevent that.  However, the
+        designer can try to ensure that the means for window creation and
+        control are made as efficient as possible.
+      Comment
+        Depending upon user needs (and system capability), data windows might
+        appear simultaneously as segments of a joint display, might be overlaid
+        in varying degrees so as to obscure one another, or might be displayed
+        sequentially at the user's option.  In the latter condition, multiple
+        display windows will differ little from multiple display pages, except
+        perhaps in speed of sequential access.
+      Comment
+        This recommendation assumes that it is mostly data overlays which a user
+        will want to create.  Other kinds of window overlays would usually be
+        offered under computer control, such as those providing error messages
+        and other forms of user guidance.  It is possible, however, that a user
+        might wish to define certain kinds of non-data windows, such as an
+        overlay of "favorite" menu options, or an overlaid guidance "memo"
+        composed for the user's own purposes.  Perhaps a user should be allowed
+        to create those kinds of window overlays as well.
+      See also
+        2.5/8           User-Defined Data Windows 
+
+
+2 DATA DISPLAY 
+  2.7.5  Display Control - Window Overlays 
+    2.7.5/4  *      Consistent Window Control 
+
+        Ensure that the means provided users to control window overlays operate
+        consistently from one display to another for each type of overlay.
+      Comment
+        Control of predefined windows may simply involve "opening" and "closing"
+        them, by selection of displayed option labels or function keys.  Control
+        of user-defined windows may require user specification of window
+        contents, window size and positioning on the display.  Such window
+        control must be learned by a user, and consistent design of control
+        logic will aid that learning.
+      Comment
+        Some advocates of window overlays predict that standard methods of
+        window control will become part of the basic support software for user
+        interface design.
+      Reference
+          Foley Van Dam 1982
+        Foley, J. D., and Van Dam, A. (1982).  Fundamentals of Interactive
+        Computer Graphics.  Reading, MA: Addison-Wesley.
+
+
+2 DATA DISPLAY 
+  2.7.5  Display Control - Window Overlays 
+    2.7.5/5  *      Easy Suppression of Window Overlays 
+
+        Provide an easy means for a user to suppress the display of window
+        overlays.
+      Example
+        A requested guidance overlay might be removed by user selection of a
+        RETURN function key; a menu overlay displayed under computer control
+        might disappear automatically following user selection of an option from
+        that menu.
+      See also
+        2.7.4  Display Control - Suppression 
+
+
+2 DATA DISPLAY 
+  2.7.5  Display Control - Window Overlays 
+    2.7.5/6  *      Labeling Windows 
+
+        When a user can select predefined window overlays, assign to each
+        overlay an identifying label.
+      Comment
+        Labeling window overlays may help users request and recognize them, in
+        the same way that display labeling can aid display selection.
+      See also
+        2.7.1/2         Display Identification Labels 
+
+
+3 SEQUENCE CONTROL 
+  3.0    General 
+    3.0/1    *      Flexible Sequence Control 
+
+        Provide flexible means of sequence control so that users can accomplish
+        necessary transactions involving data entry, display, and transmission,
+        or can obtain guidance as needed in connection with any transaction.
+      Example
+        In scanning a multipage display the user should be able to go forward or
+        back at will.  If user interface design permits only forward steps, so
+        that the user must cycle through an entire display series to reach a
+        previous page, that design is deficient.
+      Comment
+        Necessary transactions should be defined in task analysis prior to
+        software design.
+      Reference
+          PR 4.0
+        PR = Pew, R. W., and Rollins, A. M. (1975).  Dialog Specification
+        Procedures (Report 3129, revised).  Cambridge, MA: Bolt Beranek and
+        Newman.
+
+
+3 SEQUENCE CONTROL 
+  3.0    General 
+    3.0/2    *      Minimal User Actions 
+
+        Ensure that control actions are simple, particularly for real-time tasks
+        requiring fast user response; control logic should permit completion of
+        a transaction sequence with the minimum number of actions consistent
+        with user abilities.
+      Example
+        A user should be able to print a display by simple request, without
+        having to take a series of other actions first, such as calling for the
+        display to be filed, specifying a file name, then calling for a print of
+        that named file.
+      Example
+        For long, multipage displays, it should be possible to request a
+        particular page directly, without having to take repetitive NEXT PAGE or
+        PREV PAGE actions.
+      Exception
+        A destructive action will be less likely to be taken by mistake, if it
+        is designed to be different or distinctive, requiring extra user
+        actions.
+      Comment
+        Shortcuts via direct commands should allow experienced users to by-pass
+        intervening steps that may help beginners.  The computer should be
+        programmed to handle automatically any intervening processing that may
+        be required, informing the user what has been done if that becomes
+        necessary (as in the case of a detected error).
+      Reference
+          BB 2.4.1 4.5
+        BB = Brown, C. M., Brown, D. B., Burkleo, H. V., Mangelsdorf, J. E.,
+        Olsen, R. A., and Perkins, R. D. (1983, June 15).  Human Factors
+        Engineering Standards for Information Processing Systems (LMSC-D877141).
+        Sunnyvale, CA: Lockheed Missiles and Space Company.
+          MS 5.15.4.6.4
+        MS = MIL-STD-1472C, Revised.  (1983, 1 September).  Military Standard:
+        Human Engineering Design Criteria for Military System, Equipment and
+        Facilities.  Washington, DC: Department of Defense.
+      See also
+        4.0/24          Flexible User Guidance 
+
+
+3 SEQUENCE CONTROL 
+  3.0    General 
+    3.0/3    *      Control Matched to User Skill 
+
+        Ensure that the means of sequence control are compatible with user
+        skills, permitting simple step-by-step actions by beginners, but
+        permitting more complex command entry by experienced users.
+      Comment
+        Most systems will have users with varying levels of experience.  Any
+        particular user may become more expert with increasing experience, or
+        perhaps less expert after a long period of disuse.  Accommodating users
+        of varying expertise will usually require a mixture of different
+        dialogue types, with some means for smooth transition from one mode of
+        dialogue to another.  For instance, as a user comes to learn menu codes,
+        s/he might be allowed to enter those codes without necessarily
+        displaying a menu, i.e., those codes might also serve as commands.
+      Reference
+          BB 4.5
+        BB = Brown, C. M., Brown, D. B., Burkleo, H. V., Mangelsdorf, J. E.,
+        Olsen, R. A., and Perkins, R. D. (1983, June 15).  Human Factors
+        Engineering Standards for Information Processing Systems (LMSC-D877141).
+        Sunnyvale, CA: Lockheed Missiles and Space Company.
+          Badre 1984
+        Badre, A. N. (1984).  Designing transitionality into the user-computer
+        interface.  In Salvendy, G. (Ed.), Human-Computer Interaction (pp.
+        27-34).  Amsterdam: Elsevier Science Publishers.
+          Gilfoil 1982
+        Gilfoil, D. M. (1982).  Warming up to computers: A study of cognitive
+        and affective interaction over time.  In Proceedings of Conference on
+        Human Factors in Computer Systems (pp.  245-250).  Washington, DC:
+        Association for Computing Machinery.
+      See also
+        4.4/31          +  Flexible Training 
+        3.1    Dialogue Type 
+
+
+3 SEQUENCE CONTROL 
+  3.0    General 
+    3.0/4    *      User Initiative in Sequence Control 
+
+        Allow users to take initiative and control their interaction with the
+        computer; try to anticipate user requirements and provide appropriate
+        user control options and computer responses in all cases.
+      Comment
+        In most applications, a user should be able to interrupt or terminate
+        any transaction once it has been initiated (see Section 3.3).  Users
+        will sometimes change their minds and decide that an initiated
+        transaction is not what was wanted after all.
+      Comment
+        Software logic should be "bulletproofed" to anticipate every possible
+        action by a user, no matter how improbable, providing an appropriate
+        computer response for random (or even malicious) inputs as well as for
+        correct entries and likely errors.  In particular, a dialogue should
+        never reach a dead end with no further action available to the user.  If
+        a user makes an entry inappropriate to current processing logic, the
+        computer should simply display an advisory message that the input cannot
+        be recognized and indicate the available options as to what can be done
+        next.
+      Reference
+          BB 4.2.5.1
+        BB = Brown, C. M., Brown, D. B., Burkleo, H. V., Mangelsdorf, J. E.,
+        Olsen, R. A., and Perkins, R. D. (1983, June 15).  Human Factors
+        Engineering Standards for Information Processing Systems (LMSC-D877141).
+        Sunnyvale, CA: Lockheed Missiles and Space Company.
+          PR 2.2
+        PR = Pew, R. W., and Rollins, A. M. (1975).  Dialog Specification
+        Procedures (Report 3129, revised).  Cambridge, MA: Bolt Beranek and
+        Newman.
+      See also
+        4.4/5           Guidance for Sequence Control 
+
+
+3 SEQUENCE CONTROL 
+  3.0    General 
+    3.0/5    *      Control by Explicit User Action 
+
+        Allow users to control transaction sequencing by explicit action; defer
+        computer processing until an explicit user action has been taken.
+      Example
+        When a user is keying an extended data entry, the computer should not
+        interrupt the user to require immediate correction of any entry error,
+        but instead should wait for the user's ENTER action.
+      Example
+        When a user is composing a command to accomplish some transaction, the
+        computer should not interrupt the user by responding as soon as it
+        recognizes a partial entry, but instead should wait for the user's ENTER
+        action.
+      Exception
+        In automated process control applications, emergency conditions may take
+        precedence over current user transactions, and a computer-generated
+        warning might interrupt user actions.
+      Exception
+        In routine, repetitive data entry transactions, successful completion of
+        one entry may lead automatically to initiation of the next, as in keying
+        ZIP codes at an automated post office.
+      Comment
+        If the computer interrupts a user, it pre-empts the initiative in
+        sequence control, in effect forcing the user into an error correction
+        (or some other) sequence conceived by the interface designer, and not
+        necessarily a sequence that would be chosen by the user.
+      Comment
+        Some interface designers devise computer interruptions that they suppose
+        will help a user, as when they program a computer to complete a partial
+        command automatically as soon as it recognizes the user's intended
+        entry.  Many users, however, will find unexpected computer interruptions
+        more disconcerting than helpful, and may become confused at least
+        momentarily as to just what they had intended.
+      Comment
+        In general, computer detection of problems with current user entries can
+        be negotiated at the conclusion of a transaction, before it is
+        implemented.  Nondisruptive alarms or advisory messages can be displayed
+        to report computer monitoring of external events so that the user can
+        choose when to deal with them.
+      See also
+        1.0/9           Explicit ENTER Action 
+        1.1/4           Explicit Activation 
+        1.4/1           Combined Entry of Related Data 
+        4.0/2           Explicit User Actions 
+        6.0/9           Control by Explicit User Action 
+        6.3/5           Explicit User Actions 
+
+
+3 SEQUENCE CONTROL 
+  3.0    General 
+    3.0/7    *      Logical Transaction Sequences 
+
+        When designing a sequence of related transactions for some information
+        handling task, employ task analysis to ensure that those transactions
+        will constitute a logical unit or subtask from a user's viewpoint, and
+        to determine what control options users will need at any point.
+      Comment
+        A logical unit to the user is not necessarily the same as a logical unit
+        of the computer software that mediates the transaction sequence.  It
+        might be, for example, that a user should enter ten items of data in a
+        single transaction, because those data all come from one particular
+        paper form, even though the computer will use five of those items for
+        one purpose and five items for another in its subsequent internal
+        processing.
+      Reference
+          PR 5.1
+        PR = Pew, R. W., and Rollins, A. M. (1975).  Dialog Specification
+        Procedures (Report 3129, revised).  Cambridge, MA: Bolt Beranek and
+        Newman.
+          Stewart 1980
+        Stewart, T. (1980).  Communicating with dialogues.  Ergonomics, 23,
+        909-919.
+      See also
+        4.0/1           Standard Procedures 
+
+
+3 SEQUENCE CONTROL 
+  3.0    General 
+    3.0/8    *      Distinctive Display of Control Information 
+
+        Design all displays so that features relevant to sequence control are
+        distinctive in position and/or format.
+      Comment
+        Relevant features include displayed options, command entry areas,
+        prompts, advisory messages, and other displayed items (titles, time
+        signals, etc.) whose changes signal the results of control entries.
+      See also
+        2.5/2           Distinctive Display Elements 
+        4.0/6    *      Consistent Display Format 
+
+
+3 SEQUENCE CONTROL 
+  3.0    General 
+    3.0/11   *      +  Congruent Names for Control Functions 
+
+        When selecting names for sequence control functions, choose names that
+        are semantically congruent with natural usage, especially for paired
+        opposites.
+      Example
+        If one function name is UP, then DOWN (rather than LOWER, say) should
+        accomplish an opposite function; PULL should be reversed by PUSH;
+        FORWARD by BACKWARD; RIGHT by LEFT; IN by OUT; etc.
+      Comment
+        A user who learns one function name will assume that s/he can accomplish
+        an opposite function by using a semantically opposite name.  One
+        implication is that names for sequence control functions should not be
+        chosen independently.  Another implication is that understanding a
+        user's natural vocabulary is important for selecting good function
+        names.
+      Reference
+          Carroll 1982
+        Carroll, J. M. (1982).  Learning, using and designing filenames and
+        command paradigms.  Behaviour and Information Technology, 1, 327-346.
+
+
+3 SEQUENCE CONTROL 
+  3.1.3  Dialogue Type - Menu Selection 
+    3.1.3/1  *      Menu Selection 
+
+        Consider menu selection for tasks that involve choice among a
+        constrained set of alternative actions, that require little entry of
+        arbitrary data, where users may have little training, and where computer
+        response is relatively fast.
+      Example
+        Displayed menus are commonly used for function selection in text
+        processing, in graphic interaction, and a multitude of other
+        applications.
+      Comment
+        Lengthy menus are often formatted as separate displays.  Task-specific
+        menus, however, can sometimes be incorporated effectively along with
+        data displays, to provide a short list of appropriate control options.
+      Comment
+        Menu selection is, of course, a generally good means for control entry
+        by untrained users.  Menus can be used in conjunction with other
+        dialogue types, depending upon task requirements.  Sometimes a menu
+        selection might be clarified by a supplementary question-and-answer
+        dialogue.
+      Comment
+        If display output is slow, as on a printing terminal or on an electronic
+        display constrained by a low-bandwidth channel, it may be tiresome for a
+        user to wait for display of menu options, especially when selections
+        must be made from several sequentially displayed menus.  Under those
+        conditions, experienced users may wish to by-pass menu selections in
+        favor of direct command entry.
+      Reference
+          MS 5.15.4.2.1
+        MS = MIL-STD-1472C, Revised.  (1983, 1 September).  Military Standard:
+        Human Engineering Design Criteria for Military System, Equipment and
+        Facilities.  Washington, DC: Department of Defense.
+      Example Menu Display
+        These sample displays represent portions of a large menu of word
+        processing functions.  The good menu indicates the current position in a
+        hierarchic menu structure.  Different levels in the hierarchic structure
+        are indicated by indentation.  This menu offers (bolded) control actions
+        for the most frequently used branch ("document management"), along with
+        options to select other branches in the menu hierarchy.  Selection of
+        another branch would show a similar menu display, offering control
+        actions within the selected branch, but without offering the control
+        actions shown here for document management.
+
+        The bad menu shows an alternative design for the same functions.  The
+        bad menu lacks hierarchic structure, and does not distinguish between
+        control actions and options that merely select further menus.  The bad
+        menu would require several successive menu selections in order to take
+        frequent actions.
+      Good Sample Menu Display
+        |-------------------------------------------------------------|
+        | W : WORD PROCESSING MENU               GO= General Options  |
+        |                                                             |
+        |     D : DOCUMENT MANAGEMENT                                 |
+        |         C = Create                                          |
+        |             CF= Free format                                 |
+        |             CL= Letter                                      |
+        |             CM= Memo                                        |
+        |             CW= Wide format                                 |
+        |         E = Edit                                            |
+        |         P = Print                                           |
+        |         CO= COpy                                            |
+        |         RE= REname                                          |
+        |         DE= DElete                                          |
+        |         SP= SPelling check                                  |
+        |         I = Index                                           |
+        |                                                             |
+        |     T = Transferring documents                              |
+        |     L = List processing                                     |
+        |     S = Status information                                  |
+        |     U = User profile                                        |
+        |                                                             |
+        |                                                             |
+        | ENTER letter code to select action or another menu.         |
+        | <                                                           |
+        |-------------------------------------------------------------|
+      Bad Sample Menu Display
+        |-------------------------------------------------------------|
+        | C  =  Create a new document                                 |
+        |                                                             |
+        | CW =  Create a new wide document                            |
+        |                                                             |
+        | D  =  Delete a document                                     |
+        |                                                             |
+        | E  =  Edit an existing document                             |
+        |                                                             |
+        | F  =  Finished -- Exit                                      |
+        |                                                             |
+        | I  =  Index of documents                                    |
+        |                                                             |
+        | L  =  List Processing                                       |
+        |                                                             |
+        | M  =  More Menu selections                                  |
+        |                                                             |
+        | P  =  Print a document                                      |
+        |                                                             |
+        | S  =  Spelling Error Detection                              |
+        |                                                             |
+        |                                                             |
+        |                                                             |
+        | Type the letters followed by a RETURN                       |
+        | <                                                           |
+        |-------------------------------------------------------------|
+
+        This bad menu display violates in some degree several design guidelines
+        in this section:
+
+        3.1.3/21  Logical ordering of menu options
+        3.1.3/22  Logical grouping of menu options
+        3.1.3/23  Logical ordering of grouped options
+        3.1.3/24  Labeling grouped options
+        3.1.3/25  Hierarchic menus for sequential selection
+        3.1.3/27  Minimal steps in sequential menu selection
+        3.1.3/28  Easy selection of important options
+        3.1.3/30  Indicating current position in menu structure
+        3.1.3/31  Control options distinct from menu branching
+        3.1.3/34  Return to general menu
+
+
+3 SEQUENCE CONTROL 
+  3.1.3  Dialogue Type - Menu Selection 
+    3.1.3/3  *      Single-Column List Format 
+
+        When multiple menu options are displayed in a list, display each option
+        on a new line, i.e., format the list as a single column.
+      Exception
+        Displaying options in several columns may be considered where shortage
+        of display space dictates a compact format; if there are only a few
+        options, those might be displayed in a single row.
+      Exception
+        An interesting exception could be made for hierarchic menus, where a
+        high-level menu might be shown in the left column of a display,
+        accompanied by a lower-level menu in the right column whose options
+        change to reflect whatever selection is currently made from the
+        high-level menu.
+      Comment
+        A single-column list format will aid scanning and assimilation of
+        available options, especially for novice users.
+      Reference
+          MS 5.15.4.2.7
+        MS = MIL-STD-1472C, Revised.  (1983, 1 September).  Military Standard:
+        Human Engineering Design Criteria for Military System, Equipment and
+        Facilities.  Washington, DC: Department of Defense.
+      See also
+        2.1/20          +  Single-Column List Format 
+
+
+3 SEQUENCE CONTROL 
+  3.1.3  Dialogue Type - Menu Selection 
+    3.1.3/4  *      Menu Selection by Pointing 
+
+        When menu selection is the primary means of sequence control, and
+        especially if choices must be made from extensive lists of displayed
+        control options, permit option selection by direct pointing (e.g., by
+        touch display, lightpen, etc.).
+      Exception
+        If a capability for direct pointing is not provided (e.g., if pointing
+        involves separate manipulation of a mouse, or cursor positioning by key
+        action), then for long menus it may prove faster to permit menu
+        selection by keying associated option codes.
+      Comment
+        Pointing directly at a displayed option guarantees good display-control
+        compatibility.  Users do not have to note associated option codes and
+        enter them by key actions.
+      Reference
+          MS 5.15.2.5.1 5.15.4.2.2
+        MS = MIL-STD-1472C, Revised.  (1983, 1 September).  Military Standard:
+        Human Engineering Design Criteria for Military System, Equipment and
+        Facilities.  Washington, DC: Department of Defense.
+          Shinar Stern Bubis Ingram 1985
+        Shinar, D., Stern, H. I., Bubis, G., and Ingram, D. (1985).  The
+        relative effectiveness of alternative strategies in menu driven computer
+        programs.  In Proceedings of the Human Factors Society 29th Annual
+        Meeting (pp.  645-649).  Santa Monica, CA: Human Factors Society.
+          Thompson 1971
+        Thompson, D. A. (1971).  Interface design for an interactive information
+        retrieval system: A literature survey and a research system description.
+        Journal of the American Society for Information Science, 22, 361-373.
+      See also
+        1.1/12   *      Direct Pointing 
+
+
+3 SEQUENCE CONTROL 
+  3.1.3  Dialogue Type - Menu Selection 
+    3.1.3/5  *      +  Large Pointing Area for Option Selection 
+
+        If menu selection is accomplished by pointing, as on touch displays,
+        design the acceptable area for pointing to be as large as consistently
+        possible, including at least the area of the displayed option label plus
+        a half-character distance around that label.
+      Comment
+        The larger the effective target area, the easier the pointing action
+        will be, and the less risk of error in selecting a wrong option by
+        mistake.
+      Reference
+          BB 2.12
+        BB = Brown, C. M., Brown, D. B., Burkleo, H. V., Mangelsdorf, J. E.,
+        Olsen, R. A., and Perkins, R. D. (1983, June 15).  Human Factors
+        Engineering Standards for Information Processing Systems (LMSC-D877141).
+        Sunnyvale, CA: Lockheed Missiles and Space Company.
+          EG 2.3.13 6.1.3
+        EG = Engel, S. E., and Granda, R. E. (1975, December).  Guidelines for
+        Man/Display Interfaces (Technical Report TR 00.2720).  Poughkeepsie, NY:
+        IBM.
+      See also
+        1.1/13   *      +  Large Pointing Area for Option Selection 
+
+
+3 SEQUENCE CONTROL 
+  3.1.3  Dialogue Type - Menu Selection 
+    3.1.3/6  *      +  Dual Activation for Pointing 
+
+        If menu selection is accomplished by pointing, provide for dual
+        activation, in which the first action designates (positions a cursor at)
+        the selected option, followed by a separate second action that makes an
+        explicit control entry.
+      Example
+        On a touch display, the computer might display a separate ENTER box that
+        can be touched by a user to indicate that the cursor has been properly
+        positioned.
+      Comment
+        The two actions of cursor placement and entering should be compatible in
+        their design implementation.  If the cursor is positioned by keying,
+        then an ENTER key should be used to signal control entry.  If the cursor
+        is positioned by lightpen, provide a dual-action "trigger" on the
+        lightpen for cursor positioning and control entry.
+      Comment
+        This recommendation for dual activation of pointing assumes that
+        accuracy in selection of control entries is more important than speed.
+        In some applications that may not be true.  Interface design will
+        involve a trade-off considering the criticality of wrong entries, ease
+        of recovery from wrong entries, and user convenience in making
+        selections.
+      Reference
+          Foley Wallace 1974
+        Foley, J. D., and Wallace, V. L. (1974).  The art of natural graphic
+        man-machine conversation.  Proceedings of the IEEE, 62, 462-471.
+      See also
+        1.0/9           Explicit ENTER Action 
+        1.1/4           Explicit Activation 
+        3.0/5    *      Control by Explicit User Action 
+        6.0/9           Control by Explicit User Action 
+
+
+3 SEQUENCE CONTROL 
+  3.1.3  Dialogue Type - Menu Selection 
+    3.1.3/9  *      Feedback for Menu Selection 
+
+        When a user has selected and entered a control option from a menu, if
+        there is no immediately observable natural response then the computer
+        should display some other acknowledgment of that entry.
+      Comment
+        An explicit message might be provided.  In some applications, however,
+        it may suffice simply to highlight the selected option label (e.g., by
+        brightening or inverse video) when that would provide an unambiguous
+        acknowledgment.
+      Reference
+          MS 5.15.4.1.12
+        MS = MIL-STD-1472C, Revised.  (1983, 1 September).  Military Standard:
+        Human Engineering Design Criteria for Military System, Equipment and
+        Facilities.  Washington, DC: Department of Defense.
+      See also
+        1.1/5           Fast Acknowledgement of Entry 
+        3.0/14          Feedback for Control Entries 
+        4.2/1           Consistent Feedback 
+        4.2/10          +  Indicating Item Selection 
+
+
+3 SEQUENCE CONTROL 
+  3.1.3  Dialogue Type - Menu Selection 
+    3.1.3/11 *      Menu Options Worded as Commands 
+
+        The wording of menu options should consistently represent commands to
+        the computer, rather than questions to the user.
+      Example
+        For option selection by pointing, a "+" (or some other special symbol)
+        might be used consistently to distinguish a selectable control option
+        from other displayed items, as
+
+                  (Good)  | +PRINT |
+
+                  (Bad)   | PRINT? |
+      Example
+        For option selection by code entry, the code for each option should be
+        consistently indicated, as
+
+                  (Good)  | p = Print    |
+
+                  (Bad)   | Print? (Y/N) |
+      Comment
+        Wording options as commands will permit logical selection by pointing,
+        will facilitate the design of mnemonic codes for keyed entry, and will
+        help users learn commands in systems where commands can be used to
+        by-pass menus.
+      Comment
+        Wording options as commands implies properly that the initiative in
+        sequence control lies with the user.  Wording options as questions
+        implies initiative by the computer.
+      Reference
+          PR 4.6.8
+        PR = Pew, R. W., and Rollins, A. M. (1975).  Dialog Specification
+        Procedures (Report 3129, revised).  Cambridge, MA: Bolt Beranek and
+        Newman.
+      See also
+        3.1.3/20        Menus Distinct from Other Displayed Information 
+        4.0/23   *      +  Consistent Grammatical Structure 
+
+
+3 SEQUENCE CONTROL 
+  3.1.3  Dialogue Type - Menu Selection 
+    3.1.3/21 *      Logical Ordering of Menu Options 
+
+        List displayed menu options in a logical order; if no logical structure
+        is apparent, then display the options in order of their expected
+        frequency of use, with the most frequent listed first.
+      Example
+         (Good) | i = Initiate track |
+                | m = Move track     |
+                | d = Delete track   |
+
+         (Bad)  | d = Delete track   |
+                | i = Initiate track |
+                | m = Move track     |
+      Example
+        See sample displays in this section.
+      Reference
+          BB 2.9.4
+        BB = Brown, C. M., Brown, D. B., Burkleo, H. V., Mangelsdorf, J. E.,
+        Olsen, R. A., and Perkins, R. D. (1983, June 15).  Human Factors
+        Engineering Standards for Information Processing Systems (LMSC-D877141).
+        Sunnyvale, CA: Lockheed Missiles and Space Company.
+          EG 2.3.1
+        EG = Engel, S. E., and Granda, R. E. (1975, December).  Guidelines for
+        Man/Display Interfaces (Technical Report TR 00.2720).  Poughkeepsie, NY:
+        IBM.
+          MS 5.15.4.2.5
+        MS = MIL-STD-1472C, Revised.  (1983, 1 September).  Military Standard:
+        Human Engineering Design Criteria for Military System, Equipment and
+        Facilities.  Washington, DC: Department of Defense.
+          PR 4.6.6
+        PR = Pew, R. W., and Rollins, A. M. (1975).  Dialog Specification
+        Procedures (Report 3129, revised).  Cambridge, MA: Bolt Beranek and
+        Newman.
+          Palme 1979
+        Palme, J. (1979).  A human-computer interface for non-computer
+        specialists.  Software -- Practice and Experience, 9, 741-747.
+      See also
+        2.3/2           Logical Organization 
+        2.5/17          +  Data Grouped by Frequency 
+
+
+3 SEQUENCE CONTROL 
+  3.1.3  Dialogue Type - Menu Selection 
+    3.1.3/22 *      Logical Grouping of Menu Options 
+
+        Format a menu to indicate logically related groups of options, rather
+        than as an undifferentiated string of alternatives.
+      Example
+        In vertical listing of options, subordinate categories might be
+        indented.
+      Example
+        See sample displays in this section.
+      Comment
+        Logical grouping of menu options will help users learn system
+        capabilities.
+      Comment
+        When logical grouping requires a trade-off against expected frequency of
+        use, interface designers should resolve that trade-off consistently for
+        those functions throughout the menu structure.
+      Reference
+          EG 2.2.8 2.3
+        EG = Engel, S. E., and Granda, R. E. (1975, December).  Guidelines for
+        Man/Display Interfaces (Technical Report TR 00.2720).  Poughkeepsie, NY:
+        IBM.
+          Foley Wallace 1974
+        Foley, J. D., and Wallace, V. L. (1974).  The art of natural graphic
+        man-machine conversation.  Proceedings of the IEEE, 62, 462-471.
+          Liebelt McDonald Stone Karat 1982
+        Liebelt, L. S., McDonald, J. E., Stone, J. D., and Karat, J. (1982).
+        The effect of organization on learning menu access.  In Proceedings of
+        the Human Factors Society 26th Annual Meeting (pp.  546-550).  Santa
+        Monica, CA: Human Factors Society.
+          McDonald Stone Liebelt 1983
+        McDonald, J. E., Stone, J. D., and Liebelt, L. S. (1983).  Searching for
+        items in menus: The effects of organization and type of target.  In
+        Proceedings of the Human Factors Society 27th Annual Meeting (834-837).
+        Santa Monica, CA: Human Factors Society.
+      See also
+        4.4/3    *      Logical Menu Structure 
+
+
+3 SEQUENCE CONTROL 
+  3.1.3  Dialogue Type - Menu Selection 
+    3.1.3/23 *      +  Logical Ordering of Grouped Options 
+
+        If menu options are grouped in logical subunits, display those groups in
+        a logical order; if no logical structure is apparent, then display the
+        groups in the order of their expected frequency of use.
+      Example
+        See sample displays in this section.
+      Reference
+          PR 4.6.6
+        PR = Pew, R. W., and Rollins, A. M. (1975).  Dialog Specification
+        Procedures (Report 3129, revised).  Cambridge, MA: Bolt Beranek and
+        Newman.
+
+
+3 SEQUENCE CONTROL 
+  3.1.3  Dialogue Type - Menu Selection 
+    3.1.3/25 *      Hierarchic Menus for Sequential Selection 
+
+        When menu selection must be made from a long list, and not all options
+        can be displayed at once, provide a hierarchic sequence of menu
+        selections rather than one long multipage menu.
+      Example
+        See sample displays in this section.
+      Exception
+        Where a long list is already structured for other purposes, such as a
+        list of customers, a parts inventory, a file directory, etc., it might
+        be reasonable to require the user to scan multiple display pages to find
+        a particular item.  Even in such cases, however, an imposed structure
+        for sequential access may prove more efficient, as when a user can make
+        preliminary letter choices to access a long alphabetic list.
+      Comment
+        Beginning users may learn faster and understand better a menu permitting
+        a single choice from all available options, when those can be displayed
+        on one page.  However, a single long menu that extends for more than one
+        page will hinder learning and use.  The interface designer can usually
+        devise some means of logical segmentation to permit several sequential
+        selections among few alternatives instead of a single difficult
+        selection among many.
+      Reference
+          MS 5.15.4.2.6
+        MS = MIL-STD-1472C, Revised.  (1983, 1 September).  Military Standard:
+        Human Engineering Design Criteria for Military System, Equipment and
+        Facilities.  Washington, DC: Department of Defense.
+          Dray Ogden Vestewig 1981
+        Dray, S. M., Ogden, W. G., and Vestewig, R. E. (1981).  Measuring
+        performance with a menu-selection human-computer interface.  In
+        Proceedings of the Human Factors Society 25th Annual Meeting (pp.
+        746-748).  Santa Monica, CA: Human Factors Society.
+      See also
+        4.4/4    *      Hierarchic Menus 
+
+
+3 SEQUENCE CONTROL 
+  3.1.3  Dialogue Type - Menu Selection 
+    3.1.3/26 *      +  General Menu 
+
+        Provide a general menu of basic options as the top level in a hierarchic
+        menu structure, a "home base" to which a user can always return as a
+        consistent starting point for control entries.
+      Comment
+        Return to the general menu might be accomplished by an OPTIONS function
+        key, or by an explicitly labeled option on every display, or by a
+        generally available implicit option.
+      See also
+        3.1.3/34        +  Return to General Menu 
+        3.2/2           General List of Control Options 
+
+
+3 SEQUENCE CONTROL 
+  3.1.3  Dialogue Type - Menu Selection 
+    3.1.3/27 *      +  Minimal Steps in Sequential Menu Selection 
+
+        When users must step through a sequence of menus to make a selection,
+        design the hierarchic menu structure to minimize the number of steps
+        required.
+      Example
+        See sample displays in this section.
+      Comment
+        This represents a trade-off against the need for logical grouping in
+        hierarchic menus.  Minimize the number of hierarchic levels, but not at
+        the expense of display crowding.
+      Reference
+          MS 5.15.4.1.6
+        MS = MIL-STD-1472C, Revised.  (1983, 1 September).  Military Standard:
+        Human Engineering Design Criteria for Military System, Equipment and
+        Facilities.  Washington, DC: Department of Defense.
+          Miller 1981
+        Miller, D. P. (1981).  The depth/breadth tradeoff in hierarchical
+        computer menus.  In Proceedings of the Human Factors Society 25th Annual
+        Meeting (pp.  296-300).  Santa Monica, CA: Human Factors Society.
+          Snowberry Parkinson Sisson 1983
+        Snowberry, K., Parkinson, S. R., and Sisson, N. (1983).  Computer
+        display menus.  Ergonomics, 26, 699-712.
+
+
+3 SEQUENCE CONTROL 
+  3.1.3  Dialogue Type - Menu Selection 
+    3.1.3/28 *      +  Easy Selection of Important Options 
+
+        When hierarchic menus are used, design their structure to permit
+        immediate user access to critical or frequently selected options.
+      Example
+        See sample displays in this section.
+      Comment
+        It may be desirable in general purpose systems whose use is varied and
+        unpredictable, to permit users to tailor menu design (particularly the
+        general menu) to their individual needs, so that the options used most
+        frequently will appear first for each user.
+      Comment
+        In designing fixed hierarchic menus, if frequent or critical options do
+        appear logically at lower levels, and so will be less accessible, some
+        design alternatives should be considered.  For a critical action, some
+        sort of "panic" option might be included in every menu display, or might
+        be implemented by function key.  For frequent actions, some special menu
+        display might be provided as a supplementary shortcut to the designed
+        menu hierarchy.
+      Reference
+          MS 5.15.4.2.8
+        MS = MIL-STD-1472C, Revised.  (1983, 1 September).  Military Standard:
+        Human Engineering Design Criteria for Military System, Equipment and
+        Facilities.  Washington, DC: Department of Defense.
+      See also
+        3.1.4/2         +  Function Keys for Frequent Control Entries 
+
+
+3 SEQUENCE CONTROL 
+  3.1.3  Dialogue Type - Menu Selection 
+    3.1.3/33 *      +  Return to Higher-Level Menus 
+
+        When hierarchic menus are used, require users to take only one simple
+        key action to return to the next higher level.
+      Comment
+        This action could be considered analogous to the BACKUP option proposed
+        as an interrupt for sequence control.
+      Reference
+          BB 4.4.4
+        BB = Brown, C. M., Brown, D. B., Burkleo, H. V., Mangelsdorf, J. E.,
+        Olsen, R. A., and Perkins, R. D. (1983, June 15).  Human Factors
+        Engineering Standards for Information Processing Systems (LMSC-D877141).
+        Sunnyvale, CA: Lockheed Missiles and Space Company.
+      See also
+        3.3/4    *      BACKUP Option 
+
+
+3 SEQUENCE CONTROL 
+  3.1.3  Dialogue Type - Menu Selection 
+    3.1.3/35 *      By-Passing Menu Selection with Command Entry 
+
+        Allow experienced users to by-pass a series of menu selections and make
+        an equivalent command entry directly.
+      Comment
+        In effect, a command entry might specify an option anywhere in a
+        hierarchic menu structure, permitting a user to jump down several
+        levels, or to move directly from one branch to another.
+      Comment
+        If a command by-passes only a portion of the complete menu sequence, and
+        so does not yet specify a complete control entry, then display the
+        appropriate next menu to guide completion of the control entry.
+      Reference
+          BB 2.8 4.5
+        BB = Brown, C. M., Brown, D. B., Burkleo, H. V., Mangelsdorf, J. E.,
+        Olsen, R. A., and Perkins, R. D. (1983, June 15).  Human Factors
+        Engineering Standards for Information Processing Systems (LMSC-D877141).
+        Sunnyvale, CA: Lockheed Missiles and Space Company.
+          PR 4.7.3
+        PR = Pew, R. W., and Rollins, A. M. (1975).  Dialog Specification
+        Procedures (Report 3129, revised).  Cambridge, MA: Bolt Beranek and
+        Newman.
+          Badre 1984
+        Badre, A. N. (1984).  Designing transitionality into the user-computer
+        interface.  In Salvendy, G. (Ed.), Human-Computer Interaction (pp.
+        27-34).  Amsterdam: Elsevier Science Publishers.
+      See also
+        3.0/2    *      Minimal User Actions 
+        3.1.3/12        +  Option Wording Consistent with Command Language 
+        4.4/31          +  Flexible Training 
+
+
+3 SEQUENCE CONTROL 
+  3.1.3  Dialogue Type - Menu Selection 
+    3.1.3/36 *      +  Stacking Menu Selections 
+
+        For menu selection by code entry, when a series of selections can be
+        anticipated before the menus are displayed, permit a user to combine
+        those selections into a single "stacked" entry.
+      Comment
+        If necessary, stacked sequential entries might be separated by some
+        character, such as a space, slash, comma or semicolon.  It would be
+        preferable, however, if they were simply strung together without special
+        punctuation.  Computer interpretation of an unpunctuated string will
+        require letter codes (by preference) or fixed-digit number codes for
+        option selection.
+      Reference
+          BB 2.9
+        BB = Brown, C. M., Brown, D. B., Burkleo, H. V., Mangelsdorf, J. E.,
+        Olsen, R. A., and Perkins, R. D. (1983, June 15).  Human Factors
+        Engineering Standards for Information Processing Systems (LMSC-D877141).
+        Sunnyvale, CA: Lockheed Missiles and Space Company.
+          Badre 1984
+        Badre, A. N. (1984).  Designing transitionality into the user-computer
+        interface.  In Salvendy, G. (Ed.), Human-Computer Interaction (pp.
+        27-34).  Amsterdam: Elsevier Science Publishers.
+      See also
+        3.1.3/13        Letter Codes for Menu Selection 
+        3.2/13   *      Stacked Control Entries 
+        3.2/14   *      +  Consistent Order in Entry Stacking 
+        3.2/15          +  Abbreviation in Entry Stacking 
+        3.2/16          +  Minimal Punctuation of Stacked Entries 
+        3.2/17          +  Standard Delimiter in Entry Stacking 
+        3.5/4           Errors in Stacked Commands 
+        3.5/5           +  Partial Execution of Stacked Commands 
+
+
+3 SEQUENCE CONTROL 
+  3.1.8  Dialogue Type - Graphic Interaction 
+    3.1.8/3  *      Iconic Menus 
+
+        When system users have different linguistic backgrounds, consider
+        providing graphic menus which display icons to represent the control
+        options.
+      Example
+        A computer-based information system at an international airport might
+        display graphic menus with icons to indicate simple control options.
+      Comment
+        Here "icon" is intended to mean a small graphic figure which represents
+        a control operation or object.
+      Comment
+        Some advocates recommend the use of icons whenever possible in place of
+        verbal labels or explanations.  They argue that icons can have universal
+        meaning for users with different linguistic backgrounds.  Whereas verbal
+        labels may require translation into other languages for different user
+        groups.
+      Comment
+        Some critics, however, are concerned that the meaning of icons may not
+        be clear.  Careful testing may be required to develop a satisfactory set
+        of icons in terms of both legibility and interpretability.  And even
+        then it may prove a wise precaution to supplement icons by displaying
+        redundant verbal labels.
+      Comment
+        One serious drawback of iconic menus is that they will not permit the
+        sequential concatenation of coded menu selections that can ease the
+        transition to command entry as novice users become more experienced.
+        Thus iconic menus are more appropriate for casual rather than continuing
+        use.
+      Reference
+          Barnard Marcel 1984
+        Barnard, P., and Marcel, T. (1984).  Representation and understanding in
+        the use of symbols and pictograms.  In Easterby, R., and Zwaga, H.
+        (Eds.), Information Design (pp.  37-75).  Chichester: Wiley.
+          Bewley Roberts Schroit Verplank 1983
+        Bewley, W. L., Roberts, T. L., Schroit, D., and Verplank, W. L. (1983).
+        Human factors testing in the design of Xerox's 8010 "Star" office
+        workstation.  In Proceedings of CHI'83 Human Factors in Computing
+        Systems (pp.  72-77).  New York: Association for Computing Machinery.
+          Foley Van Dam 1982
+        Foley, J. D., and Van Dam, A. (1982).  Fundamentals of Interactive
+        Computer Graphics.  Reading, MA: Addison-Wesley.
+          Muter Mayson 1986
+        Muter, P., and Mayson, C. (1986).  The role of graphics in item
+        selection from menus.  Behaviour and Information Technology, 5, 89-95.
+          Smith Irby Kimball Verplank 1982
+        Smith, D. C., Irby, C., Kimball, R., and Verplank, B. (1982).  Designing
+        the Star user interface.  BYTE, 7(4), 242-282.
+      See also
+        2.4/13   *      +  Pictorial Symbols 
+
+
+3 SEQUENCE CONTROL 
+  3.1.8  Dialogue Type - Graphic Interaction 
+    3.1.8/4  *      +  Supplementary Verbal Labels 
+
+        If icons are used to represent control actions in menus, display a
+        verbal label with each icon to help assure that its intended meaning
+        will be understood.
+      Comment
+        Some of the objects and processes dealt with in sequence control are
+        necessarily abstract, and so may be difficult to depict by iconic
+        representation.  A redundant verbal label might help make the meaning
+        clear to a user who is uncertain just what a displayed icon means.
+      Comment
+        One skeptic of iconic representation has cited the problems of early
+        logographic languages, such as Egyptian hieroglyphs, and reminds us, "It
+        took about 2500 years to get rid of the iconic shapes that we are now
+        reviving for computer workstations."
+      Reference
+          Bigelow 1985
+        Bigelow, C. (1985, July).  Proceedings of the Typography Interest Group
+        ACM CHI'85.  SIGCHI Bulletin, 17(1), 10-11.
+
+
+3 SEQUENCE CONTROL 
+  3.1.8  Dialogue Type - Graphic Interaction 
+    3.1.8/5  *      Direct Manipulation 
+
+        For casual system users, consider providing a capability for direct
+        manipulation of displayed objects as a means of sequence control.
+      Example
+        Rather than compose a command or select a function key to file a
+        document, a user might move a displayed icon representing the document
+        to superimpose it on another icon representing a file.
+      Comment
+        In sequence control by direct manipulation, the techniques for selecting
+        and moving displayed objects would be similar to those described in
+        guidelines for graphic data entry.
+      Comment
+        An extension of this idea is the use of "embedded menus" in which
+        various items within a working display are highlighted in some way to
+        indicate that they can be selected to obtain further information.  Thus
+        a text display of encyclopedia information might highlight certain words
+        as cross references to related material, words which can be selected in
+        context rather than from some separate menu listing.
+      Comment
+        Advocates recommend direct manipulation as a means of enhancing a user's
+        understanding of control actions, arguing that such manipulation can
+        help clarify the relations among abstract objects and processes.  Others
+        recommend manipulation as a simple alternative to learning a command
+        language, arguing that it is easier for a user to see and point than to
+        remember and type.
+      Comment
+        Critics argue that for experienced users direct manipulation will
+        generally not be as efficient as other methods of sequence control.  If
+        direct manipulation is provided, some other more efficient alternative
+        such as command language should also be available for those users who
+        can learn it.  Unfortunately, direct manipulation suffers the same
+        drawback as that cited for iconic menus, namely, this mode of graphic
+        interaction does not aid transition to the use of command language as
+        novice users gain experience.
+      Reference
+          Koved Shneiderman 1986
+        Koved, L., and Shneiderman, B. (1986).  Embedded menus: Selecting items
+        in context.  Communications of the ACM, 29, 312-318.
+          Shneiderman 1982
+        Shneiderman, B. (1982).  The future of interactive systems and the
+        emergence of direct manipulation.  Behaviour and Information Technology,
+        1, 237-256.
+      See also
+        1.6    Graphics 
+
+
+3 SEQUENCE CONTROL 
+  3.2    Transaction Selection 
+    3.2/9    *      Task-Oriented Wording for Options 
+
+        Employ task-oriented wording for control options to reflect the user's
+        view of the current transaction.
+      Example
+        When assigning aircraft to a mission, the relevant control option should
+        be ASSIGN rather than ENTER.
+      See also
+        4.0/17   *      +  Task-Oriented Wording 
+
+
+3 SEQUENCE CONTROL 
+  3.2    Transaction Selection 
+    3.2/13   *      Stacked Control Entries 
+
+        Allow users to key a sequence of commands or option codes as a single
+        "stacked" control entry.
+      Comment
+        In particular, allow users to enter stacked entries from any menu so
+        that an experienced user can make any specific control entry without
+        having to view subsequent menus.
+      Comment
+        Control entry stacking may be helpful when a user is being prompted to
+        enter a series of parameter values, and knows what several succeeding
+        prompts will request and what values to enter.
+      Comment
+        Control entry stacking will permit a transition from simple step-by-step
+        control entry by novice users, as in menu selection and
+        question-and-answer dialogues, to the entry of extended command-language
+        statements by experienced users; entry stacking is especially helpful in
+        time-shared systems where computer response to any user entry may be
+        slow.
+      Reference
+          EG 6.2 6.2.1
+        EG = Engel, S. E., and Granda, R. E. (1975, December).  Guidelines for
+        Man/Display Interfaces (Technical Report TR 00.2720).  Poughkeepsie, NY:
+        IBM.
+          PR 2.6 4.7.3
+        PR = Pew, R. W., and Rollins, A. M. (1975).  Dialog Specification
+        Procedures (Report 3129, revised).  Cambridge, MA: Bolt Beranek and
+        Newman.
+          Palme 1979
+        Palme, J. (1979).  A human-computer interface for non-computer
+        specialists.  Software -- Practice and Experience, 9, 741-747.
+      See also
+        3.1.3/36 *      +  Stacking Menu Selections 
+        3.1.5/13        Command Stacking 
+        3.5/4           Errors in Stacked Commands 
+        3.5/5           +  Partial Execution of Stacked Commands 
+
+
+3 SEQUENCE CONTROL 
+  3.2    Transaction Selection 
+    3.2/14   *      +  Consistent Order in Entry Stacking 
+
+        For control entry stacking, require entries to be in the same order as
+        they would normally be made in a succession of separate control entry
+        actions.
+      Reference
+          EG 6.2.1
+        EG = Engel, S. E., and Granda, R. E. (1975, December).  Guidelines for
+        Man/Display Interfaces (Technical Report TR 00.2720).  Poughkeepsie, NY:
+        IBM.
+
+
+3 SEQUENCE CONTROL 
+  3.3    Interrupt 
+    3.3/3    *      CANCEL Option 
+
+        If appropriate to sequence control, provide a CANCEL option which will
+        have the effect of erasing any changes just made by the user and
+        restoring the current display to its previous version.
+      Example
+        In a sequence of related data entries, on several display frames, CANCEL
+        might erase ("clear") data in the current frame as a convenient way to
+        begin keying corrected data, rather than having to erase each data item
+        individually.
+      Comment
+        The easiest way to implement CANCEL may be simply to regenerate the
+        current display.
+      Reference
+          Foley Wallace 1974
+        Foley, J. D., and Wallace, V. L. (1974).  The art of natural graphic
+        man-machine conversation.  Proceedings of the IEEE, 62, 462-471.
+      See also
+        1.4/2           Flexible Interrupt 
+
+
+3 SEQUENCE CONTROL 
+  3.3    Interrupt 
+    3.3/4    *      BACKUP Option 
+
+        If appropriate to sequence control, provide a nondestructive BACKUP
+        option which will have the effect of returning to the display for the
+        last previous transaction.
+      Example
+        In a sequence of related data entries, on several display frames, BACKUP
+        might return to the previous frame, where data items could then be
+        erased by CANCEL or could be edited individually.
+      Comment
+        Such a BACKUP capability will prove feasible only in the software design
+        of well-defined transaction sequences, but will prove helpful when it
+        can be provided.
+      Comment
+        In some applications, BACKUP might be designed to include cancellation
+        of any interim entries made in a pending transaction.  More often,
+        however, it will be better to preserve pending entries without
+        processing.  Interface design should be consistent in that regard.
+      Reference
+          MS 5.15.7.7
+        MS = MIL-STD-1472C, Revised.  (1983, 1 September).  Military Standard:
+        Human Engineering Design Criteria for Military System, Equipment and
+        Facilities.  Washington, DC: Department of Defense.
+          Foley Van Dam 1982
+        Foley, J. D., and Van Dam, A. (1982).  Fundamentals of Interactive
+        Computer Graphics.  Reading, MA: Addison-Wesley.
+          Foley Wallace 1974
+        Foley, J. D., and Wallace, V. L. (1974).  The art of natural graphic
+        man-machine conversation.  Proceedings of the IEEE, 62, 462-471.
+      See also
+        1.4/2           Flexible Interrupt 
+
+
+4 USER GUIDANCE 
+  4.0    General 
+    4.0/6    *      Consistent Display Format 
+
+        Create display formats with a consistent structure evident to the user,
+        so that any particular type of data is always presented in the same
+        place and in the same way.
+      Comment
+        Consistent display formats will help new users learn to interact
+        efficiently with the system.
+      Reference
+          EG 2.3
+        EG = Engel, S. E., and Granda, R. E. (1975, December).  Guidelines for
+        Man/Display Interfaces (Technical Report TR 00.2720).  Poughkeepsie, NY:
+        IBM.
+          MS 5.15.3.1.1
+        MS = MIL-STD-1472C, Revised.  (1983, 1 September).  Military Standard:
+        Human Engineering Design Criteria for Military System, Equipment and
+        Facilities.  Washington, DC: Department of Defense.
+      See also
+        1.4/24          Form Compatible for Data Entry and Display 
+        1.4/25          +  Form Compatible with Source Documents 
+        2.0/6           Consistent Display Format 
+        2.5/1           Consistent Format 
+        2.7.1/4         +  Consistent Format for Display Labels 
+        3.0/8    *      Distinctive Display of Control Information 
+        3.1.3/8         +  Standard Area for Code Entry 
+        3.1.3/32        +  Consistent Design of Hierarchic Menus 
+        3.1.5/2         Standard Display Area for Command Entry 
+        3.4/7           Consistent Display of Context Information 
+        4.4/8           +  Standard Display Location for Prompting 
+
+
+4 USER GUIDANCE 
+  4.0    General 
+    4.0/7    *      +  Consistent Format for User Guidance 
+
+        Format each different type of user guidance consistently across
+        displays.
+      Example
+        Display titles might be centered at the top of the display, with display
+        identification codes at the upper left corner.  The bottom line of the
+        display should be reserved for command entries, where needed, in which
+        case the line just above it could be used for prompts and advisory
+        messages.
+      Comment
+        Types of user guidance include display titles, labeling of data entry
+        fields, prompts for data/command entry, error messages, alarms, status
+        and other advisory messages, as well as on-line instructional material.
+      Comment
+        Consistent allocation of particular areas of a display for user guidance
+        may be sufficient.  Certain types of guidance, however, such as alarms
+        and error messages, may require auxiliary coding to help attract user
+        attention.
+      Reference
+          BB 1.1.1 1.1.2 2.1.2
+        BB = Brown, C. M., Brown, D. B., Burkleo, H. V., Mangelsdorf, J. E.,
+        Olsen, R. A., and Perkins, R. D. (1983, June 15).  Human Factors
+        Engineering Standards for Information Processing Systems (LMSC-D877141).
+        Sunnyvale, CA: Lockheed Missiles and Space Company.
+          EG 2.3
+        EG = Engel, S. E., and Granda, R. E. (1975, December).  Guidelines for
+        Man/Display Interfaces (Technical Report TR 00.2720).  Poughkeepsie, NY:
+        IBM.
+          PR 4.5.3
+        PR = Pew, R. W., and Rollins, A. M. (1975).  Dialog Specification
+        Procedures (Report 3129, revised).  Cambridge, MA: Bolt Beranek and
+        Newman.
+      See also
+        1.4/17          +  Consistent Label Format 
+        2.5/11          Command Entry, Prompts, Messages at Bottom 
+
+
+4 USER GUIDANCE 
+  4.0    General 
+    4.0/15   *      Consistent Wording 
+
+        Ensure that the names for function keys, command names, etc., are
+        consistent for similar or identical functions in different transaction
+        sequences.
+      Example
+        As a negative example, do not call the same function EDIT in one place,
+        MODIFY in another, UPDATE in a third.
+      Comment
+        Consistency in interface design is the fundamental basis of effective
+        user guidance.
+      Reference
+          BB 3.7.2
+        BB = Brown, C. M., Brown, D. B., Burkleo, H. V., Mangelsdorf, J. E.,
+        Olsen, R. A., and Perkins, R. D. (1983, June 15).  Human Factors
+        Engineering Standards for Information Processing Systems (LMSC-D877141).
+        Sunnyvale, CA: Lockheed Missiles and Space Company.
+          EG 4.2.9
+        EG = Engel, S. E., and Granda, R. E. (1975, December).  Guidelines for
+        Man/Display Interfaces (Technical Report TR 00.2720).  Poughkeepsie, NY:
+        IBM.
+      See also
+        3.0/10          Consistent Terminology for Sequence Control 
+        3.1.3/12        +  Option Wording Consistent with Command Language 
+        3.1.3/14        +  Consistent Coding of Menu Options 
+        3.1.3/19        Consistent Display of Menu Options 
+        3.1.5/7         +  Consistent Wording of Commands 
+
+
+4 USER GUIDANCE 
+  4.0    General 
+    4.0/16   *      +  Familiar Wording 
+
+        When wording labels, prompts and user guidance messages, adopt
+        terminology familiar to users.
+      Example
+         (Good) | Data requires special access code; |
+                | call Data Base Admin, X 9999.      |
+
+         (Bad)  | IMS/VS DBMS private data; see DBSA, 0/99-99. |
+      Comment
+        User testing and iterative design will often be needed to eliminate
+        difficult words, abbreviations and acronyms that are not generally
+        familiar to all users.
+      Reference
+          BB 3.7.1 3.7.3
+        BB = Brown, C. M., Brown, D. B., Burkleo, H. V., Mangelsdorf, J. E.,
+        Olsen, R. A., and Perkins, R. D. (1983, June 15).  Human Factors
+        Engineering Standards for Information Processing Systems (LMSC-D877141).
+        Sunnyvale, CA: Lockheed Missiles and Space Company.
+          EG 3.4.5 4.2.12
+        EG = Engel, S. E., and Granda, R. E. (1975, December).  Guidelines for
+        Man/Display Interfaces (Technical Report TR 00.2720).  Poughkeepsie, NY:
+        IBM.
+          PR 2.4
+        PR = Pew, R. W., and Rollins, A. M. (1975).  Dialog Specification
+        Procedures (Report 3129, revised).  Cambridge, MA: Bolt Beranek and
+        Newman.
+          Magers 1983
+        Magers, C. S. (1983).  An experimental evaluation of on-line HELP for
+        non-programmers.  In Proceedings of CHI'83 Human Factors in Computing
+        Systems (pp.  277-281).  New York: Association for Computing Machinery.
+      See also
+        2.0/4           Data Display Consistent with User Conventions 
+        2.0/12          Familiar Wording 
+        3.1.5/6         +  Familiar Wording 
+
+
+4 USER GUIDANCE 
+  4.0    General 
+    4.0/17   *      +  Task-Oriented Wording 
+
+        Adopt task-oriented wording for labels, prompts and user guidance
+        messages, incorporating whatever special terms and technical jargon may
+        be customarily employed in the users' tasks.
+      Comment
+        Jargon terms may be helpful, if they represent the jargon of the user
+        and not of the designer or programmer.  The rule here should be to know
+        the users and adapt interface design to their vocabulary instead of
+        forcing them to learn new wording.
+      Reference
+          BB 3.7.3
+        BB = Brown, C. M., Brown, D. B., Burkleo, H. V., Mangelsdorf, J. E.,
+        Olsen, R. A., and Perkins, R. D. (1983, June 15).  Human Factors
+        Engineering Standards for Information Processing Systems (LMSC-D877141).
+        Sunnyvale, CA: Lockheed Missiles and Space Company.
+          EG 4.2.13
+        EG = Engel, S. E., and Granda, R. E. (1975, December).  Guidelines for
+        Man/Display Interfaces (Technical Report TR 00.2720).  Poughkeepsie, NY:
+        IBM.
+          PR 2.4
+        PR = Pew, R. W., and Rollins, A. M. (1975).  Dialog Specification
+        Procedures (Report 3129, revised).  Cambridge, MA: Bolt Beranek and
+        Newman.
+          Magers 1983
+        Magers, C. S. (1983).  An experimental evaluation of on-line HELP for
+        non-programmers.  In Proceedings of CHI'83 Human Factors in Computing
+        Systems (pp.  277-281).  New York: Association for Computing Machinery.
+      See also
+        1.4/22          +  Familiar Units of Measurement 
+        2.0/12          Familiar Wording 
+        3.1.5/6         +  Familiar Wording 
+        3.1.5/7         +  Consistent Wording of Commands 
+        3.2/9    *      Task-Oriented Wording for Options 
+
+
+4 USER GUIDANCE 
+  4.0    General 
+    4.0/18   *      +  Wording Consistent with Control Entry 
+
+        Choose wording for user guidance that is consistent with the words used
+        for control entries.
+      Example
+         (Good) | To delete a paragraph, press DELETE and then PARAGRAPH. |
+
+         (Bad)  | To erase a paragraph, press DELETE and then PARAGRAPH.  |
+      Example
+        If a user must complete a control form to specify printer settings, the
+        words used as labels on that form should also be used in any error
+        messages and HELP displays which may guide that process.
+      Comment
+        When selecting or composing control entries, a user will tend to mimic
+        the vocabulary, format, and word order used in computer displays,
+        including labels, error messages, HELP displays, etc.  If displayed
+        wording is consistent with required entries, a user will be more likely
+        to make a correct entry on the first try.
+      Comment
+        Consistent wording of user guidance will be particularly helpful for
+        dialogues based on constrained natural language.  If a designer begins
+        by determining which words and formats users are likely to choose
+        naturally, and then reinforces that usage by incorporating such wording
+        in user guidance, much of a user's interaction with the computer will be
+        predictable.  Therefore, the "natural language" need not accommodate the
+        full range of possible entries, but only those entries which users are
+        likely to make.
+      Reference
+          Good Whiteside Wixon Jones 1984
+        Good, M. D., Whiteside, J. A., Wixon, D. R., and Jones, S. J. (1984).
+        Building a user-derived interface.  Communications of the ACM, 27,
+        1032-1043.
+          Mooers 1983
+        Mooers, C. D. (1983).  Changes that users demanded in the user interface
+        to the Hermes message system.  In Proceedings of CHI'83 Human Factors in
+        Computing Systems (pp.  88-92).  New York: Association for Computing
+        Machinery.
+          Zoltan-Ford 1984
+        Zoltan-Ford, E. (1984).  Reducing variability in natural-language
+        interactions with computers.  In Proceedings of the Human Factors
+        Society 28th Annual Meeting (pp 768-772).  Santa Monica, CA: Human
+        Factors Society.
+      See also
+        2.0/7           Display Consistent with Entry Requirements 
+        3.0/13          +  Wording Consistent with User Guidance 
+        3.1.7/1         Constrained Natural Language 
+
+
+4 USER GUIDANCE 
+  4.0    General 
+    4.0/19   *      +  Speaking Directly to Users 
+
+        Choose wording for user guidance that speaks directly to a user, rather
+        than talking about users.
+      Example
+         (Good) | Press ENTER to continue.  |
+
+         (Bad)  | The user should press ENTER to continue. |
+      Reference
+          Pakin Wray 1982
+        Pakin, S. E., and Wray, P. (1982).  Designing screens for people to use
+        easily.  Data Management, 20(7), 36-41.
+
+
+4 USER GUIDANCE 
+  4.0    General 
+    4.0/20   *      +  Affirmative Statements 
+
+        Adopt affirmative rather than negative wording for user guidance
+        messages.
+      Example
+         (Good) | Clear the screen before entering data.  |
+         (Bad)  | Do not enter data before clearing the screen. |
+      Comment
+        Affirmative statements are easier to understand.  Tell the user what to
+        do rather than what to avoid.
+      Reference
+          BB 3.8.3 5.3.9
+        BB = Brown, C. M., Brown, D. B., Burkleo, H. V., Mangelsdorf, J. E.,
+        Olsen, R. A., and Perkins, R. D. (1983, June 15).  Human Factors
+        Engineering Standards for Information Processing Systems (LMSC-D877141).
+        Sunnyvale, CA: Lockheed Missiles and Space Company.
+      See also
+        2.1/16          +  Affirmative Sentences 
+
+
+4 USER GUIDANCE 
+  4.0    General 
+    4.0/21   *      +  Active Voice 
+
+        Adopt active rather than passive voice in user guidance messages.
+      Example
+         (Good) | Clear the screen by pressing RESET. |
+         (Bad)  | The screen is cleared by pressing RESET. |
+      Comment
+        Sentences in active voice are easier to understand.
+      Reference
+          BB 3.8.5
+        BB = Brown, C. M., Brown, D. B., Burkleo, H. V., Mangelsdorf, J. E.,
+        Olsen, R. A., and Perkins, R. D. (1983, June 15).  Human Factors
+        Engineering Standards for Information Processing Systems (LMSC-D877141).
+        Sunnyvale, CA: Lockheed Missiles and Space Company.
+      See also
+        2.1/17          +  Active Voice 
+
+
+4 USER GUIDANCE 
+  4.0    General 
+    4.0/22   *      +  Temporal Sequence 
+
+        When user guidance describes a sequence of steps, follow that same
+        sequence in the wording of user guidance.
+      Example
+         (Good) | Enter LOG-ON sequence before running programs.  |
+         (Bad)  | Before running programs, enter LOG-ON sequence. |
+      Reference
+          BB 3.8.6
+        BB = Brown, C. M., Brown, D. B., Burkleo, H. V., Mangelsdorf, J. E.,
+        Olsen, R. A., and Perkins, R. D. (1983, June 15).  Human Factors
+        Engineering Standards for Information Processing Systems (LMSC-D877141).
+        Sunnyvale, CA: Lockheed Missiles and Space Company.
+      See also
+        2.1/18          +  Temporal Sequence 
+
+
+4 USER GUIDANCE 
+  4.0    General 
+    4.0/23   *      +  Consistent Grammatical Structure 
+
+        Be consistent in grammatical construction when wording user guidance.
+      Example
+         (Good)                    (Bad)
+        | Options:          |     | Options:             |
+        | s = Select data   |     | s = Select data      |
+        | e = Erase display |     | e = Erasure function |
+        | w = Write file    |     | w = Write file       |
+      Comment
+        Even minor inconsistencies can distract a user, and delay comprehension
+        as the user wonders momentarily whether some apparent difference
+        represents a real difference.
+      Comment
+        Consistent grammatical construction may help a user resolve an ambiguous
+        message (e.g., | Numeric entry |) to understand whether it recommends an
+        action (e.g., "You should enter a number") or indicates an error
+        condition (e.g., "You entered a number when you shouldn't have").
+      Reference
+          BB 3.8.4
+        BB = Brown, C. M., Brown, D. B., Burkleo, H. V., Mangelsdorf, J. E.,
+        Olsen, R. A., and Perkins, R. D. (1983, June 15).  Human Factors
+        Engineering Standards for Information Processing Systems (LMSC-D877141).
+        Sunnyvale, CA: Lockheed Missiles and Space Company.
+          Pakin Wray 1982
+        Pakin, S. E., and Wray, P. (1982).  Designing screens for people to use
+        easily.  Data Management, 20(7), 36-41.
+          Smith 1981b
+        Smith, S. L. (1981b).  Exploring compatibility with words and pictures.
+        Human Factors, 23, 305-315.
+      See also
+        2.0/15          +  Consistent Grammatical Structure 
+        2.2/5           +  Consistent Wording of Labels 
+        3.1.3/11 *      Menu Options Worded as Commands 
+
+
+4 USER GUIDANCE 
+  4.4    Job Aids 
+    4.4/2    *      General List of Control Options 
+
+        Provide a general list (menu) of control options that is always
+        available to serve as a "home base" or consistent starting point to
+        begin a transaction sequence.
+      Reference
+          BB 4.1 4.4.5
+        BB = Brown, C. M., Brown, D. B., Burkleo, H. V., Mangelsdorf, J. E.,
+        Olsen, R. A., and Perkins, R. D. (1983, June 15).  Human Factors
+        Engineering Standards for Information Processing Systems (LMSC-D877141).
+        Sunnyvale, CA: Lockheed Missiles and Space Company.
+      See also
+        3.1.5/12        +  General List of Commands 
+        3.2/2           General List of Control Options 
+        3.2/3           +  Organization and Labeling of Listed Options 
+
+
+4 USER GUIDANCE 
+  4.4    Job Aids 
+    4.4/3    *      Logical Menu Structure 
+
+        Display menu options in logical groups.
+      Comment
+        Logical grouping of menu options will aid user learning and selection
+        among displayed alternatives.  It may be necessary to test proposed
+        menus to determine just what structural groupings will seem logical to
+        their intended users.
+      See also
+        2.1/23          +  Logical List Ordering 
+        3.1.3/22 *      Logical Grouping of Menu Options 
+        3.2/3           +  Organization and Labeling of Listed Options 
+
+
+4 USER GUIDANCE 
+  4.4    Job Aids 
+    4.4/4    *      Hierarchic Menus 
+
+        When hierarchic menus are used, organize and label them to guide users
+        within the hierarchic structure.
+      Comment
+        Users will learn menus more quickly if a map of the menu structure is
+        provided as HELP.
+      Reference
+          Billingsley 1982
+        Billingsley, P. A. (1982).  Navigation through hierarchical menu
+        structures: Does it help to have a map?  In Proceedings of the Human
+        Factors Society 26th Annual Meeting (pp.  103-107).  Santa Monica, CA:
+        Human Factors Society.
+      See also
+        3.1.3/24        +  Labeling Grouped Options 
+        3.1.3/25 *      Hierarchic Menus for Sequential Selection 
+        3.1.3/30        Indicating Current Position in Menu Structure 

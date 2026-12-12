@@ -1,0 +1,121 @@
+%	@(#) focus.ps 9.4 88/02/10
+
+%   focus.ps:	machinery for handling input focus in the  NeWS server
+
+%       Copyright (C) 1986 Sun Microsystems, Inc.
+%       J. Farrell      Thu Feb 26 19:12:41 PST 1987
+
+%	UI_private is currentdict when this is run
+
+systemdict begin
+    /hasfocus		null	def
+    /currentinputfocus	null	def
+    /setinputfocus	null	def
+    /currentfocusmode	null	def
+    /setfocusmode	null	def
+end
+
+/InputFocus	/ReDistribute	def
+/FocusMode	/DefaultFocus	def
+
+/CursorFocus		 null	def
+/ClickFocus		 null	def
+/DefaultFocus		 null	def
+
+/setinputfocus {	%	canvas process  SETINPUTFOCUS  -
+    currentinputfocus dup null ne {
+	aload 3 1 roll /DeSelect send_focus_notice
+    } if pop
+    2 array astore UI_private /InputFocus 3  -1 roll put
+} store
+
+/send_focus_notice {		%  Canvas Process Name  =>  -
+    dup /DeSelect eq {
+	UI_private begin gc_clients end
+    } if
+    createevent begin			% cv pr nm
+	/Name	exch	def		% cv pr
+	/Action
+	    Name /DeSelect eq
+		{ /InputFocus } { null } ifelse
+			def
+	/Process	exch	def	% cv
+	/Canvas		exch	def	%
+	/TimeStamp	lasteventtime minim add def
+    currentdict end sendevent
+} def
+
+/currentinputfocus {	%		     -  CURRENTINPUTFOCUS  array
+    UI_private /InputFocus get dup /ReDistribute eq {
+	pop null
+    } if
+} store
+
+/hasfocus {		%		process  HASFOCUS  bool
+    currentinputfocus dup null ne {	%  pr ar
+        1 get eq
+    } {					%  pr null
+        pop pop false
+    } ifelse
+} store
+
+/currentfocusmode {	%		     -  CURRENTFOCUSMODE  keyword
+    UI_private /FocusMode get
+} store
+
+/setfocusmode {		%		keyword  SETFOCUSMODE  -
+    UI_private begin
+	UI_private 1 index known {
+	    dup load dup null eq {		%  name null
+		pop {
+		    /ClickFocus {
+			(NeWS/clikfocus.ps) run
+			/ClickFocus click_focus_dict
+		    }
+		    /CursorFocus {
+			(NeWS/cursfocus.ps) run
+			/CursorFocus cursor_focus_dict
+		    }
+		} case 2 copy def		%  name dict
+	    } if				%  name dict
+	} {
+	    /DefaultFocus default_focus_dict	%  unknown -- use default
+	} ifelse exch				%  dict name
+	createevent begin
+	    /Name /SetFocusPolicy def
+	    /Action exch def			%  dict
+	    /ClientData exch def		%
+	    /TimeStamp	lasteventtime
+			minim add minim add def
+	currentdict end sendevent
+    end	% UI_private
+} store
+
+
+/gc_clients {	%  --  GC_CLIENTS  --	; dead focus clients are removed
+    focus_interests {				% cv ev(N,A,C:cv,CD:proc)
+	/ClientData get /State get /zombie eq {	% cv
+	    focus_interests exch undef
+	} {
+	    pop
+	} ifelse
+    } forall
+    currentinputfocus dup null ne {	%  [cv proc]
+	1 get /State get /zombie eq {	%
+	    /InputFocus null store
+	} if
+    } {					%  null
+	pop
+    } ifelse
+} def
+
+
+/default_focus_dict 5 dict dup begin
+    /AddClient {} def
+    /RemoveClient {pop} def
+end def
+
+/DefaultFocus default_focus_dict store
+
+UserProfile /FocusStyle /CursorFocus put
+

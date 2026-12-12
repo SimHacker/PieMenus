@@ -1,0 +1,320 @@
+Subject number: 417
+Subject name: Leonard
+
+Menu LO1:
+Choose # 2 = 'Move'.
+Time:   0.020001 sec    Selected: [No choice]
+Time:   3.099999 sec    Selected: [No choice]
+Time:   2.060000 sec    Selected: # 2 = 'Move'
+Total time:   6.720003 sec 
+
+Menu LO2:
+Choose # 4 = 'Center'.
+Time:   2.440000 sec    Selected: # 3 = 'Skip'
+Time:   2.440001 sec    Selected: # 4 = 'Center'
+Total time:   5.520000 sec 
+
+Menu LO3:
+Choose # 7 = 'Peach'.
+Time:   3.159999 sec    Selected: # 7 = 'Peach'
+Total time:   3.159999 sec 
+
+Menu LO4:
+Choose # 1 = 'Deliver'.
+Time:   1.460001 sec    Selected: # 1 = 'Deliver'
+Total time:   1.460001 sec 
+
+Menu LO5:
+Choose # 5 = 'Shift'.
+Time:   1.520000 sec    Selected: # 5 = 'Shift'
+Total time:   1.520000 sec 
+
+Menu LO1:
+Choose # 8 = 'Property'.
+Time:   1.740003 sec    Selected: # 7 = 'Find'
+Time:   2.760000 sec    Selected: # 6 = 'Again'
+Time:   2.760002 sec    Selected: # 7 = 'Find'
+Time:   2.600001 sec    Selected: # 8 = 'Property'
+Total time:  13.180001 sec 
+
+Menu LO2:
+Choose # 6 = 'Case'.
+Time:   1.620000 sec    Selected: # 6 = 'Case'
+Total time:   1.620000 sec 
+
+Menu LO3:
+Choose # 3 = 'Oranges'.
+Time:   2.160000 sec    Selected: # 3 = 'Oranges'
+Total time:   2.160000 sec 
+
+Menu LO4:
+Choose # 4 = 'Reset'.
+Time:   1.280003 sec    Selected: # 4 = 'Reset'
+Total time:   1.280003 sec 
+
+Menu LO5:
+Choose # 5 = 'Shift'.
+Time:   1.580000 sec    Selected: # 5 = 'Shift'
+Total time:   1.580000 sec 
+
+Menu PO1:
+Choose # 4 = 'Delete'.
+Time:   1.740001 sec    Selected: # 4 = 'Delete'
+Total time:   1.740001 sec 
+
+Menu PO2:
+Choose # 1 = 'Clear'.
+Time:   3.280000 sec    Selected: # 1 = 'Clear'
+Total time:   3.280000 sec 
+
+Menu PO3:
+Choose # 7 = 'Peach'.
+Time:   2.460000 sec    Selected: # 7 = 'Peach'
+Total time:   2.460000 sec 
+
+Menu PO4:
+Choose # 5 = 'Kill'.
+Time:   1.240000 sec    Selected: # 5 = 'Kill'
+Total time:   1.240000 sec 
+
+Menu PO5:
+Choose # 6 = 'Lock'.
+Time:   0.180000 sec    Selected: [No choice]
+Time:   1.320000 sec    Selected: # 6 = 'Lock'
+Total time:   2.420001 sec 
+
+Menu PO1:
+Choose # 3 = 'Copy'.
+Time:   1.220000 sec    Selected: [No choice]
+Time:   1.720002 sec    Selected: # 3 = 'Copy'
+Total time:   3.560001 sec 
+
+Menu PO2:
+Choose # 8 = 'Font'.
+Time:   2.100001 sec    Selected: # 8 = 'Font'
+Total time:   2.100001 sec 
+
+Menu PO3:
+Choose # 2 = 'Spinach'.
+Time:   2.699999 sec    Selected: # 2 = 'Spinach'
+Total time:   2.699999 sec 
+
+Menu PO4:
+Choose # 5 = 'Kill'.
+Time:   1.360001 sec    Selected: # 5 = 'Kill'
+Total time:   1.360001 sec 
+
+Menu PO5:
+Choose # 4 = 'Define'.
+Time:   2.299999 sec    Selected: [No choice]
+Time:   1.900000 sec    Selected: # 4 = 'Define'
+Total time:   4.560001 sec 
+
+Menu PP1:
+Choose # 4 = 'SE'.
+Time:   1.560001 sec    Selected: # 4 = 'SE'
+Total time:   1.560001 sec 
+
+Menu PP2:
+Choose # 1 = 'Up'.
+Time:   1.820001 sec    Selected: # 1 = 'Up'
+Total time:   1.820001 sec 
+
+Menu PP3:
+Choose # 7 = 'Out'.
+Time:   1.540001 sec    Selected: # 7 = 'Out'
+Total time:   1.540001 sec 
+
+Menu PP4:
+Choose # 5 = 'Bottom'.
+Time:   1.500000 sec    Selected: # 5 = 'Bottom'
+Total time:   1.500000 sec 
+
+Menu PP5:
+Choose # 3 = 'Large'.
+Time:   1.920000 sec    Selected: # 3 = 'Large'
+Total time:   1.920000 sec 
+
+Menu PP1:
+Choose # 6 = 'SW'.
+Time:   1.740002 sec    Selected: # 6 = 'SW'
+Total time:   1.740002 sec 
+
+Menu PP2:
+Choose # 8 = 'Close'.
+Time:   1.940001 sec    Selected: # 8 = 'Close'
+Total time:   1.940001 sec 
+
+Menu PP3:
+Choose # 2 = 'Dark'.
+Time:   1.020000 sec    Selected: [No choice]
+Time:   0.920001 sec    Selected: # 2 = 'Dark'
+Total time:   2.980000 sec 
+
+Menu PP4:
+Choose # 5 = 'Bottom'.
+Time:   1.360001 sec    Selected: [No choice]
+Time:   1.480000 sec    Selected: # 5 = 'Bottom'
+Total time:   3.600001 sec 
+
+Menu PP5:
+Choose # 4 = 'Quick'.
+Time:   3.640001 sec    Selected: # 4 = 'Quick'
+Total time:   3.640001 sec 
+
+Menu LL1:
+Choose # 2 = '2'.
+Time:   1.780002 sec    Selected: # 2 = '2'
+Total time:   1.780002 sec 
+
+Menu LL2:
+Choose # 8 = 'Eight'.
+Time:   1.440001 sec    Selected: # 7 = 'Seven'
+Time:   3.600002 sec    Selected: # 6 = 'Six'
+Time:   1.340000 sec    Selected: # 8 = 'Eight'
+Total time:   8.700001 sec 
+
+Menu LL3:
+Choose # 5 = 'Fifth'.
+Time:   2.080002 sec    Selected: # 4 = 'Fourth'
+Time:   3.059999 sec    Selected: # 5 = 'Fifth'
+Total time:   6.100001 sec 
+
+Menu LL4:
+Choose # 1 = 'A'.
+Time:   1.180001 sec    Selected: # 1 = 'A'
+Total time:   1.180001 sec 
+
+Menu LL5:
+Choose # 4 = 'Dragon'.
+Time:   2.160000 sec    Selected: # 4 = 'Dragon'
+Total time:   2.160000 sec 
+
+Menu LL1:
+Choose # 7 = '7'.
+Time:   3.280000 sec    Selected: # 7 = '7'
+Total time:   3.280000 sec 
+
+Menu LL2:
+Choose # 6 = 'Six'.
+Time:   1.840001 sec    Selected: # 6 = 'Six'
+Total time:   1.840001 sec 
+
+Menu LL3:
+Choose # 3 = 'Third'.
+Time:   1.860000 sec    Selected: # 3 = 'Third'
+Total time:   1.860000 sec 
+
+Menu LL4:
+Choose # 5 = 'E'.
+Time:   3.479999 sec    Selected: # 5 = 'E'
+Total time:   3.479999 sec 
+
+Menu LL5:
+Choose # 4 = 'Dragon'.
+Time:   2.240000 sec    Selected: # 4 = 'Dragon'
+Total time:   2.240000 sec 
+
+Menu LP1:
+Choose # 6 = 'SW'.
+Time:   2.400001 sec    Selected: # 6 = 'SW'
+Total time:   2.400001 sec 
+
+Menu LP2:
+Choose # 1 = 'Up'.
+Time:   2.800000 sec    Selected: # 1 = 'Up'
+Total time:   2.800000 sec 
+
+Menu LP3:
+Choose # 4 = 'Active'.
+Time:   1.640000 sec    Selected: # 3 = 'In'
+Time:   1.919999 sec    Selected: # 4 = 'Active'
+Total time:   4.140001 sec 
+
+Menu LP4:
+Choose # 5 = 'Bottom'.
+Time:   1.620001 sec    Selected: # 5 = 'Bottom'
+Total time:   1.620001 sec 
+
+Menu LP5:
+Choose # 8 = 'Slow'.
+Time:   2.160000 sec    Selected: # 8 = 'Slow'
+Total time:   2.160000 sec 
+
+Menu LP1:
+Choose # 3 = 'East'.
+Time:   2.280001 sec    Selected: # 3 = 'East'
+Total time:   2.280001 sec 
+
+Menu LP2:
+Choose # 7 = 'Left'.
+Time:   1.780000 sec    Selected: # 7 = 'Left'
+Total time:   1.780000 sec 
+
+Menu LP3:
+Choose # 2 = 'Dark'.
+Time:   1.120002 sec    Selected: # 2 = 'Dark'
+Total time:   1.120002 sec 
+
+Menu LP4:
+Choose # 5 = 'Bottom'.
+Time:   1.420000 sec    Selected: # 5 = 'Bottom'
+Total time:   1.420000 sec 
+
+Menu LP5:
+Choose # 4 = 'Quick'.
+Time:   3.040000 sec    Selected: # 4 = 'Quick'
+Total time:   3.040000 sec 
+
+Menu PL1:
+Choose # 5 = '5'.
+Time:   1.559999 sec    Selected: # 5 = '5'
+Total time:   1.559999 sec 
+
+Menu PL2:
+Choose # 6 = 'Six'.
+Time:   1.620000 sec    Selected: # 6 = 'Six'
+Total time:   1.620000 sec 
+
+Menu PL3:
+Choose # 3 = 'Third'.
+Time:   1.340000 sec    Selected: # 3 = 'Third'
+Total time:   1.340000 sec 
+
+Menu PL4:
+Choose # 4 = 'D'.
+Time:   1.999999 sec    Selected: # 3 = 'C'
+Time:   1.400000 sec    Selected: # 4 = 'D'
+Total time:   4.180000 sec 
+
+Menu PL5:
+Choose # 1 = 'Ape'.
+Time:   1.660001 sec    Selected: # 1 = 'Ape'
+Total time:   1.660001 sec 
+
+Menu PL2:
+Choose # 7 = 'Seven'.
+Time:   2.600000 sec    Selected: # 7 = 'Seven'
+Total time:   2.600000 sec 
+
+Menu PL3:
+Choose # 5 = 'Fifth'.
+Time:   1.480001 sec    Selected: # 5 = 'Fifth'
+Total time:   1.480001 sec 
+
+Menu PL4:
+Choose # 8 = 'H'.
+Time:   1.420000 sec    Selected: # 8 = 'H'
+Total time:   1.420000 sec 
+
+Menu PL5:
+Choose # 2 = 'Bear'.
+Time:   1.480000 sec    Selected: # 2 = 'Bear'
+Total time:   1.480000 sec 
+
+Menu PL5:
+Choose # 4 = 'Dragon'.
+Time:   1.360000 sec    Selected: # 4 = 'Dragon'
+Total time:   1.360000 sec 
+
+Test completed.

@@ -1,0 +1,82 @@
+%
+%               colors.ps 9.2 88/01/19
+%
+%  A dictionary of standard color names.
+%  Currently the X (X.10V4 lib/rgb) color set.
+%
+
+/RGBcolor { % R G B => color (Takes traditional 0..255 arguments for R G B)
+    3 {255 div 3 1 roll} repeat rgbcolor
+} def
+
+systemdict /ColorDict 100 dict dup begin
+	/Aquamarine		112 219 147 RGBcolor def
+	/MediumAquamarine	50 204 153 RGBcolor def
+	/Black			0 0 0 RGBcolor def
+	/Blue			0 0 255 RGBcolor def
+	/CadetBlue		95 159 159 RGBcolor def
+	/CornflowerBlue		66 66 111 RGBcolor def
+	/DarkSlateBlue		107 35 142 RGBcolor def
+	/LightBlue		191 216 216 RGBcolor def
+	/LightSteelBlue		143 143 188 RGBcolor def
+	/MediumBlue		50 50 204 RGBcolor def
+	/MediumSlateBlue	127 0 255 RGBcolor def
+	/MidnightBlue		47 47 79 RGBcolor def
+	/NavyBlue		35 35 142 RGBcolor def
+	/Navy			35 35 142 RGBcolor def
+	/SkyBlue		50 153 204 RGBcolor def
+	/SlateBlue		0 127 255 RGBcolor def
+	/SteelBlue		35 107 142 RGBcolor def
+	/Coral			255 127 0 RGBcolor def
+	/Cyan			0 255 255 RGBcolor def
+	/Firebrick		142 35 35 RGBcolor def
+	/Gold			204 127 50 RGBcolor def
+	/Goldenrod		219 219 112 RGBcolor def
+	/MediumGoldenrod	234 234 173 RGBcolor def
+	/Green			0 255 0 RGBcolor def
+	/DarkGreen		47 79 47 RGBcolor def
+	/DarkOliveGreen		79 79 47 RGBcolor def
+	/ForestGreen		35 142 35 RGBcolor def
+	/LimeGreen		50 204 50 RGBcolor def
+	/MediumForestGreen	107 142 35 RGBcolor def
+	/MediumSeaGreen		66 111 66 RGBcolor def
+	/MediumSpringGreen	127 255 0 RGBcolor def
+	/PaleGreen		143 188 143 RGBcolor def
+	/SeaGreen		35 142 107 RGBcolor def
+	/SpringGreen		0 255 127 RGBcolor def
+	/YellowGreen		153 204 50 RGBcolor def
+	/DarkSlateGrey		47 79 79 RGBcolor def
+	/DarkSlateGray		47 79 79 RGBcolor def
+	/DimGrey		84 84 84 RGBcolor def
+	/DimGray		84 84 84 RGBcolor def
+	/LightGrey		168 168 168 RGBcolor def
+	/LightGray		168 168 168 RGBcolor def
+	/Khaki			159 159 95 RGBcolor def
+	/Magenta		255 0 255 RGBcolor def
+	/Maroon			142 35 107 RGBcolor def
+	/Orange			204 50 50 RGBcolor def
+	/Orchid			219 112 219 RGBcolor def
+	/DarkOrchid		153 50 204 RGBcolor def
+	/MediumOrchid		147 112 219 RGBcolor def
+	/Pink			188 143 143 RGBcolor def
+	/Plum			234 173 234 RGBcolor def
+	/Red			255 0 0 RGBcolor def
+	/IndianRed		79 47 47 RGBcolor def
+	/MediumVioletRed	219 112 147 RGBcolor def
+	/OrangeRed		255 0 127 RGBcolor def
+	/VioletRed		204 50 153 RGBcolor def
+	/Salmon			111 66 66 RGBcolor def
+	/Sienna			142 107 35 RGBcolor def
+	/Tan			219 147 112 RGBcolor def
+	/Thistle		216 191 216 RGBcolor def
+	/Turquoise		173 234 234 RGBcolor def
+	/DarkTurquoise		112 147 219 RGBcolor def
+	/MediumTurquoise	112 219 219 RGBcolor def
+	/Violet			79 47 79 RGBcolor def
+	/BlueViolet		159 95 159 RGBcolor def
+	/Wheat			216 216 191 RGBcolor def
+	/White			252 252 252 RGBcolor def
+	/Yellow			255 255 0 RGBcolor def
+	/GreenYellow		147 219 112 RGBcolor def
+end put
+

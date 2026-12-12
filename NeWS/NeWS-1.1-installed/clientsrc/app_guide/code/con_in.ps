@@ -1,0 +1,5 @@
+/uniquecid {	% create a unique id number
+     currentcid 1 add	% increment /currentcid 
+     /currentcid 1 index	% /currentcid currentcid
+     store	% store value in /currentcid
+} def

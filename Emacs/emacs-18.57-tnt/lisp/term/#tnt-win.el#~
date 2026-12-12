@@ -1,0 +1,265 @@
+;; tnt interface for GNU Emacs.
+;;
+;; Author:	Chris Maio
+;; Modified:	Don Hopkins
+;; Last edit:	Apr 10 1991
+
+(defvar tnt-max-selection-size 1024
+  "*Maximum size text selection we will make available to tnt clients.
+Large values will crash clients not prepared to handle large blocks of text.")
+
+;; A-list containing the valid tnt options.
+(setq command-switch-alist
+      (append '(("-origin" . tnt-option-origin)
+		("-xy" . tnt-option-origin)
+		("-dimensions" . tnt-option-dimensions)
+		("-size" . tnt-option-dimensions)
+		("-framelabel" . tnt-option-framelabel)
+		("-fl" . tnt-option-framelabel))
+	      command-switch-alist))
+
+(defun tnt-option-arg (type)
+  (let ((result (car command-line-args-left)))
+    (setq command-line-args-left (cdr command-line-args-left))
+    (cond ((eq type 'string) result)
+	  ((eq type 'int) (string-to-int result)))))
+
+(defun tnt-option-origin (ignored)
+  (tnt-set-origin (tnt-option-arg 'int) (tnt-option-arg 'int)))
+
+(defun tnt-option-dimensions (rest)
+  (tnt-set-dimensions (tnt-option-arg 'int) (tnt-option-arg 'int)))
+
+(defun tnt-option-framelabel (rest)
+  (tnt-set-framelabel (tnt-option-arg 'string)))
+
+(defun tnt-set-i&d-line-ok (bool)
+  "Specify whether it's ok to use hardware insert- and delete-line functions.
+Disable this if you don't like what happens in partially-obscured windows.
+See \"tnt-set-scroll-region-ok.\""
+  (interactive (list (y-or-n-p "Use insert- and delete-line functions? ")))
+  (tnt-set-option 1 bool))
+
+(defun tnt-set-i&d-char-ok (bool)
+  "Specify whether it's ok to use rasterops to move characters on the display.
+This function doesn't really work."
+  (interactive (list (y-or-n-p "Use insert- and delete-char functions? ")))
+  (tnt-set-option 2 bool))
+
+(defun tnt-set-scroll-region-ok (bool)
+  "Specify whether it's ok to use the display hardware's scrolling function.
+Hardware scrolling looks better but currently causes odd behavior in
+partially-obscured windows.  See \"tnt-set-i&d-line-ok.\""
+  (interactive (list (y-or-n-p "Use scroll regions? ")))
+  (tnt-set-option 3 bool))
+
+(defun tnt-set-window-retained (retain)
+  "Specify whether or not the tnt window should be retained.
+Retained windows behave better in some circumstances, but worse in others;
+among other things, scrolling and line-insert/delete functions may be
+noticably slower in obscured, retained windows."
+  (interactive (list (y-or-n-p "Retain this window? ")))
+  (tnt-set-option 4 retain))
+
+(defun tnt-set-input-policy (stuff)
+  "If ARG is non-nil, \"stuff\" text rather than using insert-string.
+When copying \"selections\" into the Emacs tnt window, \"stuffing\" text
+simulates typein, while insertion is similar to yanking text."
+  (interactive
+   (list
+    (y-or-n-p "tnt Selections should \"Stuff\" rather than \"Insert\"? ")))
+  (tnt-set-option 5 stuff))
+
+;; Input event handling
+;;
+;; Note: I have no idea what the differences between Primary, Secondary,
+;; and Shelf Selections are, so Emacs current only supports one selection.
+
+(setq tnt-b-marker (make-marker)
+      tnt-z-marker (make-marker))
+
+;; tnt input handler indicates event info available with C-x NUL
+(define-key global-map "\C-x\C-@" 'tnt-handle-event)
+
+;; tnt-next-event returns one of the following:
+;;
+;;	(0 string)			; execute string
+;;	(1 string)			; insert string
+;;	(2 rank size x y)		; set-selection-at
+;;	(3 rank size x y)		; extend-selection-to
+;;
+;; This is just a rough cut at provide simple copy/paste functions.
+;; I've never used SunView so I have no idea what this "selection service"
+;; stuff is all about.  Briefly, SetSelectionAt (normally the left mouse
+;; button) starts a new selection, and ExtendSelectionTo (middle button)
+;; grows it or shrinks it, setting the "mark" appropriately.  The tnt
+;; function keys can then be used to copy the selection to the "shelf" and
+;; paste it into another window.
+;; 
+;; You can also use (tnt-set-selection 0 1 "your string here") to make
+;; arbitrary strings available to the NeWS server.
+
+(setq tnt-track-name-alist
+      '((0 . point) (1 . adjust) (2 . menu) (3 . help) (4 . function)))
+
+(setq tnt-track-action-alist
+      '((0 . down) (1 . move) (2 . up) (3 . cancel) (4 . rest) (5 . timer)
+	(6 . click) (7 . double-click) (8 . triple-click) (9 . quad-click)))
+
+(setq tnt-track-window nil)
+(setq tnt-track-x 0)
+(setq tnt-track-y 0)
+
+(defun tnt-handle-event nil
+  "Handle a tnt input event.  Don't call this function."
+  (interactive)
+  (let ((elist (tnt-next-event)))
+    (cond
+     ((null elist))
+     ((eq (car elist) 0)		; string insertion request
+      (push-mark) (insert-string (nth 1 elist)))
+     ((eq (car elist) 1)		; command execution request
+      (eval (car (read-from-string (concat "(" (nth 1 elist) ")")))))
+     (t
+ (setq e elist)
+      (let*
+       ((name (cdr (assoc (nth 1 elist) tnt-track-name-alist)))
+	(action (cdr (assoc (nth 2 elist) tnt-track-action-alist)))
+	(x (nth 3 elist)) (y (nth 4 elist))
+	(wat (window-at x y))
+	(window (nth 0 wat))
+	(wx (nth 1 wat))
+	(wy (nth 2 wat)))
+       ;; Mouse down in buffer body
+       (cond
+	((null window))
+	((eq action 'down)
+	 (setq tnt-track-window window)
+	 (setq tnt-track-x x)
+	 (setq tnt-track-y y)
+	 (if (tnt-coordinates-in-modeline-p x y)
+	     ;; Mouse-down in mode line should call a per-buffer function
+	     (select-window window)
+	     (progn
+	      (tnt-move-to x y)
+	      (tnt-send-tracking-region)
+	      (push-mark))))
+	((eq action 'move)
+	 (if (eq window tnt-track-window)
+	     (progn
+	      (tnt-move-to x y)
+	      (if (<= wy 0)
+		  (progn
+		   (scroll-down 1)
+		   (tnt-send-tracking-region)
+		   (sit-for 1)
+		   )
+		  (progn
+		   (if (>= wy
+			   (- (window-height window) 1))
+		       (progn
+			(scroll-up 1)
+			(tnt-send-tracking-region)
+			(sit-for 1)
+			)
+		       (progn
+			)))))
+	     (save-excursion
+	      (select-window tnt-track-window)
+	      (if (< y tnt-track-y)
+		  (scroll-down 2)
+		  (scroll-up 2))
+	      (tnt-send-tracking-region)
+	      (sit-for 1)
+	      )))
+	((eq action 'up)
+	 (if (eq window tnt-track-window)
+	     (let ((m (mark)))
+	      (tnt-move-to x y)
+	      (push-mark)
+	      (goto-char m))))))))))
+
+(setq line-widths nil)
+
+(defun tnt-send-tracking-region ()
+  (let* ((win (selected-window))
+	 (edges (window-edges win))
+	 (width (window-width win))
+	 (height (window-height win))
+	 (line 0)
+	 (col 0)
+	 (rest 0)
+	 (done nil)
+	 )
+	(setq line-widths nil)
+	(save-excursion
+	 (while (< line (- height 1))
+		(beginning-of-line)
+		(move-to-window-line line)
+		(setq col (current-column))
+		(end-of-line)
+		(setq rest (- (current-column) col))
+		(setq line-widths
+		      (append line-widths
+			      (if done
+				  '("0")
+				  (list (concat (min rest (- width 1))
+						(if (and (not (eobp))
+							 (< rest (- width 1)))
+						    ".5" ""))))))
+		(if (eobp) (setq done t))
+		(setq line (+ line 1))
+		)
+	 (switch-to-buffer "*tnt-tracking-region*")
+	 (erase-buffer)
+	 (mapcar '(lambda (n) (insert-string (concat n " ")))
+		 edges)
+	 (insert-string "\n[ ")
+	 (mapcar '(lambda (n) (insert-string (concat n " ")))
+		 line-widths)
+	 (insert-string "]\nSetTrackingRegion\n")
+	 (tnt-send-PostScript (buffer-substring (point-min) (point-max)))
+	 )
+	)
+)
+
+(defun tnt-coordinates-in-modeline-p (x y)
+  "Return the window whose modeline occupies screen COLUMN and ROW, or NIL."
+  (let* ((windowxy (window-at x y))
+	 (window (car windowxy))
+	 (wy (nth 2 windowxy)))
+    (and window
+	 (eq (- (window-height window) 1) wy)
+	 window)))
+
+(defun tnt-move-to (x y)
+  "Move the cursor to X Y in the appropriate window."
+  (let ((windowlist (window-at x y)))
+    (and windowlist
+	 (select-window (car windowlist))
+	 (move-to-window-line (nth 2 windowlist))
+	 (move-to-column (nth 1 windowlist)))))
+
+(defun tnt-put-region nil
+  "Copy the current region the tnt Shelf Selection."
+  (interactive)
+  (tnt-set-selection 2 1 (buffer-substring (region-beginning) (region-end))))
+
+(defun tnt-put-text (s)
+  "Copy STRING to the tnt Shelf Selection."
+  (tnt-set-selection 2 1 s))
+
+(defun tnt-get-text nil
+  "Paste the tnt Shelf Selection into the current buffer at point."
+  (interactive)
+)
+
+(if (eq window-system 'tnt)
+    (progn
+      (setq suspend-hook
+	    '(lambda nil
+	       (error "You can't suspend Emacs in a tnt window.")))
+      (if (boundp 'window-system-version)
+	  (setq window-setup-hook 'tnt-map-window)
+	(setq term-setup-hook 'tnt-map-window))
+      (run-hooks 'tnt-setup-hook)))

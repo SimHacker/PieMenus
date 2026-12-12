@@ -1,0 +1,126 @@
+Objects:
+
+		  word    
+	region		expression
+    page			line
+	sentence	paragraph
+		character
+
+
+directory file
+window buffer
+
+character
+word
+	forward
+	back
+
+	kill>
+	<kill
+
+	transpose
+	mark
+	
+	case
+	spell
+
+sentence
+expression
+line
+paragraph
+page
+region
+	kill
+	copy
+
+	case
+	spell
+
+	narrow
+	widen
+
+	write
+	filter
+	
+buffer
+file
+directory
+cursor
+mark
+mark ring
+window
+register
+function
+variable
+key
+kill ring
+tag
+abbrev
+process
+library
+comment
+syntax table entries
+menu
+rectangle
+macro
+tab
+error
+argument
+string
+character
+integer
+
+Commands:
+
+help
+describe
+mode
+replace
+search
+change case
+indent
+balance
+transpose
+kill
+delete
+forward
+back
+up
+down
+list
+show
+edit
+move
+execute
+load
+compile
+quit
+exit
+suspend
+save
+copy
+rename
+yank
+visit
+find
+print
+scroll
+narrow
+widen
+modify
+unmodify
+read-only
+read-write
+quote
+undo
+redisplay
+grow
+shrink
+complete
+repeat
+mark
+revert
+spell
+
+Mail:
+

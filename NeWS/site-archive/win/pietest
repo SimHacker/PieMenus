@@ -1,0 +1,409 @@
+Choose "label"
+10 menus per cell
+6 cells
+randomize order of cells
+
+create menu-sequence
+
+  PL1-mh , PL2-mh , PL3-mh , PL4-mh , PL5-mh , PL6-mh , PL7-mh ,
+  PL8-mh , PL9-mh , PL10-mh , 
+
+  LL1-mh , LL2-mh , LL3-mh , LL4-mh , LL5-mh , LL6-mh , LL7-mh ,
+  LL8-mh , LL9-mh , LL10-mh ,
+
+  PO1-mh , PO2-mh , PO3-mh , PO4-mh , PO5-mh , PO6-mh , PO7-mh ,
+  PO8-mh , PO9-mh , PO10-mh ,
+
+  LO1-mh , LO2-mh , LO3-mh , LO4-mh , LO5-mh , LO6-mh , LO7-mh ,
+  LO8-mh , LO9-mh , LO10-mh ,
+
+  PP1-mh , PP2-mh , PP3-mh , PP4-mh , PP5-mh , PP6-mh , PP7-mh ,
+  PP8-mh , PP9-mh , PP10-mh ,
+
+  LP1-mh , LP2-mh , LP3-mh , LP4-mh , LP5-mh , LP6-mh , LP7-mh ,
+  LP8-mh , LP9-mh , LP10-mh ,
+
+piemenu = "Control" <0,-60> {
+Start:			f.beep
+Pie 1:			f.beep
+Pie 2:			f.beep
+Nothing:		f.beep
+PullDown 2:		f.beep
+PullDown 1:		f.beep
+}
+
+pulldownmenu = "Demo PullDown Menu" {
+Rook:		^"Rook"
+Knight:		^"Knight"
+Bishop:		^"Bishop"
+Queen:		^"Queen"
+King:		^"King"
+Bishop:		^"Bishop"
+Knight:		^"Knight"
+Rook:		^"Rook"
+}
+
+menu = "Demo Pie Menu" {
+Hearts:		^"Hearts"
+Ace:		^"Ace"
+Clubs:		^"Clubs"
+King:		^"King"
+Diamonds:	^"Diamonds"
+Queen:		^"Queen"
+Spades:		^"Spades"
+Jack:		^"Jack"
+}
+
+pulldownmenu = "Practice PullDown Menu" {
+2nd:		f.beep
+Right:		f.beep
+1st:		f.beep
+Foul:		f.beep
+Home:		f.beep
+Foul:		f.beep
+3rd:		f.beep
+Left:		! "date > test"
+}
+
+menu = "Practice Pie Menu" {
+Wednesday:	! "date > test"
+Thursday:	f.beep
+Friday:		f.beep
+Saturday:	f.beep
+Today:		f.beep
+Sunday:		f.beep
+Monday:		f.beep
+Tuesday:	f.beep
+}
+
+
+piemenu = "PL1" {
+1:		f.beep
+2:		f.beep
+3:		f.beep
+4:		f.beep
+5:		f.beep
+6:		f.beep
+7:		f.beep
+8:		! "date >> test"
+}
+
+piemenu = "PL2" {
+One:		f.beep
+Two:		f.beep
+Three:		f.beep
+Four:		f.beep
+Five:		f.beep
+Six:		f.beep
+Seven:		! "date >> test"
+Eight:		f.beep
+}
+
+piemenu = "PL3" {
+First:		f.beep
+Second:		! "date >> test"
+Third:		f.beep
+Fourth:		f.beep
+Fifth:		f.beep
+Sixth:		f.beep
+Seventh:	f.beep
+Eighth:		f.beep
+}
+
+piemenu = "PL4" {
+A:		f.beep
+B:		! "date >> test"
+C:		f.beep
+D:		f.beep
+E:		f.beep
+F:		f.beep
+G:		f.beep
+H:		f.beep
+}
+
+piemenu = "PL5" {
+Ape:		f.beep
+Bear:		f.beep
+Cat:		f.beep
+Dragon:		! "date >> test"
+Elephant:	f.beep
+Fish:		f.beep
+Giraffe:	f.beep
+Horse:		f.beep
+}
+
+piemenu = "PO1" {
+Print:		f.beep
+Move:		! "date >> test"
+Copy:		f.beep
+Delete:		f.beep
+Undo:		f.beep
+Again:		f.beep
+Find:		f.beep
+Property:	f.beep
+}
+
+piemenu = "PO2" {
+Clear:		f.beep
+Next:		f.beep
+Skip:		f.beep
+Center:		! "date >> test"
+Bold:		f.beep
+Case:		f.beep
+Italic:		f.beep
+Font:		f.beep
+}
+
+piemenu = "PO3" {
+Apples:		f.beep
+Spinach:	f.beep
+Oranges:	f.beep
+Pears:		f.beep
+Beets:		f.beep
+Tomato:		f.beep
+Peach:		! "date >> test"
+Cabbage:	f.beep
+}
+
+piemenu = "PO4" {
+Deliver:	f.beep
+Another:	f.beep
+Destroy:	f.beep
+Reset:		f.beep
+Kill:		f.beep
+Abort:		f.beep
+Start:		f.beep
+Change:		! "date >> test"
+}
+
+piemenu = "PO5" {
+Create:		f.beep
+Stop:		f.beep
+Expand:		f.beep
+Define:		f.beep
+Shift:		f.beep
+Lock:		f.beep
+Search:		f.beep
+Quit:		! "date >> test"
+}
+
+piemenu = "PP1" {
+North:		f.beep
+NE:		f.beep
+East:		f.beep
+SE:		f.beep
+South:		f.beep
+SW:		! "date >> test"
+West:		f.beep
+NW:		f.beep
+}
+
+piemenu = "PP2" {
+Up:		f.beep
+Black:		f.beep
+Right:		f.beep
+Open:		f.beep
+Down:		! "date >> test"
+White:		f.beep
+Left:		f.beep
+Close:		f.beep
+}
+
+piemenu = "PP3" {
+Full:		f.beep
+Dark:		f.beep
+In:		f.beep
+Active:		! "date >> test"
+Empty:		f.beep
+Light:		f.beep
+Out:		f.beep
+Inactive:	f.beep
+}
+
+piemenu = "PP4" {
+Top:		f.beep
+Fat:		f.beep
+Tall:		f.beep
+Old:		f.beep
+Bottom:		! "date >> test"
+Thin:		f.beep
+Short:		f.beep
+Young:		f.beep
+}
+
+piemenu = "PP5" {
+High:		f.beep
+More:		f.beep
+Large:		f.beep
+Quick:		f.beep
+Low:		! "date >> test"
+Less:		f.beep
+Small:		f.beep
+Slow:		f.beep
+}
+
+pulldownmenu = "LL1" {
+1:		f.beep
+2:		f.beep
+3:		f.beep
+4:		f.beep
+5:		f.beep
+6:		f.beep
+7:		f.beep
+8:		! "date >> test"
+}
+
+pulldownmenu = "LL2" {
+One:		f.beep
+Two:		f.beep
+Three:		f.beep
+Four:		f.beep
+Five:		f.beep
+Six:		f.beep
+Seven:		! "date >> test"
+Eight:		f.beep
+}
+
+pulldownmenu = "LL3" {
+First:		f.beep
+Second:		! "date >> test"
+Third:		f.beep
+Fourth:		f.beep
+Fifth:		f.beep
+Sixth:		f.beep
+Seventh:	f.beep
+Eighth:		f.beep
+}
+
+pulldownmenu = "LL4" {
+A:		f.beep
+B:		! "date >> test"
+C:		f.beep
+D:		f.beep
+E:		f.beep
+F:		f.beep
+G:		f.beep
+H:		f.beep
+}
+
+pulldownmenu = "LL5" {
+Ape:		f.beep
+Bear:		f.beep
+Cat:		f.beep
+Dragon:		! "date >> test"
+Elephant:	f.beep
+Fish:		f.beep
+Giraffe:	f.beep
+Horse:		f.beep
+}
+
+pulldownmenu = "LO1" {
+Print:		f.beep
+Move:		! "date >> test"
+Copy:		f.beep
+Delete:		f.beep
+Undo:		f.beep
+Again:		f.beep
+Find:		f.beep
+Property:	f.beep
+}
+
+pulldownmenu = "LO2" {
+Clear:		f.beep
+Next:		f.beep
+Skip:		f.beep
+Center:		! "date >> test"
+Bold:		f.beep
+Case:		f.beep
+Italic:		f.beep
+Font:		f.beep
+}
+
+pulldownmenu = "LO3" {
+Apples:		f.beep
+Spinach:	f.beep
+Oranges:	f.beep
+Pears:		f.beep
+Beets:		f.beep
+Tomato:		f.beep
+Peach:		! "date >> test"
+Cabbage:	f.beep
+}
+
+pulldownmenu = "LO4" {
+Deliver:	f.beep
+Another:	f.beep
+Destroy:	f.beep
+Reset:		f.beep
+Kill:		f.beep
+Abort:		f.beep
+Start:		f.beep
+Change:		! "date >> test"
+}
+
+pulldownmenu = "LO5" {
+Create:		f.beep
+Stop:		f.beep
+Expand:		f.beep
+Define:		f.beep
+Shift:		f.beep
+Lock:		f.beep
+Search:		f.beep
+Quit:		! "date >> test"
+}
+
+pulldownmenu = "LP1" {
+North:		f.beep
+NE:		f.beep
+East:		f.beep
+SE:		f.beep
+South:		f.beep
+SW:		! "date >> test"
+West:		f.beep
+NW:		f.beep
+}
+
+pulldownmenu = "LP2" {
+Up:		f.beep
+Black:		f.beep
+Right:		f.beep
+Open:		f.beep
+Down:		! "date >> test"
+White:		f.beep
+Left:		f.beep
+Close:		f.beep
+}
+
+pulldownmenu = "LP3" {
+Full:		f.beep
+Dark:		f.beep
+In:		f.beep
+Active:		! "date >> test"
+Empty:		f.beep
+Light:		f.beep
+Out:		f.beep
+Inactive:	f.beep
+}
+
+pulldownmenu = "LP4" {
+Top:		f.beep
+Fat:		f.beep
+Tall:		f.beep
+Old:		f.beep
+Bottom:		! "date >> test"
+Thin:		f.beep
+Short:		f.beep
+Young:		f.beep
+}
+
+pulldownmenu = "LP5" {
+High:		f.beep
+More:		f.beep
+Large:		f.beep
+Quick:		f.beep
+Low:		! "date >> test"
+Less:		f.beep
+Small:		f.beep
+Slow:		f.beep
+}
+

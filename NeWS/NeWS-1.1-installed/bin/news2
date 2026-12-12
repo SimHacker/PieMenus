@@ -1,0 +1,12 @@
+#!/bin/csh -f
+setenv FRAMEBUFFER /dev/bwtwo
+setenv NEWSHOME /usr/NeWS
+set path=($NEWSHOME/bin $NEWSHOME/demo `pwd`/bin $path)
+setenv PATH $NEWSHOME/bin:$NEWSHOME/demo:`pwd`/bin:$PATH
+set PSout = ~/PS.out
+set PSpid = ~/PS.pid
+limit core 0
+rm -f $PSout $PSpid
+echo $$ > $PSpid
+switcher -e 1
+exec news_server >&$PSout

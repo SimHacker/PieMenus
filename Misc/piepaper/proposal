@@ -1,0 +1,325 @@
+	Date:		April 10, 1988
+	To:		Members of the Technical Writing Class
+	From:		Don Hopkins
+	Subject: 	Proposal to investigate interaction techniques and display 
+			styles appropriate for the application of pie menus to
+			window management.
+	
+	
+	Pie menus are a fast, accurate way of selecting commands from a list
+	of options shown on the screen, by using a mouse to point and click at
+	the desired selection.
+	
+	Pressing a mouse button causes a menu to be displayed, centered on the
+	cursor location. The menu choices are positioned in a circle around
+	the cursor, which is initially located in a small inactive region at
+	the menu center. Each choice is adjacent to the cursor, but in a
+	different direction. Moving the cursor in the direction of one of the
+	choices and releasing the button selects an item from the menu.
+	
+	The selection is defined by the direction of mouse movement between
+	the clicks of the button. Since the target regions of the menu choices
+	are shaped like the slices of a pie, the accuracy of selection becomes
+	more precise as the cursor is moved further away from the menu center.
+	The distance of movement is independent of the direction, so it may
+	serve to modify the choice.
+	
+	In a graphical environment supporting multiple overlapping windows on
+	the screen, such as the NeWS window system (Gosling, 1985), pie menus
+	can be a very effective interaction technique for window management.
+	They can be used to issue commands to move and resize windows, invoke
+	programs, and control the environment in many ways.
+	
+	_P_R_O_P_O_S_A_L
+	
+	I propose to investigate display styles and interaction techniques
+	that make pie menus easier to use, and to apply the techniques towards
+	the development of a set of window management menus, designed to be
+	quick, reliable, simple to learn, and easy to remember.
+	
+	_R_A_T_I_O_N_A_L _A_N_D _S_I_G_N_I_F_I_C_A_N_C_E
+	
+	In an experiment comparing the selection time and error rates of pie
+	menus and traditional linear menus (Callahan, Hopkins, Weiser, &
+	Shneiderman, 1988), Jack Callahan found that novice computer users
+	could make selection faster and more accurately from pie menus than
+	from linear menus.
+	
+	There are certain types of task for which the circular layout of a pie
+	menu is especially appropriate. They're useful in situations with
+	pairs of complementary menu items, which can be placed in opposite
+	directions, and orthogonal pairs, which can be placed at right angles.
+	There are other types of groupings that are very appropriate in a
+	circular layout, such as directions, in a compass rose, or hours,
+	minutes, and seconds, in a clock face (Hopkins, Callahan, & Weiser,
+	1987).
+	
+	Grouping menu selections into logically related nested sub-menus makes
+	the menus smaller, thus easier to select from, and makes the choices
+	easier to find (Barnard et all, 1977; Liebelt at all, 1982; McDonald
+	et all, 1983; Miller, 1981). Pie menus work very well for nested menu
+	selection, especially for experienced users. They have a nice
+	kinesthetic feel, and make good use of muscle memory. You remember a
+	path through a tree of nested menus as a series of directions,
+	somewhat like navigating from room to room.  Since menu selection is
+	defined by direction, and delimited by mouse clicks, you can rapidly
+	mouse ahead through familiar menus, without having to look at the
+	screen.  The physical gestures of menu selection "chunk" together into
+	higher level actions, which are easy for experienced users to perform
+	automatically (Buxton, 1986).
+	
+	Another important factor is the style in which the menu is graphically
+	displayed.  The appropriate use of icons and pictograms, the
+	highlighting style, and the layout of the labels can work together to
+	make the meaning of the menu choices more appearant (Barnard, 1984;
+	Billingsley, 1982; Card, 1982; Foley et all, 1974).  It is important
+	to develop a consistant, concise visual language for expressing pie
+	menu functionality.
+	
+	Window management tasks are typically done quite frequently, so it is
+	beneficial if they are quick, reliable, simple to learn, and easy to
+	remember.
+	
+	_P_R_O_C_E_D_U_R_E
+	
+	To investigate interaction techniques and display styles appropriate
+	for the application of pie menus to window management, the following
+	will be done:
+	
+	1.	Conduct a literature search (partial bibliography attached).
+	
+	2.	Send a letter of inquiry sent to Lyn Bartram, a researcher at
+		the Computer Graphics Lab, at the University of Waterloo,
+		where pie menus have been used in a paint program.
+	
+	3.	Continue implementation and evaluation of experimental pie
+		menu interaction techniques, using the NeWS window system.
+	
+	4.	Distribute my implementation of pie menus for the NeWS window
+		system, so that people may try them out and use them in their
+		own applications, and hopefully give me feedback in the form
+		of comments, complaints, and suggestion.
+	
+	5.	Interview David Rosenthal, of Sun Microsystems, one of the
+		implementors of NeWS, who has done much research into window
+		management techniques.
+	
+	It is well worth it to invest time and attention in developing quick,
+	reliable, simple to learn, and easy to remember interaction
+	techniques.  Poorly designed user interfaces can make computers
+	frustrating and hard to use.  The application of practical, intuitive,
+	and efficient pie menu techniques to commonly performed tasks such as
+	window management can save users a lot of time and effort, and make
+	operating a computer a much more enjoyable experience.  Since users
+	spend much more time interacting with a system than implementors spend
+	developing and programming its user interface, it is important that
+	the implementor's time is well invested.  I therefore urge you to
+	accept this research proposal, so that that the results of the work
+	can be made freely and widely available for the advantage of others.
+	
+	
+	_B_I_B_L_I_O_G_R_A_P_H_Y
+	
+	Abelson, Harold, & DiSessa, Andrea. (1981). _T_u_r_t_l_e _G_e_o_m_e_t_r_y, MIT
+		Press. 
+	
+	Barnard, P., & Marcel, T. (1984). Representation and understanding
+		in the use of symbols and pictograms.  In Easterby, R., &
+		Zwaga, H. (Eds.), _I_n_f_o_r_m_a_t_i_o_n _D_e_s_i_g_n, Chichester: Wiley, pp. 
+		37-75.
+	
+	Barnard, P. K., Morton, J., Long, J. B., & Ottley, E. A. (1977).
+		Planning Menus for Display: Some Effects of Their Structure
+		and Content on User Performance.  _D_i_s_p_l_a_y_s _f_o_r _M_a_n_-_M_a_c_h_i_n_e
+		_S_y_s_t_e_m_s, IEE Publication No. 150, pp. 130-133.
+	
+	Billingsley, P. A. (1982). Navigation Through Hierarchical Menu
+		Structures: Does it Help to Have a Map?  _I_n _P_r_o_c_e_e_d_i_n_g_s _o_f
+		_t_h_e _H_u_m_a_n _F_a_c_t_o_r_s _S_o_c_i_e_t_y _2_6_t_h _A_n_n_u_a_l _M_e_e_t_i_n_g, Santa Monica,
+		CA: Human Factors Society, pp. 103-107
+	
+	Brown, C. M., Brown, D. B., Burkleo, H. V., Mangelsdorf, J. E.,
+		Olsen, R. A., and Perkins, R. D. (1983, June 15). _H_u_m_a_n
+		_F_a_c_t_o_r_s _E_n_g_i_n_e_e_r_i_n_g _S_t_a_n_d_a_r_d_s _f_o_r _I_n_f_o_r_m_a_t_i_o_n _P_r_o_c_e_s_s_i_n_g
+		_S_y_s_t_e_m_s (LMSC-D877141).
+	
+	Buxton, William. (1982, May). An Informal Study of
+		Selection-Positioning Tasks. _P_r_o_c_. _o_f _G_r_a_p_h_i_c_s _I_n_t_e_r_f_a_c_e_,
+		_'_8_2, Toronto, pp. 323-345.
+	
+	Buxton, William. (1983, January). Lexical and Pragmatic
+		Considerations of Input Structures. _C_o_m_p_u_t_e_r _G_r_a_p_h_i_c_s,
+		_1_7(1), pp. 31-37.
+	
+	Buxton, William. (1986, September). Chunking and Phrasing and the
+		Design of Human-Computer Dialogues. _P_r_o_c_e_e_d_i_n_g_s _o_f _t_h_e _I_F_I_P
+		_W_o_r_l_d _C_o_m_p_u_t_e_r _C_o_n_g_r_e_s_s, Dublin, Ireland.
+	
+	Callahan, Jack, Hopkins, Don, Weiser, Mark, & Shneiderman, Ben.	(1988). 
+		_A _C_o_m_p_a_r_i_t_i_v_e _A_n_a_l_y_s_i_s _o_f _P_i_e _M_e_n_u _P_e_r_f_o_r_m_a_n_c_e. To be
+		presented at the CHI'88 conference in Washington D.C., May
+		1988. 
+	
+	Card, S. (1982, March). User Perceptual Mechanisms in the Search of
+		Computer Command Menus. _P_r_o_c_. _H_u_m_a_n _F_a_c_t_o_r_s _i_n _C_o_m_p_u_t_e_r
+		_S_y_s_t_e_m_s _C_o_n_f_., Washington D.C.: ACM, pp. 20-24.
+	
+	Dray, S. M., Ogden, W. G., & Vestewig, R. E. (1981). Measuring
+		performance with a menu-selection human-computer interface.
+		In _P_r_o_c_e_e_d_i_n_g_s _o_f _t_h_e _H_u_m_a_n _F_a_c_t_o_r_s _S_o_c_i_e_t_y _2_5_t_h _A_n_n_u_a_l
+		_M_e_e_t_i_n_g, Santa Monica, CA: Human Factors Society, pp.
+		746-748.
+	
+	English, William K., Englebart, Douglas C., & Berman, Melvyn L.
+		(1967, March). Display-Selection Techniques for Text
+		Manipulation.  _I_E_E_E _T_r_a_n_s_a_c_t_i_o_n_s _o_n _H_u_m_a_n _F_a_c_t_o_r_s _i_n
+		_E_l_e_c_t_r_o_n_i_c_s_, _H_F_E_-_8, _1 pp. 5-15.
+	
+	Evans, Kenneth B., Tanner, Peter P., & Wein, Marceli. (1981 August).
+		Tablet-Based Valuators That Provide One, Two, or Three Degrees
+		of Freedom.  _C_o_m_p_u_t_e_r _G_r_a_p_h_i_c_s, _1_5(3), pp. 91.
+	
+	Foley, J. D. (1977). Graphical Output and Input capabilities
+		[session summary]. In S. Treu (Ed.), _P_r_o_c_. _o_f _U_s_e_r_-_O_r_i_e_n_t_e_d
+		_D_e_s_i_g_n _o_f _I_n_t_e_r_a_c_t_i_v_e _G_r_a_p_h_i_c_s _S_y_s_t_e_m_s, pp. 119-120.
+	
+	Foley, J. D., & Wallace, Victor L. (1974, April). The Art of
+		Natural Graphic Man-Machine Communication. _P_r_o_c_e_e_d_i_n_g_s _I_E_E_E,
+		_6_2(4), pp. 462-471.
+	
+	Foley, J. D., & Van Dam, A. (1982). _F_u_n_d_a_m_e_n_t_a_l_s _o_f _I_n_t_e_r_a_c_t_i_v_e
+		_C_o_m_p_u_t_e_r _G_r_a_p_h_i_c_s. Reading, MA: Addison-Wesley.
+	
+	Gilfoil, D. M. (1982). Warming up to computers: A study of cognitive
+		and affective interaction over time.  In _P_r_o_c_e_e_d_i_n_g_s _o_f
+		_C_o_n_f_e_r_e_n_c_e _o_n _H_u_m_a_n _F_a_c_t_o_r_s _i_n _C_o_m_p_u_t_e_r _S_y_s_t_e_m_s, Washington,
+		DC: ACM, pp. 245-250.
+	
+	Good, M. D., Whiteside, J. A., Wixon, D. R., & Jones, S. J.
+		(1984). Building a user-derived interface. _C_o_m_m_u_n_i_c_a_t_i_o_n_s _o_f
+		_t_h_e _A_C_M, _2_7, pp. 1032-1043.
+	
+	Goodwin, N. C. (1975). Cursor positioning on an electronic display
+		using lightpen, lightgun, or keyboard for three basic tasks.
+		_H_u_m_a_n _F_a_c_t_o_r_s, _1_7, pp. 289-295.
+	
+	Gosling, James. (1985).  SunDew - A Distributed and Extensible
+		Window System. In Hopgood, Duce, Fielding, Robinson, Williams
+		(Ed.), _M_e_t_h_o_d_o_l_o_g_y _o_f _W_i_n_d_o_w _M_a_n_a_g_m_e_n_t_, _P_r_o_c_e_e_d_i_n_g_s _o_f _a_n
+		_A_l_v_e_y _W_o_r_k_s_h_o_p, Abingdon UK: Springer-Verlag, pp. 47-57. 
+	
+	Herot, Christopher F., & Weinzapfel, Guy. (1978, August). One-Point
+		Touch Input of Vector Information for Computer Displays
+		_C_o_m_p_u_t_e_r _G_r_a_p_h_i_c_s, _1_2(3), pp. 210.
+	
+	Hopkins, Don. (1987, September). Directional Selection is Easy as Pie
+		Menus! [Summary of Work-in-Progress talk at Phoenix Usenix
+		Conference.]  Published in _;_l_o_g_i_n_: _T_h_e _U_S_E_N_I_X _A_s_s_o_c_i_a_t_i_o_n
+		_N_e_w_s_l_e_t_t_e_r, _1_2(5), pp. 31-32.
+	
+	Hopkins, Don, Callahan, Jack, & Weiser, Mark. (1987). Pies:
+		_I_m_p_l_e_m_e_n_t_a_t_i_o_n_, _E_v_a_l_u_a_t_i_o_n_, _a_n_d _A_p_p_l_i_c_a_t_i_o_n _o_f _C_i_r_c_u_l_a_r _M_e_n_u_s.
+		(Paper in preparation. Draft available from authors.)
+	
+	Koved, L., & Shneiderman, B. (1986). Embedded menus: Selecting
+		items in context. _C_o_m_m_u_n_i_c_a_t_i_o_n_s _o_f _t_h_e _A_C_M, _2_9, pp.
+		312-318.
+	
+	Liebelt, L. S., McDonald, J. E., Stone, J. D., & Karat, J. (1982).
+		The effect of organization on learning menu access. In
+		_P_r_o_c_e_e_d_i_n_g_s _o_f _t_h_e _H_u_m_a_n _F_a_c_t_o_r_s _S_o_c_i_e_t_y _2_6_t_h _A_n_n_u_a_l
+		_M_e_e_t_i_n_g, Santa Monica, CA: Human Factors Society, pp.
+		546-550.
+	
+	McDonald, J. E., Stone, J. D., & Liebelt, L. S. (1983). Searching
+		for items in menus: The effects of organization and type of
+		target.  In _P_r_o_c_e_e_d_i_n_g_s _o_f _t_h_e _H_u_m_a_n _F_a_c_t_o_r_s _S_o_c_i_e_t_y _2_7_t_h
+		_A_n_n_u_a_l _M_e_e_t_i_n_g, Santa Monica, CA: Human Factors Society, pp.
+		834-837.
+	
+	MIL-STD-1472C, Revised. (1983, 1 September). _M_i_l_i_t_a_r_y _S_t_a_n_d_a_r_d_:
+		_H_u_m_a_n _E_n_g_i_n_e_e_r_i_n_g _D_e_s_i_g_n _C_r_i_t_e_r_i_a _f_o_r _M_i_l_i_t_a_r_y _S_y_s_t_e_m_,
+		_E_q_u_i_p_m_e_n_t _a_n_d _F_a_c_i_l_i_t_i_e_s_. Washington, DC: Department of
+		Defense.
+	
+	Miller, D. P. (1981). The depth/breadth tradeoff in hierarchical
+		computer menus. In _P_r_o_c_e_e_d_i_n_g_s _o_f _t_h_e _H_u_m_a_n _F_a_c_t_o_r_s _S_o_c_i_e_t_y
+		_2_5_t_h _A_n_n_u_a_l _M_e_e_t_i_n_g Santa Monica, CA: Human Factors Society,
+		pp. 296-300.
+	
+	Mooers, C. D. (1983). Changes that users demanded in the user
+		interface to the Hermes message system.  _I_n _P_r_o_c_e_e_d_i_n_g_s _o_f
+		_C_H_I_'_8_3 _H_u_m_a_n _F_a_c_t_o_r_s _i_n _C_o_m_p_u_t_i_n_g _S_y_s_t_e_m_s, New York: ACM, pp.
+		88-92.
+	
+	Muter, P., & Mayson, C. (1986). The role of graphics in item
+		selection from menus. _B_e_h_a_v_i_o_u_r _a_n_d _I_n_f_o_r_m_a_t_i_o_n _T_e_c_h_n_o_l_o_g_y,
+		_5, pp. 89-95.
+	
+	Newman, W. M. (1968, May). A Graphical Technique for Numerical
+		Input. _C_o_m_p_u_t_i_n_g _J_o_u_r_n_a_l, _1_1, pp. 63-64.
+	
+	Newman, W. M., & Sproull, R. F. (1979). _P_r_i_n_c_i_p_l_e_s _o_f _I_n_t_e_r_a_c_t_i_v_e
+		_C_o_m_p_u_t_e_r _G_r_a_p_h_i_c_s_, _S_e_c_o_n_d _E_d_i_t_i_o_n. McGraw Hill
+	
+	Palme, J. (1979). A human-computer interface for non-computer
+		specialists. _S_o_f_t_w_a_r_e _-_- _P_r_a_c_t_i_c_e _a_n_d _E_x_p_e_r_i_e_n_c_e, _9, pp.
+		741-747.
+	
+	Papert, Seymour. (1980). _M_i_n_d_s_t_o_r_m_s, NY: Basic Books.  
+	
+	Pew, R. W., & Rollins, A. M. (1975). _D_i_a_l_o_g _S_p_e_c_i_f_i_c_a_t_i_o_n
+		_P_r_o_c_e_d_u_r_e_s _(_R_e_p_o_r_t _3_1_2_9_, _r_e_v_i_s_e_d_). Cambridge, MA: Bolt
+		Beranek and Newman.
+	
+	Rosenthal, David S. H., Michener, James C., Pfaff, Gunther,
+		Kessener, Rens, & Sabin, Malcolm. (1982, July).  The Detailed
+		Semantics of Graphics Input Devices. _C_o_m_p_u_t_e_r _G_r_a_p_h_i_c_s,
+		_1_6(3), pp. 33.
+	
+	Shinar, D., Stern, H. I., Bubis, G., & Ingram, D. (1985). The
+		relative effectiveness of alternative strategies in menu
+		driven computer programs.  _P_r_o_c_e_e_d_i_n_g_s _o_f _t_h_e _H_u_m_a_n _F_a_c_t_o_r_s
+		_S_o_c_i_e_t_y _2_9_t_h _A_n_n_u_a_l _M_e_e_t_i_n_g, Santa Monica, CA: Human Factors
+		Society. pp. 645-649
+	
+	Shneiderman, B. (1982). The future of interactive systems and the
+		emergence of direct manipulation.  _B_e_h_a_v_i_o_u_r _a_n_d _I_n_f_o_r_m_a_t_i_o_n
+		_T_e_c_h_n_o_l_o_g_y, _1, pp. 237-256.
+	
+	Smith, D. C., Irby, C., Kimball, R., & Verplank, B. (1982).
+		Designing the Star user interface. _B_Y_T_E, _7(4), pp.
+		242-282.
+	
+	Smith, S. L. (1962). Angular estimation. _J_o_u_r_n_a_l _o_f _A_p_p_l_i_e_d
+		_P_s_y_c_h_o_l_o_g_y, _4_6, pp. 240-246.
+	
+	Snowberry, K., Parkinson, S. R., & Sisson, N. (1983). Computer
+		display menus. _E_r_g_o_n_o_m_i_c_s, _2_6, pp. 699-712.
+	
+	Stewart, T. (1980). Communicating with dialogues. _E_r_g_o_n_o_m_i_c_s,
+		_2_3, pp. 909-919.
+	
+	Thompson, D. A. (1971). Interface design for an interactive
+		information retrieval system: A literature survey and a
+		research system description.  _J_o_u_r_n_a_l _o_f _t_h_e _A_m_e_r_i_c_a_n _S_o_c_i_e_t_y
+		_f_o_r _I_n_f_o_r_m_a_t_i_o_n _S_c_i_e_n_c_e, _2_2, pp. 361-373.
+	
+	Tufte, E. R. (1983). _T_h_e _V_i_s_u_a_l _D_i_s_p_l_a_y _o_f _Q_u_a_n_t_i_t_a_t_i_v_e
+		_I_n_f_o_r_m_a_t_i_o_n. Cheshire, CT: Graphics Press.
+	
+	Uber, G. T., Williams, P. E., Hisey, B. L., Siekert, R. G. (1968).
+		The Organization and Formatting of Hierarchical Displays for
+		the On-Line Input of Data.  _A_F_I_P_S _C_o_n_f_e_r_e_n_c_e _P_r_o_c_e_e_d_i_n_g_s,
+		_3_3, pp. 219-226.
+	
+	Van den Bos, J. (1978, August). Definitions and Use of Higher Level
+		Graphics Input Tools. _C_o_m_p_u_t_e_r _G_r_a_p_h_i_c_s, _1_2(3), pp. 38-42.
+	
+	Wallace, V. L. (1976, April). The Semantics of Graphic Input Devices.
+		_C_o_m_p_u_t_e_r _G_r_a_p_h_i_c_s, _1_0(1), pp. 61-63.
+	
+	Wiseman, N. E., Lenke, H. V., & Hiles, J. O. (1969). PIXIE: A New
+		Approach to Graphical Man-Machine Communication. In
+		_P_r_o_c_e_e_d_i_n_g_s _o_f _t_h_e _1_9_6_9 _C_A_D _C_o_n_f_e_r_e_n_c_e, Southampton IEEE
+		Conference Publication 51, pp. 463.

@@ -1,0 +1,12 @@
+The NeWS Book:
+An Introduction to the Networked extensible Window System
+
+James Gosling
+David S. H. Rosenthal
+Michelle Arden
+
+Daved A. LaVallee, Graphics Editor
+
+Published by Springer-Verlag.
+
+ISBN 0-387-96915-2

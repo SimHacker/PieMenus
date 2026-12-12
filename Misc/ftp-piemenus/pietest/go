@@ -1,0 +1,4 @@
+#!/bin/csh -f
+setenv HOME `pwd`
+setenv USER forth
+sx

@@ -1,0 +1,114 @@
+%	@(#) repeat.ps 9.2 88/01/19
+%
+%    repeat.ps:      make selected keyboard keys repeat if held down
+%
+%	Copyright (C) 1987 Sun Microsystems, Inc.
+%	J. Farrell      Tue Jul 14 14:45:27 PDT 1987
+
+UserProfile begin
+    /KeyRepeatThresh	1 60 div  2 div userdefault
+    /KeyRepeatTime	1 60 div 20 div userdefault
+end
+
+UI_private begin
+
+/repeater_private dictbegin
+
+/current_down null def
+
+/repeat_time  UserProfile /KeyRepeatTime get def
+
+/shuttle createevent dup begin
+    /Name	/RepeatShuttle def
+    /Action	/DownTransition def
+end def
+
+/repeat_keys_dict 128 dict def
+
+/repeat_keys_interest createevent dup begin
+    /Name repeat_keys_dict def
+    /Priority 2 def
+end def
+
+/repeat_events_dict 128 dict def
+
+/repeat_events_interest createevent dup begin
+    /Name repeat_events_dict def
+    /Action /DownTransition def
+    /Priority 4 def
+end def
+
+/do_repeat {		%	ev  =>  --
+    dup createevent copy dup begin
+	/TimeStamp TimeStamp repeat_time add def
+    end dup sendevent
+    /shuttle exch store
+    dup begin
+	/Name currenttas: ) print
+	dx (     ) cvs print (, ) print
+	dy (     ) cvs print (\n) print
+    } if
+    dy abs dx abs add				% ev delt
+    /ceils scaling 0 get def
+    0 1 ceils length 1 sub {			% ev delt i
+	mdebug 4 and 0 ne { (in loop: ) print stack } if
+	dup ceils exch get 2 index		% ev delt i ceil delt
+	ge { exch pop exit } { pop } ifelse
+    } for					% ev i
+    scaling 1 get exch get			% ev fact
+    mdebug 2 and 0 ne {
+	dup (scale factor: ) print (  ) cvs print (\n) print
+    } if
+    dup dx mul x add				% ev fact x"
+    dup xmin lt {
+	pop xmin} {dup xmax gt {pop xmax} if
+    } ifelse dup /x exch def exch		% ev x" fact
+    dy mul y add				% ev x" y"
+    dup ymin lt {
+	pop ymin} {dup ymax gt {pop ymax} if
+    } ifelse dup /y exch def			% ev x" y"
+    seteventlocation MouseDragged seteventname	% ev
+    mdebug 2 and 0 ne {
+	(move to ) print x (    ) cvs print
+	(, ) print y (    ) cvs print
+	(\n) print
+    } if
+} def
+
+/event_dict 4 dict dup begin
+    16#6e00  /mousemotion load	def
+    16#6e01  LeftMouseButton	def
+    16#6e02  MiddleMouseButton	def
+    16#6e03  RightMouseButton	def
+end def
+
+
+/mxlator {		
+    false setmousetranslation
+    createevent event_dict seteventname expressinterest
+    {	x y setcursorposition
+	awaitevent
+	mdebug 8 and 0 ne { dup == } if
+	dup geteventname dup xcheck { exec } { pop } ifelse
+	mdebug 16 and 0 ne {
+	    (After translation, x: ) print x (    ) cvs print
+	    (; y: ) print y (   ) cvs print
+	    (; event: ) print dup ==
+	} if
+	distributeevent
+    } loop
+} def
+
+/start_translater {
+    /translater {
+	Mouse_internal begin mxlator
+    } fork store
+} store
+
+/stop_translater {
+    true setmousetranslation
+    translater killprocess
+    /translater null def
+} store
+
+end def		% 

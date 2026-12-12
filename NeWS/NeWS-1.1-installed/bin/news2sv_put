@@ -1,0 +1,9 @@
+#! /bin/sh
+#
+#	@(#) news2sv_put 9.2 88/01/18
+#
+#	Copyright (c) 1987 by Sun Microsystems, Inc.
+#
+
+news_selection > /tmp/winselection
+set_selection 3 /tmp/winselection

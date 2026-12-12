@@ -1,0 +1,38 @@
+.\" @(#)newshost.1 9.2 88/01/19
+.TH NEWSHOST 1  "26 October 1987"
+.IX newshost#(1) "" "\fInewshost\fP(1) \(em NeWS network security control.
+.SH NAME
+newshost \- NeWS network security control.
+.SH SYNOPSIS
+.B "newshost add"
+.RI [ " hosts " ]
+.br
+.I "    or"
+.B "newshost remove"
+.RI [ " hosts " ]
+.br
+.I "    or"
+.B "newshost show"
+.SH DESCRIPTION
+\fINewshost\fP is a shell command that manipulate the registry of hosts that
+are allowed to connect to the NeWS server.  The identity of the NeWS server
+whose registry will be manipulated is determined by the NEWSSERVER
+environment variable.
+The variable 
+.B /NetSecurityWanted
+(in the \*(Sd \fBsystemdict\fP) may be set to false to
+disable the security mechanism.
+.LP
+.TP 40n
+.B "newshost add"
+adds the named hosts to the registry,
+.TP 40n
+.B "newshost remove"
+removes the named hosts from the registery,
+.TP 40n
+.B "newshost show"
+prints out a list of the hosts in the registry.
+.sp
+.SH "SEE ALSO"
+.LP
+.I "NeWS Manual"

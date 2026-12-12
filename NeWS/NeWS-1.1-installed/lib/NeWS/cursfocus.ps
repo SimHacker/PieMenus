@@ -1,0 +1,90 @@
+%	@(#) cursfocus.ps 9.4 88/01/25
+%
+%  cursor_focus.ps:	implement a follow-cursor model of input focus
+%
+%       Copyright (C) 1987 Sun Microsystems, Inc.
+%	J. Farrell	Tue Feb 17 11:13:48 PST 1987
+
+
+%	add a client to the focus-interest group
+%	remove a client from the focus-interest group
+%	process Enter & Exit events to change the focus
+
+%	assumes the function-key interface (in particular,
+%	secondary selection mode) as defined in ViewUI.ps
+
+%	UI_private is currentdict when this is run
+
+/cursor_focus_dict 5 dict dup begin
+    /AddClient		null	def
+    /RemoveClient	null	def
+
+    /private 100 dict dup begin
+
+/handle_enter {		%  ev  =>  -
+    dup /Canvas get
+    View_functions_active 0 eq {		% e1 cv
+	focus_interests 1 index 2 copy known {	% e1 cv d cv
+	    get /ClientData get			% e1 cv pr
+	    dup hasfocus {
+		pop pop
+	    } {
+		2 copy setinputfocus		% e1 cv pr
+		/RestoreFocus send_focus_notice	% e1
+	    } ifelse
+	} {					% e1 cv d cv
+	     pop pop pop			% e1
+	} ifelse
+    } {						% e1 cv
+	UI_private /pending_focus
+	    3 -1 roll put			% e1
+    } ifelse
+    redistributeevent
+} def
+
+/handle_exit {		%  ev  =>  -
+    View_functions_active 0 eq {		% e1
+	dup /Canvas get				% e1 cv
+	focus_interests 1 index 2 copy known {	% e1 cv d cv
+	    get /ClientData get dup hasfocus {	% e1 cv pr
+		/DeSelect send_focus_notice	% e1
+	    } {
+		pop pop				% e1
+	    } ifelse
+	    UI_private /InputFocus null put
+	} {					% e1 cv d cv
+	     pop pop pop			% e1
+	} ifelse
+    } {						% e1
+	UI_private /pending_focus null put
+    } ifelse
+    redistributeevent
+} def
+
+/name_dict 5 dict dup begin
+    /EnterEvent	/handle_enter load def
+    /ExitEvent /handle_exit load def
+end def
+
+/add_cursor_client {		%  ev  =>  ev
+    dup begin
+	/Name	NAME_DICT	def
+	/Action		[0 2]	def
+	/Exclusivity	true	def
+	/Priority	1	def
+    end dup expressinterest
+} def
+
+/add_cursor_client load 3 name_dict put
+
+/AddClient /add_cursor_client load store
+
+/remove_cursor_client {		%  ev  =>  -
+    revokeinterest
+} def
+
+/RemoveClient /remove_cursor_client load store
+
+end def	% private
+
+end def	% cursor_focus_dict

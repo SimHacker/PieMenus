@@ -1,0 +1,5 @@
+pkins        20 Apr 18  1988 apollo.el
+  -rw-rw-r--  1 hopkins        44 Apr  6  1989 bbn.el
+  -rw-rw-r--  1 hopkins       237 Apr  6  1989 bg.el
+  -rw-rw-r--  1 hopkins        44 Apr  6  1989 bgnv.el
+  -rw-rw-r--  1 hopkins        4(load (concat term-file-prefix "bg") nil t)

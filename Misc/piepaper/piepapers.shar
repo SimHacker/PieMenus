@@ -1,0 +1,2099 @@
+: Run this shell script with "sh" not "csh"
+PATH=/bin:/usr/bin:/usr/ucb:/etc:$PATH
+export PATH
+all=false
+if [ x$1 = x-a ]; then
+	all=true
+fi
+echo Extracting cookbook.txt
+sed 's/^X//' <<'//go.sysin dd *' >cookbook.txt
+X	
+X	
+X				 A PIE MENU COOKBOOK:
+X		     Techniques for the Design of Circular Menus
+X
+X	
+X					  By
+X				     Don Hopkins
+X
+X
+X				     Written for
+X		       Designers of Menu Based User Interfaces
+X
+X
+X				       ABSTRACT
+X	
+X	Pie menus are used for making selections from items displayed on the
+X	computer screen, by pointing and clicking at the desired one with a
+X	mouse. The regions of the menu are shaped like the slices of a pie,
+X	laid out in a circle around the menu center.
+X
+X	The click of a mouse button invokes a menu, which pops up on the
+X	screen positioned so that the cursor is centered in the small inactive
+X	region in the menu center. The active target regions are all adjacent
+X	to the cursor, but in different directions.  Pie menus are fast,
+X	because it only takes a small amount of cursor movement to point at
+X	one of the regions, and they are accurate, because the wedge shaped
+X	regions all have large areas.
+X	
+X	The circular layout of pie menus makes them very appropriate for
+X	certain tasks. Complementary items can be placed in opposite
+X	directions, and spatially oriented items can be put in their
+X	appropriate directions. Experienced users can select from familiar pie
+X	menus without looking at the menu, and can even mouse ahead into menus
+X	faster than the computer can update the screen.  When the user selects
+X	by mousing ahead into a menu, suppressing the menu display can speed
+X	up interaction considerably.
+X	
+X	The cursor distance from the menu center can be increased to get more
+X	angular precision, for accurate directional selection. It can also be
+X	used as an argument to the selection, as a continuous analog value, or
+X	a discrete sub-selection.
+X	
+X	Users can benefit from commonly used pie menus if they are designed to
+X	be easy to learn and use. A window management pie menu with its
+X	spatially oriented items in appropriate directions is an example of
+X	such a menu. A font selection menu using direction to select font
+X	style, and distance to select point size, is an example of how the
+X	two-dimensional aspect of pie menus can be exploited.
+X	
+X	A user should be able to discern the function of a pie menu by looking
+X	at it. A simple, intuitive, consistent look for visually representing
+X	the meaning and function of a pie menu can help to create an easy to
+X	use user interface.  Pie menus can also be designed so that they have
+X	a good kinesthetic feel to them, they do not require a lot of wasted
+X	mouse movement, and the directions are easier to select, and well
+X	matched with the input device.
+X
+X	
+X	
+X				LIST OF ILLUSTRATIONS
+X	
+X	Figure	Title
+X	1.	Pie Menu Schematic
+X	2.	Sun Workstation, with a mouse
+X	3.	Default linear frame menu
+X	4.	Default frame menu in pie menu form
+X	5.	Window management pie menu
+X	6.	Stretch submenu
+X	7.	Move submenu
+X	8.	Zap submenu
+X	9.	Times-Roman font style/size submenu
+X	10.	Helvetica font style/size submenu
+X	
+X	
+X	
+X
+X				     INTRODUCTION
+X	
+X	This report describes the design of efficient and easy to use pie menu
+X	selection techniques. Pie menus are a fast, accurate way of using a
+X	mouse to select from items displayed on the screen. They have several
+X	advantages over traditional linear menus, and many practical
+X	applications.
+X	
+X	This report describes characteristics and distinctions of pie menus
+X	and gives examples of pie menu applications that take advantage of
+X	these qualities. It suggests general principles and heuristics for
+X	effective pie menu design, that can be applied to other applications.
+X	
+X	
+X	1. CHARACTERISTICS AND DISTINCTIONS OF PIE MENUS
+X	
+X	1.1. DEFINITION
+X	Pie menus are a fast, accurate way of selecting commands from a list
+X	of items shown on the screen, by using a mouse to point and click at
+X	the desired item.
+X	
+X	Clicking the mouse's menu button pops a pie menu up on the screen,
+X	centered on the cursor location. The menu items are positioned in a
+X	circle around the cursor, which is initially located in a small round
+X	inactive region at the menu center. Each item is adjacent to the
+X	cursor, but in a different direction. Moving the cursor in the
+X	direction of one of the items and clicking the button again selects
+X	it from the menu.
+X	
+X	The selection is defined by the direction of relative cursor motion
+X	between the clicks of the mouse button. Since the target regions of
+X	the menu items are shaped like the slices of a pie, the accuracy of
+X	selection becomes more precise as the cursor is moved farther away
+X	from the menu center.  The distance of movement is independent of the
+X	direction, so it may serve to modify the selection.
+X	
+X	1.2. DIRECTION
+X	Menu designers can take advantage of the directional aspect of pie
+X	menus in several ways. 
+X	
+X	CIRCULAR LAYOUT
+X	Their circular layout is very appropriate for certain applications.
+X	Spatially oriented items can be placed in their corresponding
+X	directions, pairs of complementary items can be placed in opposite
+X	directions, and orthogonal items can be placed at right angles. Other
+X	natural and intuitive arrangements are possible, such as compasses and
+X	clock dials. (Hopkins, et al, 1987)
+X	
+X	SELECTING WITHOUT LOOKING
+X	Because pie menus are based on direction of relative mouse
+X	movement, they do not require a lot of visual attention to use. An
+X	experienced pie menu user can make selections fairly reliably from a
+X	familiar, reasonably sized menu, without even looking at the display!
+X	
+X	MOUSE AHEAD
+X	One of the nicest advantages of pie menus is that they work very well
+X	with "mouse ahead". Mouse ahead is when the user gives commands to the
+X	computer with the mouse more quickly than the computer can process,
+X	but instead of ignoring the commands, the computer buffers them, and
+X	processes them all in order.  Because it possible to use a pie menu
+X	without seeing it, experienced pie menu users are able to mouse ahead
+X	through several levels of nested menus without waiting for them to be
+X	displayed.	
+X
+X	DISPLAY SUPPRESSION
+X	With mouse ahead display suppression, a menu is not displayed on the
+X	screen if the user mouses ahead through it quickly enough. If the user
+X	completes the selection before the menu can be displayed, it is no
+X	longer necessary for the user to see the menu, if feedback is not
+X	required, or if acting on the selection provides feedback.
+X	Experienced users can learn to "chunk" multiple selection actions into
+X	single gestures that can be performed quickly and automatically
+X	(Buxton, 1986), and can utilize mouse ahead display suppression more
+X	often than a novice user.  This feature speeds up interaction
+X	considerably if the user is fast or the system is unresponsive.
+X	
+X	1.3. DISTANCE
+X	The other important characteristic of a pie menu is the way in which
+X	the cursor distance effects the menu selection.
+X	
+X	SELECTION SPEED
+X	To select any item, the cursor has only to move out of radius of the
+X	small inactive region in the menu center, where the menu was invoked.
+X	An item is selected by moving the cursor into its pie slice shaped
+X	active region, outside of the inactive region.  They are all equally
+X	distant from the cursor's initial position, but in different
+X	directions.  The active regions actually extend past the menu window
+X	edge, to the edge of the screen.
+X	
+X	In an experiment comparing pie menus with traditional linear menus,
+X	Jack Callahan has shown that novice users could make selection from
+X	eight item pie menus faster, and with fewer errors, than from
+X	traditional linear menus. (Callahan, et all, 1988)
+X	
+X	Fitt's law (Card, 1983) states that positioning time is dependant on
+X	the distance and target size.  Pie menus are fast because the distance
+X	to each target region is small, and the size of each target area is
+X	large.
+X	
+X	INCREASED ANGULAR PRECISION
+X	As the cursor moves farther away from the menu center, to the wider
+X	regions of the slices, cursor motion has less effect on the direction
+X	from the menu center. The target regions extend out past the edges of
+X	the menu window to the screen edge, so the user can move the cursor
+X	out as far as needed to get the angular precision desired.
+X	
+X	DISTANCE AS AN ARGUMENT
+X	The cursor's distance from the menu center can also be used as an
+X	additional input. It can serve as a continuous numeric argument to the
+X	menu selection, or it can select between one of several discrete
+X	sub-items of the selected slice.
+X	
+X	2. APPLICATION EXAMPLES
+X	Pie Menus have been implemented for the NeWS window system (Gosling,
+X	1985) by Don Hopkins, using an object oriented PostScript programming
+X	package (Densmore, 1986). This section will describe two pie menu
+X	applications developed with this system, as a result of research into
+X	the design of quick, intuitive, reliable, simple to learn, easy to
+X	remember interaction techniques. 
+X	
+X	2.1. WINDOW MANAGEMENT MENU
+X	In a graphical environment supporting multiple overlapping windows on
+X	the screen, such as the NeWS window system, pie menus can be a very
+X	effective interaction technique for window management tasks. They can
+X	be used to issue commands to move, resize, and manipulate windows,
+X	invoke programs, and control the environment in many ways. 
+X	
+X	In NeWS, windows generally have a border around them called the
+X	frame. When the cursor is in a window's frame, pressing the mouse's
+X	menu button pops up a frame menu of window management commands.
+X	
+X	The standard frame menu, in linear format, is illustrated in figure 3.
+X	The items are grouped in more or less logical order.  The "Move"
+X	item lets the user reposition the window with the mouse. "Move
+X	Constrained" allows user to indicate either the x or y axis with the
+X	next mouse click, and then to position the window horizontally or
+X	vertically with the following click.  "Top" brings the window to the
+X	top of the stack of overlapping windows, and "Bottom" puts it on the
+X	bottom.  "Zap" destroys the window. "Resize" prompts the
+X	user to specify two corners of a rectangle, to which the window is
+X	moved and reshaped.  "Stretch corner" and "Stretch edge" allow the
+X	user to indicate either a corner or an edge with the next mouse click,
+X	and then to reposition it with the following click. "Close" replaces
+X	the window with a small icon representing the window. "Redisplay"
+X	erases and redraws the graphics in the window.
+X	
+X	A pie menu with the same functions in the same order as the standard
+X	frame menu is illustrated in figure 4. The pie menu has a larger area
+X	than the linear menu, and the logical label grouping does not
+X	especially take advantage of the circular layout. 
+X	
+X	The goal was to design a pie menu with the functionality of the
+X	standard frame menu, but with its items labeled and arranged so
+X	that the menu would be easy to learn and use.
+X	
+X	Figure 5 is an illustration of a window management pie menu designed
+X	and implemented in object oriented PostScript, for the NeWS window
+X	system. The following is an explanation of the rationale behind the
+X	choice of functions, labels, and positions.
+X	
+X	TOP & BOTTOM
+X	The up and down arrows correspond to the "Top" and "Bottom" items
+X	of the standard frame menu, that bring the window to the top or bottom
+X	of the stack. Since they are complementary, they are positioned
+X	opposite of one another. They are at the top and bottom pie menu
+X	slices because of how frequently they are used, and their obvious
+X	spatial orientation.
+X	
+X	CLOSED EYE
+X	The label in the upper left slice of the menu (which many people think
+X	is a clam or a hamburger) is actually a closed eye.  It corresponds to
+X	the standard frame menu's "Close" item, which closes the window
+X	down into an icon. When the window is already in its iconic state, the
+X	eye in the menu appears open, and selecting it opens the icon up into
+X	a window.  The closed and opened eyes suggest the putting to sleep and
+X	waking up of the window, but it actually looks that way for the sake
+X	of a visual pun.
+X	
+X	PAINTING HAND
+X	The painting hand icon in the upper right slice corresponds to the
+X	standard frame menu's "Redisplay" command. The hand balances with the
+X	eye, to give the menu a more symmetric and anthropomorphic look.
+X	
+X	STRETCH
+X	Selecting "Stretch..." pops up a submenu with pictures of the four
+X	edges and four corners that may be stretched (figure 6).  Selecting
+X	one of these will start the stretching process immediately, allowing
+X	the user to position the edge or corner with the next mouse click.
+X	This pie menu is easy to remember and fast to use, because selecting a
+X	corner or edge is a spatially oriented task that can take advantage of
+X	the pie menu's circular layout, and can exploit mouse ahead display
+X	suppression well.
+X	
+X	MOVE
+X	The "Move..." submenu has symbols for 4 different ways to move the
+X	window (figure 7). To the right is a symbol for unconstrained
+X	movement. Since that one is used more often than the others, it is in
+X	the same direction as the "Move..." item is in the frame menu, so the
+X	user does not have to change the direction of cursor motion to select
+X	it.
+X	
+X	To the left is the symbol for horizontally constrained movement, and
+X	the symbol on the top is for vertically constrained movement. Since
+X	these two are orthogonal spatially oriented tasks, they are positioned
+X	at right angles to each other, each on the appropriate axis.
+X	
+X	Selecting the closed eye label on the bottom of the menu will close
+X	the window to an icon, and then let the user position the icon with
+X	the next mouse click. When the window is already an icon, the eye is
+X	opened, and its function is to open the icon and let the user position
+X	the window.
+X	
+X	The ellipses after the labels "Stretch..." and "Move..." indicate that
+X	those items invoke submenus. The two items are opposite of each other
+X	on the horizontal axis, because they both invoke commonly used
+X	submenus.
+X	
+X	RESHAPE
+X	The "Reshape!" item to the lower left is the same as the "Resize"
+X	item of the standard frame menu. The exclamation point after the
+X	label indicated that it is a command, acted upon immediately after
+X	being selected. The positions of the next two mouse clicks specify the
+X	rectangle to which the window is reshaped.
+X	
+X	ZAP
+X	The "Zap?" item to the lower right pops up a confirmation submenu
+X	to make sure the user really means to destroy the window (figure 8).
+X	The question mark after the label indicated that the item
+X	requires confirmation. To confirm the selection, the user must choose
+X	the "nuke" symbol. The positive confirmation is located at the top of
+X	the menu, in a different direction than the "Zap?" item is in the
+X	frame menu, so that selecting it requires a change in the direction of
+X	mouse movement. 
+X	
+X	2.2. FONT SELECTION MENU
+X	The second pie menu application that will be described is a set of
+X	nested font selection menus (figures 9 and 10).  They are used to
+X	choose between one of four font families, and to select the style and
+X	size of the font.  The initial menu is labeled with the font family
+X	names, "Helvetica", "Courier", "Times-Roman", and "Hershey", shown in
+X	the appropriate fonts.
+X	
+X	Selecting any one of these pops up a two dimensional submenu to select
+X	the style and point size of the font.  The style is selected by the
+X	direction, and the point size is controlled by the distance.
+X	
+X	The style/size submenus are labeled with four different styles in the
+X	top, bottom, left, and right slices. labeled in the appropriate font
+X	and style. (Normal (the font family name), Italic or Oblique, Bold,
+X	and Bold Italic or Bold Oblique.) The style submenus are orthogonal
+X	(except for the Hershey family, which has a different set of styles),
+X	so they are simpler to remember.
+X	
+X	When the cursor is moved into one of the slices, a point size label is
+X	shown in the inner part of the selected wedge. The label is
+X	dynamically displayed in the point size selected by the cursor
+X	distance, and in the font style selected by the direction.  As the
+X	cursor is moved out farther, the label grows larger.  This animated
+X	feedback allows the user to see exactly what she will get, before
+X	making a selection.
+X	
+X	The style/size submenus are designed so that the style is the primary
+X	selection, to which the size is an argument.  If the two dimensional
+X	style/size submenus were instead arranged as size/style submenus,
+X	using direction to select the point size, and distance to select the
+X	style, it would be more difficult to change the point size without
+X	changing the style.
+X	
+X	3. DESIGN PRINCIPLES
+X	This section will expound some principles of practical, intuitive,
+X	efficient menu design. Because user interface design is a balanced
+X	science and art, it is up to the menu designer to decide which
+X	heuristics are applicable to the task at hand. It is hoped that these
+X	will stimulate the imagination, and suggest other ways in which the
+X	unique characteristics of pie menus may be exploited.
+X	
+X	3.1. VISUAL REPRESENTATION OF FUNCTION
+X	One challenge is to develop a simple, consistent look for visually
+X	representing the meaning and function of a pie menu. The graphics and
+X	text of the menu, labels, and feedback should convey useful
+X	information about the meaning of the items, and the way in which
+X	direction and distance are interpreted.
+X	
+X	DIRECTION
+X	The cursor's direction from the menu center can be interpreted as a
+X	discrete or continuous input.
+X	
+X	DISCRETE DIRECTION
+X	Cursor direction can be used to select between several discrete
+X	choices. The fewer choices there are, the easier the menu is to select
+X	from, because each choice get a bigger slice of the pie. The slices
+X	should be delimited to show their bounds, and labeled to show their
+X	function. 
+X	
+X	The labels do not have to be confined within their respective slices,
+X	but it is important that no two labels overlap, and that it's obvious
+X	which label is associated with which slice.  Textual names or
+X	graphical icons can be used as item labels.  Horizontal text labels
+X	are better than slanted or vertical text, which is hard to read and
+X	can take up a lot of room. Graphical labels can be cryptic and
+X	unrecognizable to the inexperienced user, but they can be compact,
+X	meaningful, and interesting looking, if well designed.
+X	
+X	CONTINUOUS DIRECTION
+X	Direction can also be used as a continuous analog input, so that the
+X	menu behaves like a dial.  A menu should have a scale indicating its
+X	range of values, or give dynamic feedback of the currently selected
+X	value.
+X	
+X	DISTANCE
+X	Distance can be used as a continuous analog input, or it can select
+X	between one of several discrete "layers" of sub-choices within a
+X	slice. A scale, delimiters, or interactive feedback should be used to
+X	indicate the value selected by the distance.
+X	
+X	3.2. LABEL ARRANGEMENT
+X	For many applications, a well thought out label arrangement can help to
+X	make a pie menu intuitive, learnable, and efficient to use.  This
+X	effort is mainly worthwhile with menus that will always have the same
+X	number of items, however. (Changing the number of choices in a
+X	pie menu changes the direction the choices are in, and requires the
+X	user to look at the menu to be sure of the selection direction.) By
+X	choosing appropriate and convenient directions, the menu designer can
+X	strive to make a menu with a mnemonic layout and a good kinesthetic
+X	feel.
+X	
+X	INTUITIVE
+X	A pie menu is intuitive if there is an obvious, well known, or natural
+X	correspondence between the meaning of the items and their directions,
+X	the visual look of the labels and feedback, and the kinesthetic feel
+X	of mouse movement and clicks.
+X	
+X	LEARNABLE
+X	The learnability of a pie menu can be enhanced by taking advantage of
+X	arrangements that the user is already familiar with, such as the
+X	positions of the hours on a clock face. A menu with orthogonal
+X	submenus, such as the font menu, is simpler to learn than one without
+X	such organization.
+X	
+X	GOOD KINESTHETIC FEEL
+X	There are several ways to design a pie menu to have a good kinesthetic
+X	feel. Since these heuristics may not all be compatible with each other
+X	when applied to the design of a particular menu, the menu designer is
+X	encouraged to try out the feel of several different layouts first
+X	hand. Intellectualization and hand waving cannot replace prototyping
+X	and the actual evaluation of hands on experience.
+X	
+X	Some input devices favor certain directions of movement, making them
+X	easier to indicate than others (Buxton, 1986). In the experiment
+X	comparing pie menus with linear menus (Callahan, et al, 1988), it was
+X	found that the top and bottom items of an eight-item pie menu
+X	could be chosen faster than the other six, by novices using an
+X	optical mouse.  Therefore, putting commonly used items in the top
+X	and bottom slices of a pie menu can make it more kinesthetically
+X	efficient.
+X	
+X	Placing a commonly used submenu items in the same direction as the
+X	submenu is in its parent menu will enable the user to choose that item
+X	without changing the direction of mouse movement. Since the
+X	unconstrained movement command in the "Move..." submenu (figure 7) is
+X	the most commonly used item, it is placed to the right, in the same
+X	direction as the "Move..."  item in the window management pie menu
+X	(figure 5).
+X	
+X	Some commands will require the user to move the mouse to a new point
+X	on the screen and click the mouse button after making a menu
+X	selection.  Try to place such items in directions corresponding
+X	to the way the user would usually want to move the cursor after making
+X	the selection. For example, the corner and edge items in the
+X	"Stretch..." submenu are placed in the directions corresponding to the
+X	actual corners and edges of the window (figure 6). After the selection
+X	is made, the user moves the cursor to a new location for the specified
+X	corner or edge, and clicks the button. The new location is often 
+X	in the same direction as the item, in which case there is less
+X	wasted mouse movement.
+X	
+X	Another such example is that the vertical and horizontal constrained
+X	window movement commands in the "Move..." submenu are the top and left
+X	items of the menu, on the axis corresponding to types of movement they
+X	select (figure 7). To change a window's vertical or horizontal
+X	position, the user selects one of the constrained movement items, and
+X	points and clicks at a new vertical or horizontal position, which is
+X	commonly in the same direction as the selected item.
+X	
+X	3.3. MENU SIZE
+X	Screen space is a valuable resource, and pie menus with long labels or
+X	lots of items can take up a lot of space on the screen.
+X	
+X	MINIMIZING THE SIZE
+X	One way to minimize the amount of screen space a menu takes up is to
+X	use compact labels.  Wide labels are best placed near the top and
+X	bottom of a menu, where they can fit inside a smaller radius.  Wide
+X	labels near the left and right sides of a menu tend to make it much
+X	larger.
+X	
+X	SUBMENUS
+X	Another way of making menus smaller is to use fewer items in them.
+X	Submenus can be used to group together logically related items.  Using
+X	a small menu of nested submenus is often better than using one menu
+X	with many items.  A set of nested menus is easier to learn and use if
+X	the submenus are orthogonal, with similar item arrangements, since
+X	there are fewer different sets of directions for the user to remember.
+X	
+X	EIGHT ITEM MENUS
+X	Eight is a convenient number of items to have in a pie menu. Four is
+X	an even nicer number. Eight and four item menus are reasonably sized,
+X	uncrowded, symmetric, and have convenient pairs of opposite
+X	directions.  Experienced pie menu users can swiftly and confidently
+X	mouse ahead thought such menus, with their eyes closed!  Another
+X	advantage designing eight and four item pie menus is that they can be
+X	easily used with a numeric or arrow keypad instead of a mouse.
+X	
+X	
+X	
+X				      CONCLUSION
+X	
+X	Pie menus can be a very efficient and accurate selection technique,
+X	especially if some thought and experimentation are put into their
+X	design. It is hoped that these suggestions will inspire menu designers
+X	to apply pie menus to their own applications, and to come up with more
+X	techniques to improve efficient interaction.
+X	
+X	An effective way to evaluate a particular menu design is to actually
+X	implement it and try it out for a while. The experimenter can actually
+X	learn quite a bit from unsuccessful designs. Powerful prototyping tools
+X	like the NeWS window system encourage an experimental approach
+X	to menu design, which results in applications based on actual
+X	hands-on experience, instead of speculation.
+X	
+X	
+X	
+X				      REFERENCES
+X	
+X	Buxton, William. (1982, May). An Informal Study of
+X		Selection-Positioning Tasks. Proc. of Graphics Interface,
+X		'82, Toronto, pp. 323-345.
+X	
+X	Buxton, William. (1983, January). Lexical and Pragmatic
+X		Considerations of Input Structures. Computer Graphics,
+X		17(1), pp. 31-37.
+X	
+X	Buxton, William. (1986, September). Chunking and Phrasing and the
+X		Design of Human-Computer Dialogues. Proceedings of the IFIP
+X		World Computer Congress, Dublin, Ireland.
+X	
+X	Callahan, Jack, Hopkins, Don, Weiser, Mark, & Shneiderman,
+X		Ben. (May 1988). A Comparitive Analysis of Pie Menu
+X		Performance. Proc. CHI'88 conference, Washington D.C.:
+X		available from ACM, NY.
+X	
+X	Card, S. K., Moran, T. P., & Newell, A. (1983). The Psychology of
+X		Human-Computer Interaction, Lawrence Erlbaum, London, 1983.
+X	
+X	Densmore, M. Owen (November, 1986), Object-Oriented Programming in
+X		  NeWS, in proc. Third Monterey Graphics Workshop,
+X		  USENIX, Nov 20-21, 1986. 
+X	
+X	Foley, J. D., & Wallace, Victor L. (1974, April). The Art of
+X		Natural Graphic Man-Machine Communication. Proceedings IEEE,
+X		62(4), pp. 462-471.
+X	
+X	Foley, J. D., & Van Dam, A. (1982). Fundamentals of Interactive
+X		Computer Graphics. Reading, MA: Addison-Wesley.
+X	
+X	Gosling, James. (1985).  SunDew - A Distributed and Extensible
+X		Window System In Hopgood, Duce, Fielding, Robinson, Williams
+X		(Ed.), Methodology of Window Managment, Proceedings of an
+X		Alvey Workshop, Abingdon UK: Springer-Verlag, pp. 47-57. 
+X	
+X	Hopkins, Don. (1987, September). Directional Selection is Easy as Pie
+X		Menus! [Summary of Work-in-Progress talk at Phoenix Usenix
+X		Conference.]  Published in ;login: The USENIX Association
+X		Newsletter, 12(5), pp. 31-32.
+X	
+X	Hopkins, Don, Callahan, Jack, & Weiser, Mark. (1987). Pies:
+X		Implementation, Evaluation, and Application of Circular Menus.
+X		(Paper in preparation. Draft available from authors.)
+X
+X	Shneiderman, B. (1987). Designing the User Interface: Strategies for 
+X		Effective Human-Computer Interaction. Addison-Wesley.
+//go.sysin dd *
+if [ `wc -c < cookbook.txt` != 26283 ]; then
+	made=false
+	echo error transmitting cookbook.txt --
+	echo length should be 26283, not `wc -c < cookbook.txt`
+else
+	made=true
+fi
+if $made; then
+	chmod 644 cookbook.txt
+	echo -n '	'; ls -ld cookbook.txt
+fi
+echo Extracting empirical.paper
+sed 's/^X//' <<'//go.sysin dd *' >empirical.paper
+XFrom callahan@flubber.cs.umd.edu Mon Feb 27 14:02:09 1989
+XDate: Mon, 27 Feb 89 13:47:14 EST
+XFrom: callahan@flubber.cs.umd.edu (Jack Callahan)
+XTo: don@mimsy.umd.edu
+XSubject: latex version of pie paper
+X
+X
+X\documentstyle{article}
+X  \voffset=0pt\hoffset=0pt\vsize=9truein
+X  \textheight 600pt \textwidth 3.25in \topmargin 0pt \parindent 0pt
+X  \oddsidemargin 0pt \evensidemargin 0pt
+X  \pagestyle{plain}
+X
+X  \newcommand{\pp}{\hspace*{0.25in}}
+X  \newcommand{\startlist}{\begin{list}{}{\itemsep=0pt}}
+X  \newcommand{\stoplist}{\end{list}}
+X  \def\fontdef{\sl}  % just for jack
+X  \def\fontcode{\tt}
+X  \font\bighell=cmssbx10 scaled \magstep 2 %
+X  \font\hell=cmssbx10 
+X% \font\hell=cmssbx10      scaled \magstep 2  %
+X
+X  \newcommand{\jacksection}[1]{\vskip 1em\hbox{\hell {#1}}\vskip .25em}
+X  \newcommand{\jacksubsection}[1]{\vskip 1em\hbox{\hell {#1}}\vskip 1em}
+X
+X\begin{document}
+X
+X\def\thefootnote{\fnsymbol{footnote}}
+X{\bighell
+X  \centerline{AN EMPIRICAL COMPARISON}
+X  \centerline{OF PIE vs. LINEAR MENUS}
+X}
+X\vskip 2em
+X{\large
+X  \centerline{\it Jack Callahan, Don Hopkins, Mark
+X      Weiser\footnotemark[2] and Ben Shneiderman}
+X  \vskip 0.5em
+X  \centerline{Computer Science Department}
+X  \centerline{University of Maryland}
+X  \centerline{College Park, Maryland 20742}
+X}
+X\vskip 2em
+X
+X\hrule
+X
+XSupported in part by the Xerox Corporation University Grants Program, NSF
+Xgrant \#DCR-8219507, and Office of Naval Research grant \#N00014-87-K-0307.
+X
+X\vskip 1em
+X
+X\footnotemark[2] Computer Science Laboratory, Xerox PARC, Palo Alto,
+XCalif. 94303.
+X
+X\hrule
+X
+X\def\thefootnote{\arabic{footnote}}
+X
+X\vskip 3em
+X
+X\jacksection{ABSTRACT}
+X
+XMenus are largely formatted in a linear fashion listing items from the top
+Xto bottom of the screen or window.  {\it Pull down menus} are a common
+Xexample of this format.  Bitmapped computer displays, however, allow greater
+Xfreedom in the placement, font, and general presentation of menus.  A {\it
+Xpie menu} is a format where the items are placed along the circumference of
+Xa circle at equal radial distances from the center.  Pie menus gain over
+Xtraditional linear menus by reducing target seek time, lowering error rates
+Xby fixing the distance factor and increasing the target size in Fitts's Law,
+Xminimizing the drift distance after target selection, and are, in general,
+Xsubjectively equivalent to the linear style.
+X
+X\vskip 1em
+X
+X{\hell KEYWORDS:}  menus, user interface, empirical studies, directional
+Xselection
+X
+X\jacksection{INTRODUCTION}
+X
+XIn presenting a list of choices to the user, most computer system designers
+Xhave been limited, largely by the available hardware and software, to a
+Xlinear format.  The items are listed from top to bottom, sometimes with an
+Xindex number for each to the item.  Occasionally, the lists are
+Xmulti-columned, have multiple items per line, or are even hierarchical (i.e.
+Xindented sub-choices), but for the most part lie in a strictly one
+Xdimensional structure.  Many of these menus are static on the display screen
+Xor activated from mouse actions in two formats:  pull-down (menu appears at
+Xa fixed label on screen when mouse directed) or pop-up (menu appears
+Xanywhere within a fixed area, occasionally the whole screen)
+X\cite{Schneiderman87}.  Some systems have used the two dimensional nature of
+Xthe computer display to the advantage of certain menu applications.  Many
+Xflight simulation programs, for example, lay out directional headings in a
+Xtypical compass format.
+X
+X\vskip 1em
+X
+XItem placement in menus has been an important research topic for many years.
+XMenu organization is typically divided into three types \cite{Dray81}:
+Xalpha/numeric, categorical (functional), and random ordering.  It
+Xis generally agreed that the performance of subjects (i.e.  time to seek a
+Xtarget) with different placement styles converges with practice
+X\cite{Card82,Perlman84}.  Further studies \cite{McDonald83} revealed that
+Xa functional placement of items is superior when the task domain is
+Xunambiguous to the user whereas an alphabetic organization can be useful in
+Xuncertain task descriptions.  All of these studies have concentrated on the
+Xlinear display format.
+X
+X\vskip 1em
+X
+X\begin{figure}
+X  \caption{A typical linear menu}
+X  \label{f:typical-linear}
+X\end{figure}
+X
+XHas defaulting to a linear format (Figure~\ref{f:typical-linear}) made some
+Xmenus easier to use?  Harder?  By changing the menu format, can users find
+Xthe item they seek faster?  Is a particular menu format faster than other
+Xformats even with practice?  What type of formats should be tested?
+X
+X\vskip 1em
+X
+XThese are important questions for the designers of many systems.  Software
+Xlibraries of menu display routines are widely used as a default by
+Xprogrammers of many window systems and applications.  Would it be worthwhile
+Xto present items in variable formats or perhaps in another fixed general
+Xformat like the compass?
+X
+X\vskip 1em
+X
+X\begin{figure}
+X  \caption{A crude pie menu}
+X  \label{f:crude-pie}
+X\end{figure}
+X
+XA pie menu \cite{Hopkins87} is a system facility for pop-up menus built into
+XMIT's X windows \cite{Gettys85} window management system, and Sun
+XMicrosystem's NeWS window system \cite{Gosling86} and SunView window system.
+XThe pie menu interface supplies a standard library of functions that can be
+Xused by programmers to format and display menus in a circular format.  The
+Xsystem is written in C and Forth and currently runs on a Sun Microsystems
+Xworkstation.  Items in the menu are placed at equal radial distances along
+Xthe circumference of a circle (Figure~\ref{f:crude-pie}).  The starting
+Xcursor position is at the center of the menu as opposed to being at the menu
+Xtitle or first item as in traditional pull-down menus.  The cursor is under
+Xthe control of a three button optical mouse on a fixed size moveable pad.
+X
+X\vskip 1em
+X
+XImaginative menus formats are an inevitable future with the latest advances
+Xin window management systems.  Window imaging systems using technology from
+Xlaser printing protocol standards such as PostScript \cite{Adobe85} and
+XInterpress \cite{Xerox84} will make it possible to display a large variety of
+Xnon-rectangular shaped windows effectively on a bitmapped display.  There
+Xare some obvious advantages to this organization for particular
+Xapplications:  compass directions, time, angular degrees, and diametrically
+Xopposed or orthogonal function names are some groupings of items that seem
+Xto fit well into the mold of the pie menu design.  Alternatively, items with
+Xa sequential nature may not benefit and may in fact suffer from such a
+Xformat.  In addition, pie menus consume greater screen area and become
+Xpolynomially larger than linear menus in both height and width with
+Xincreased item size and number of items.
+X
+X\vskip 1em
+X
+XDistance to and size of the target are important factors that give pie menus
+Xthe advantage over traditional linear menus.  Even with linear menu initial
+Xcursor placement schemes where the cursor may initially be {\em in the
+Xmiddle} or {\em at the last item selected}, there remain target items at
+Xrelatively great distances from the cursor location.  Pie menus enjoy a two
+Xfold advantage because of their unique design:  items are placed at equal
+Xradial distances from the center of the menu and the user need only move the
+Xcursor by a small amount in some direction for the system to recognize the
+Xintended selection.  The advantages of decreased distance and increased
+Xtarget size can be seen as an effect on positioning time as parameters to
+XFitts's Law \cite{Card83}.
+X
+X\vskip 1em
+X
+X\begin{figure}
+X  \caption{Pie menu activation region}
+X  \label{f:activation-region}
+X\end{figure}
+X
+XThe distance to an item in any menu style can be defined as the minimum
+Xdistance needed to highlight the item as selected.  In both menu styles,
+Xthis is defined by a region rather than a point.  This region is typically
+Xof greater area than the actual target (Figure \ref{f:activation-region}).
+XOnce the cursor has entered the region, the item is highlighted as feedback
+Xto the user.
+X
+X\jacksection{EXPERIMENT}
+X
+X\jacksubsection{Introduction and hypothesis}
+X
+XThis paper describes a controlled experiment to test two hypotheses:  that
+Xpie menus decrease the seek time and error rates for menu items and that pie
+Xmenus are especially useful in menu applications suited for a circular
+Xformat, diametrically opposed item sets (e.g.  open/close), directions (e.g.
+Xup/down) or even linear sets of items and conversely linear menus are useful
+Xfor sets of linear items (e.g.  one,two,three,etc.).
+X
+X\vskip 1em
+X
+X\begin{table}
+X  \centering
+X  \begin{tabular}{|l||l||l|} \hline
+X    \multicolumn{1}{c}{\em Pie} &
+X    \multicolumn{1}{c}{\em Linear} &
+X    \multicolumn{1}{c}{\em Unclassified} \\ \hline \hline
+X    North	&	First	&	Center	\\ \hline
+X    NE		&	Second	&	Bold	\\ \hline
+X    East	&	Third	&	Italic	\\ \hline
+X    SE		&	Fourth	&	Font	\\ \hline
+X    South	&	Fifth	&	Move	\\ \hline
+X    SW		&	Sixth	&	Copy	\\ \hline
+X    West	&	Seventh	&	Find	\\ \hline
+X    NW		&	Eighth	&	Undo	\\ \hline
+X  \end{tabular}
+X  \caption{Task groupings}
+X  \label{t:task-groupings}
+X\end{table}
+X
+XThe experiment is a 2x3 randomized block design.  Each cell is an element of
+Xthe cross product of menu and task type.  A typical pie task would be the
+Xcompass example because it seems best suited functionally for pie menus.
+XList of elements, like OPEN/CLOSE and UP/DOWN, whose meanings are antonyms
+Xare also classified as pie tasks.  Lists, like numbers, letters and
+Xordinals, are best suited for linear menus and are thus classified as linear
+Xtasks.  Groups of menu items that have no relation to each other fall in the
+Xunclassified category.  Table~\ref{t:task-groupings} shows an example of the
+Xgroupings.
+X
+X\vskip 1em
+X
+XThere are a total of 15 menus, a group of 5 for each task type.  Subjects
+Xperform the experiment for all cells in the experiment matrix in random
+Xorder in accordance with a randomized block design \cite{Kirk68}.  The subjects
+Xsee each of the 15 menus four times, a total of twice in each menu format.
+XEach cell in the experiment consists of 10 menus.  Each subject therefore
+Xsees a total of 60 menus.  Targets are uniformly distributed over the eight
+Xpossible items.
+X
+X\jacksubsection{Pilot study results}
+X
+XA pilot study of 16 subjects showed that users were approximately 15\% faster
+Xwith the pie menus and that errors were less frequent with pie menus.
+XStatistically significant differences were found for item seek time but not
+Xtask type.  Subjects were split on their subjective preference of pie and
+Xlinear menus.  Some commented that they were able to visually isolate an
+Xitem easier with linear menus and that it was hard to control the selection
+Xin pie menus because of the sensitivity of the pie menu selection mechanism.
+XThese subjects tended to be the most mouse naive of all whereas those who
+Xhad heard of or seen a mouse/cursor controlled system but had not used one
+Xextensively tended to prefer pie menus.  The most mouse naive users, while
+Xfinding linear menus easier, tended to be better at pie menus and commented
+Xthat with practice, they would probably be superior and in fact prefer the
+Xpie menus because of their speed and minimization of hand movement with the
+Xmouse.  Not surprisingly, therefore, most of those preferring linear menus
+Xdid not have a strong preference on the scaled subjective questionnaire.
+X
+X\jacksubsection{Subjects}
+X
+XSubjects were volunteers from the University of Maryland Psychology
+XDepartment Subject Pool.  All 33 subjects were undergraduate students with
+Xlittle or no mouse experience.  They were rewarded with 1 extra credit point
+Xfor participating.
+X
+X\jacksubsection{Materials}
+X
+XAs stated, pie menus run on a Sun Microsystems Workstation as part of an
+Xenhanced version of MIT's X windows system.  The screen is a 19-inch
+Xbitmapped high resolution black-and-white display.  Cursor location is
+Xcontrolled by a three button optical mouse on a moveable mousepad made of a
+Xspecially formatted reflective material.
+X
+X\jacksubsection{Procedures and problems}
+X
+XSome changes were made from the pilot design of the experiment:  a better
+Xdistribution of menu targets and doubled number of menu trials, though the
+Xtotal number of menus remained constant.
+X
+X\vskip 1em
+X
+XThe process of selecting items from a pop-up menu, regardless of format, can
+Xbe characterized in three stages:  invocation, browsing, and confirmation.
+XTo make a selection, the user invokes the menu by pressing a mouse button
+X({\it invocation}), continues to hold the mouse button down and moves to an
+Xitem which is then highlighted ({\it browsing}) and releases the mouse
+Xbutton confirming the selection ({\it confirmation}).
+X
+X\vskip 1em
+X
+XThe typical sequence of events for a subject is as follows:
+X\vskip .5em
+X\begin{itemize}
+X  \item The target is displayed to the user in a fixed text window
+X        at the top of the screen.  The cursor associated with the
+X        mouse is marked by a small hash mark ``x'' on the display screen.
+X  \item The user invokes the menu by pressing and holding any
+X        one of three mouse buttons.  The menu appears with the
+X        cursor location unchanged (except near screen boundaries
+X        where the cursor must ``jump away'' to accomodate the menu).
+X        The cursor is located in the center or menu title region
+X        of pie and linear menus respectively.
+X  \item With the mouse button still depressed, the user moves the
+X        cursor with the mouse towards the textual target as indicated.
+X        Selections highlight as the cursor moves into distinct
+X        activation regions.  As noted, the activations regions
+X        for pie menus are ``pie'' shaped sections that extend to
+X        the screen boundaries and are rectangular sections extending
+X        horizontally towards the screen boundaries for linear menus.
+X  \item Once selection is made, the user releases the mouse button
+X        to confirm the selection.  The menu disappears from the display
+X        screen.  The cursor remains at the screen position relative
+X        to the selection location.  If the selection is correct, the
+X        process begins again with a new target and possibly a new menu
+X        style.  Otherwise, if the selection is not the requested target,
+X        an audible ``beep'' tone is heard and the user attempts the
+X        task again.
+X\end{itemize}
+X\vskip .5em
+XBasically, the computer posts the target name at the top of the screen, the
+Xuser invokes the current menu, moves to the target item, and confirms the
+Xselection by releasing the mouse button.  This sequence, called a task, is
+Xrepeated 60 times by each subject.  Each subject saw 6 sequences of 10 menus
+Xeach.  In each ten menu sequence, the menu type was the same, either pie or
+Xlinear, and since there are only 5 menus per task type, each menu appears
+Xtwice in the sequence.  The 10 menu sequences correspond to the cells in the
+Xexperiment table design.  Each subject performed a sequence for all 6 cells
+Xin random order.  60 data points are collected per subject.  A total of 33
+Xsubjects performed the experiment for a total of 1980 data points.
+X
+X\vskip 1em
+X
+XFor each task, the time from the first mouse button down to the correct
+Xtarget selection is the seek time for the item.  If the user selected the
+Xwrong item, the time is included in this interval.  The number of errors
+Xmade as well as the sub-interval times when errors are made is recorded
+Xduring the experiment by the system.  All subjects performed the test
+Xadequately and no person failed to finish the assignment.
+X
+X\jacksection{RESULTS AND DISCUSSION}
+X
+X\begin{table}
+X  \centering
+X  \begin{tabular}{|c||r|r|r||r|} \cline{2-4}
+X    \multicolumn{1}{c|}{} &
+X    \multicolumn{3}{c||}{\small Task type} &
+X    \multicolumn{1}{c}{} \\ \cline{2-5}
+X    \multicolumn{1}{c|}{} &
+X    \multicolumn{1}{c|}{\small Pie} &
+X    \multicolumn{1}{c|}{\small Linear} &
+X    \multicolumn{1}{c||}{\small Unclass. } &
+X    \multicolumn{1}{c|}{\small Mean\(_{menu}\)} \\ \hline \hline
+X    {\small Using pie} & 2.20 & 2.18 & 2.40 & 2.26 \\
+X    {\small menus} & & & & \\ \hline
+X    {\small Using linear} & 2.68 & 2.30 & 2.94 & 2.64 \\
+X    {\small menus} & & & & \\ \hline
+X    \multicolumn{1}{|c||}{\small Mean\(_{task}\)} &
+X    \multicolumn{1}{r|}{2.44} &
+X    \multicolumn{1}{r|}{2.24} &
+X    \multicolumn{1}{r||}{2.67} & 
+X    \multicolumn{1}{c}{} \\ \cline{1-4}
+X  \end{tabular}
+X  \caption{Target seek time (sec) means per cell, menu type, and task type}
+X  \label{t:seektimes}
+X\end{table}
+X
+X\begin{table}
+X  \centering
+X  \begin{tabular}{|c||r||r|} \cline{2-3}
+X    \multicolumn{1}{c|}{} &
+X    \multicolumn{1}{c||}{$F$} &
+X    \multicolumn{1}{c|}{$PR > F$} \\ \hline \hline
+X    Menu type & 16.23 & 0.0003 \\ \hline
+X    Task type & 6.93 & 0.0030 \\ \hline
+X    Menu type & & \\
+X    {\it X} & 2.82 & 0.0750 \\
+X    Task type & & \\ \hline
+X  \end{tabular}
+X  \caption{repeated measures analysis of variance results for target
+Xseek time}
+X  \label{t:seekANOVA}
+X\end{table}
+X
+XA repeated measures analysis of variance was performed on the data.
+XTable~\ref{t:seektimes} shows the means per cell, per row, and per column.
+XTable~\ref{t:seekANOVA} displays the repeated measures ANOVA results.  A
+XTukey analysis reveals that there is a statistical significant difference
+X($P < 0.01$) between overall menu type performance and task type performance
+Xin target seek times.  Pie tasks and linear tasks did not significantly
+Xdiffer from each other, but both organizations are an improvement over the
+Xunclassified menu tasks.  Slight statistical significant difference ($P =
+X0.075$) between cells in the experiment design is also observed.  No other
+Xinteraction was observed to be significant.
+X
+X\vskip 1em
+X
+XThe statistically significant difference between menu type performance is
+Xthe central result of this study.  The task type difference reiterates
+Xearlier study results \cite{Card82,McDonald83} that showed that some
+Xorganization is helpful.  Furthermore, the slight interaction between menu
+Xtypes and task types tends to confirm the hypothesis that certain task
+Xgroupings perform well with particular menu formats.  The reason for a lack
+Xof strong correlation is evident in the lower mean for pie menus even on
+Xlinearly grouped tasks.
+X
+X\vskip 1em
+X
+X\begin{figure}
+X  \caption{Target location (x) vs. seek time (y) in seconds}
+X  \label{f:seekMeansHist}
+X\end{figure}
+X
+XFigure~\ref{f:seekMeansHist} displays the target location by item plotted
+Xagainst the mean seektime.  The mean seektime across target location for pie
+Xmenus is fairly constant.  As expected for linear menus, the mean seek time
+Xincreases proportionally to the distance of the target from the initial
+Xcursor location.  Analysis of seektime vs. number of menus seen shows
+Xthat no strict convergence occurs between the two menu styles, though mean
+Xseektimes did decrease for both pie and linear menus with practice.
+X
+X\vskip 1em
+X
+XWith error times removed from the results (measuring time from menu
+Xinvocation to {\it first correct} choice), the menu styles compared
+Xrelatively the same as the comparison which includes error times because
+Xof the error rates.
+X
+X\vskip 1em
+X
+XAn analysis of seek time based on Fitts's Law $T = K_{0} +
+XKlog_{2}(D/S+0.5)$ where \(T\) = time to position cursor using mouse (seek
+Xtime), \(K_{0}\) = constant time to adjust grasp on mouse, \(K\) = constant
+Xnormalization factor (positioning device dependent), \(S\) = size of target
+Xin $pixels_{2}$, \(D\) = distance in screen pixels, helps explain our
+Xresults because the ratio of the distance (D) to target size (S) is smaller
+Xfor pie menus.  The fixed target distance and increased size of targets for
+Xpie menus decreases the mean positioning time as compared with linear menus.
+XIn our experiment, the activation region for an item constitutes the target.
+XAll subjects were informed of the fact that their target was not necessarily
+Xthe text, but the region containing the text target item.  This was clearly
+Xunderstood by all participants.  The font size for text items in both menu
+Xstyles was the same, yet the target region size for pie menus ($3500-6000
+Xpixels^{2}$) was on the order of 2-3 times the size of linear menu
+Xactivation region sizes ($1000-2000 pixels^{2}$).  The distance from the
+Xcenter of a pie menu to an activation region is 10 pixels while the distance
+Xin linear menus varied from 13-200 pixels.
+X
+X\vskip 1em
+X
+X\begin{figure}
+X  \caption{Target location (x) vs. number of errors (y)}
+X  \label{f:errorMeansHist}
+X\end{figure}
+X
+XFigure~\ref{f:errorMeansHist} displays the target location plotted against
+Xthe total number of errors across all subjects.  Pie and linear menus seem
+Xto suffer from a similar phenomenon - errors are made more often on items in
+Xthe central region of the menu display.  These are the items with the most
+Xinteraction with neighboring items \cite{Card82}.
+X
+X\vskip 1em
+X
+X\begin{table}
+X  \centering
+X  \begin{tabular}{|c||r|r|r||r|} \cline{2-4}
+X    \multicolumn{1}{c|}{} &
+X    \multicolumn{3}{c||}{\small Task type} &
+X    \multicolumn{1}{c}{} \\ \cline{2-5}
+X    \multicolumn{1}{c|}{} &
+X    \multicolumn{1}{c|}{\small Pie} &
+X    \multicolumn{1}{c|}{\small Linear} &
+X    \multicolumn{1}{c||}{\small Unclass. } &
+X    \multicolumn{1}{c|}{\small Mean\(_{menu}\)} \\ \hline \hline
+X    {\small Using pie} & 0.45 & 0.60 & 0.60 & 0.55 \\
+X    {\small menus} & & & & \\ \hline
+X    {\small Using linear} & 0.88 & 0.73 & 1.24 & 0.95 \\
+X    {\small menus} & & & & \\ \hline
+X    \multicolumn{1}{|c||}{\small Mean\(_{task}\)} &
+X    \multicolumn{1}{r|}{0.66} &
+X    \multicolumn{1}{r|}{0.66} &
+X    \multicolumn{1}{r||}{0.92} & 
+X    \multicolumn{1}{c}{} \\ \cline{1-4}
+X  \end{tabular}
+X  \caption{number of errors means per cell, menu type, and task type
+X(all observations including no errors)}
+X  \label{t:errorMeans}
+X\end{table}
+X
+X\begin{table}
+X  \centering
+X  \begin{tabular}{|c||r||r|} \cline{2-3}
+X    \multicolumn{1}{c|}{} &
+X    \multicolumn{1}{c||}{$F$} &
+X    \multicolumn{1}{c|}{$PR > F$} \\ \hline \hline
+X    Menu type & 3.12 & 0.0869 \\ \hline
+X    Task type & 0.93 & 0.4066 \\ \hline
+X    Menu type & & \\
+X    {\it X} & 1.34 & 0.2773 \\
+X    Task type & & \\ \hline
+X  \end{tabular}
+X  \caption{repeated measures analysis of variance results for number of errors}
+X  \label{t:errorANOVA}
+X\end{table}
+X
+XRepeated measure analysis of variance results on the error rates show
+Xmarginally statistically significant differences ($P = 0.087$) between pie and
+Xlinear menus (Tables~\ref{t:errorMeans}~and~\ref{t:errorANOVA}).  No other
+Xstatistically significant differences were observed.
+X
+X\vskip 1em
+X
+XSubjective results obtained in the pilot study repeated themselves in the
+Xexperiment.  Subjects were split on preferring one menu type over another
+Xbut those who preferred linear menus had no strong conviction in this
+Xdirection and most agreed that with further practice they might prefer the
+Xpie menu structure.  Those who preferred pie menus generally felt fairly
+Xconfident in their assessment and this is reflected in the questionnaires.
+X
+X\vskip 1em
+X
+XOne subject complained of having a problem with {\it menu drift} which is
+Xthe phenomenon which occurs as the result of the cursor relocating to the
+Xrelative screen location of the last selected target.  With linear menus,
+Xthis tends to ``drift'' the cursor towards the bottom of the screen.  This
+Xmay explain the higher error rate for linear menus, but the same problem
+Xoccurs to a lesser degree with pie menus.  This, in fact, we believe to be
+Xanother positive feature of pie menus:  the cursor drift distance is
+Xminimized.  Most subjects had no problems coping with drift in either menu
+Xstyle.  One area of further research is measuring the extent and effect
+Xof this problem.
+X
+X\jacksection{CONCLUSIONS}
+X
+XWhat does this mean?  Should we program pie menus into our bitmapped window
+Xsystems tomorrow and expect a 15-20\% increase in productivity since users
+Xcan select items slightly faster with pie menus.  Pie menus seem promising,
+Xbut more experiments are needed before issuing a strong recommendation.
+X
+X\vskip 1em
+X
+XFirst, this experiment only addresses fixed length menus, in particular,
+Xmenus consisting of 8 items - no more, no less.  Secondly, there remains the
+Xproblem of increased screen real estate usage.  In one trial a subject
+Xcomplained because the pie menu obscured his view of the target prompt
+Xmessage.  Finally, the questionnaire showed that the subjects were almost
+Xevenly divided between pie and linear menus in subjective satisfaction.
+XMany found it difficult to ``home in on'' a particular item because of the
+Xunusual activation region characteristics of the pie menu.
+X
+X\vskip 1em
+X
+XOne assumption of this study concerns the use of a mouse/cursor control
+Xdevice and the use of pop-up style menus (as opposed to menus invoked
+X>from a fixed screen location or permanent menus).  Certainly, pie menus
+Xcan and in fact have been incorporated to use keyed input \cite{Hopkins87}
+Xand fixed ``pull-down'' style presentation (the pie menu becomes a
+X{\it semicircle} menu).  These variations are areas for further research.
+X
+X\vskip 1em
+X
+X\begin{figure}
+X  \vskip 4cm
+X  \caption{Advanced ``pie'' menus}
+X  \label{f:futurePies}
+X\end{figure}
+X
+XOne continuing issue with pie menus is the limit on the number of items that
+Xcan be placed in a circular format before the size of the menu window is
+Ximpractical.  Perhaps, like the limiting factors in linear menus concerning
+Xtheir lengths, pie menus reach a similar ``breaking point'' beyond which
+Xother menu styles would be more useful.  Hierarchical organization,
+Xarbitrarily shaped windows (Figure~\ref{f:futurePies}), numeric item
+Xassignment and other menu refinements as well as further analysis is
+Xcontained in \cite{Hopkins87}.  Pie menus offer a novel alternative worthy
+Xof further exploration.
+X
+X\jacksection{ACKNOWLEDGEMENTS}
+X
+XThe authors wish to thank the following people for their invaluable help in
+Xthe preparation of the experiment, analysis of results and statistics, and
+Xthis paper:  Jim Purtilo, Nancy Anderson, Ken Norman, John Chin, Linda
+XWeldon, Mark Feldman, Mike Gallaher, Mitch Bradley, and Glenn Pearson.
+X
+X\jacksection{REFERENCES}
+X
+X\begin{thebibliography}{99}
+X
+X\bibitem{Adobe85} Adobe Systems Inc.  {\it Postscript Reference Manual},
+XPalo Alto, Calif., 1985.
+X
+X\bibitem{Card82} Card, S.K.  User perceptual mechanisms in the search of
+Xcomputer command menus, In {\it Proceedings - Human Factors in Computer
+XSystems 1982} (Gaithersburg, Md., Mar. 15-17). ACM, New York, 1982,
+Xpp.  190-196.
+X
+X\bibitem{Card83} Card, S.K., Moran, T.P., and Newell, A.  {\it The
+XPsychology of Human-Computer Interaction}, Lawrence Erlbaum, London, 1983.
+X
+X\bibitem{Dray81} Dray, S.M., Ogden, W.G., and Vestewig, R.E.  Measuring
+Xperformance with a menu-selection human computer interface {\it Proceedings
+Xof the Human Factors Society:  25th Annual Meeting 1981} (Rochester, N.Y.,
+XOct.  12-16).  Human Factors Society, Santa Monica, Calif., 1981, pp.
+X746-748.
+X
+X\bibitem{Gettys85} Gettys, J.  and Newman, R., {\it X Windows}.  MIT, 1985.
+X
+X\bibitem{Gosling86} Gosling, J.  {\it NeWS:  A Definitive Approach to Window
+XSystems} Sun Microsystems Corp., Mountain View, Calif., 1986.
+X
+X\bibitem{Hopkins87} Hopkins, D., Callahan, J., and Weiser, M.  Pies:
+XImplementation, Evaluation and Application of Circular Menus.  University of
+XMaryland Computer Science Department Technical Report, 1988.
+X
+X\bibitem{Kirk68} Kirk, R.  {\it Experimental Design:  Procedures for the
+XBehavioral Sciences}.  Brooks-Cole, Belmont, Calif., 1968.
+X
+X\bibitem{McDonald83} McDonald, J.E., Stone, J.D., and Liebelt, L.S.
+XSearching for items in menus:  The effects of organization and type of
+Xtarget.  {\it Proceeding of the Human Factors Society:  27th Annual Meeting
+X1983} (Norfolk, Virginia, Oct.  10-14).  Human Factors Society, Santa
+XMonica, Calif., 1983, pp.  834-837.
+X
+X\bibitem{Perlman84} Perlman, G.  Making the right choices with menus.  {\it
+XINTERACT '84, First IFIP International Conference on Human Computer
+XInteraction}.  North-Holland, Amsterdam, 1984, pp.  291-295.
+X
+X\bibitem{Schneiderman87}Shneiderman, B.  {\it Designing the User Interface},
+XAddison-Wesley, Reading, Mass., 1987.
+X
+X\bibitem{Xerox84} Xerox Corporation, {\it Interpress Electronic Printing
+XStandard}.  Stamford, Conn., 1984.
+X
+X\end{thebibliography}
+X
+X\end{document}
+//go.sysin dd *
+if [ `wc -c < empirical.paper` != 28109 ]; then
+	made=false
+	echo error transmitting empirical.paper --
+	echo length should be 28109, not `wc -c < empirical.paper`
+else
+	made=true
+fi
+if $made; then
+	chmod 644 empirical.paper
+	echo -n '	'; ls -ld empirical.paper
+fi
+echo Extracting piepaper.text
+sed 's/^X//' <<'//go.sysin dd *' >piepaper.text
+X                           Pies:
+XImplementation, Evaluation, and Application of Circular Menus[1]
+X                        Don Hopkins
+X                       Jack Callahan
+X                       Mark Weiser[2]
+X                 Heterogeneous Systems Lab
+X                Computer Science Department
+X            University of Maryland, College Park
+XABSTRACT
+X     Menus on computer displays are usually a linear row  or
+Xcolumn  of  choices.   We  propose  an alternative to linear
+Xmenus, called the Pie menu.  The choices of a Pie  menu  are
+Xpositioned  in  a circle around the menu center.  The direc-
+Xtion in which the cursor is moved makes the menu  selection,
+Xand  the  length  of  motion is available as a second input.
+XPie menus encompass most uses of linear menus, while  intro-
+Xducing  many more.  In this paper, we describe our implemen-
+Xtion of Pie menus in the MIT X window system and in the Sun-
+XView  window  system.  We also evaluate Pie menus vs. linear
+Xmenus  in  a  controlled  experiment,  where  we  find  that
+Xcomputer-naive  subjects  made  selections  faster, and with
+Xfewer mistakes, using Pie menus.  Finally, we  speculate  on
+Xthe  theoretical advantages of using Pie menus in new appli-
+Xcations (or re-organized old applications).  Three  examples
+Xof  such  advantages  are:  (1)  the  return of two kinds of
+Xinformation from every Pie  selection  (direction  and  dis-
+Xtance), (2) selection precision increases with distance, and
+X(3)  the  existence  of   natural   opposites   (left/right,
+Xup/down).
+X
+X____________________
+X   [1]This worked supported in part by  a  National  Science
+XFoundation  CER  grant,  and  by the Xerox University Grants
+XProgram.
+X   [2]Current address: Xerox Palo Alto Research Center, 3333
+XCoyote Hill Rd., Palo Alto, CA 94304
+X
+X1.  Introduction
+X
+X     We are proposing a new menu format, which we  call  Pie
+Xmenus.   We  believe  Pie menus offer significant advantages
+Xover other kinds of menus, and are different enough that  to
+Xdo  them  justice requires examination from many viewpoints.
+XThis paper offers three viewpoints:  the  implementation  of
+XPies  in  two  existing  window systems (X and SunView), the
+Xevaluation of Pies vs.  traditional menus  in  a  controlled
+Xexperiment,  and  the  potential  for  Pies over traditional
+Xmenus  for  future  applications.   We  believe  the   three
+Xviewpoints  converge  to  an implementable, efficacious, and
+Xexciting idea.  Before starting  into  the  viewpoints,  the
+Xintroduction below reviews traditional menus, and introduces
+XPies.
+X
+X1.1.  Traditional Menus
+X
+X     When it comes to presenting a list of  choices  to  the
+Xuser,  most  computer  systems have been limited, largely by
+Xthe available hardware and  software,  to  a  linear  format
+X(Figure 1).  As a concept, linear menus have  the  following
+Xproperties (adapted from Shneiderman[Shneiderman 86]):
+X
+X(1)  The selection made from a linear menu is based upon the
+X     absolute  cursor  location  within  a square coordinate
+X     grid within  the  menu.   Usually  this  grid  is  one-
+X     dimensional  (i.e. a list of items) but occasionally it
+X     is two-dimensional (and array of items.)
+X
+X(2)  The top of a linear menu is usually a dead zone,  where
+X     no item is selected.
+X
+X(3)  If the cursor is outside the  menu  then  (usually)  no
+X     item is selected.
+X
+X(4)  Menus are activated from mouse actions in two  formats:
+X     pull-down  (menu appears at a fixed label on screen) or
+X     pop-up (menu appears  anywhere  within  a  fixed  area,
+X     occasionally the whole screen)
+X
+X     Even so, many systems have  used  the  two  dimensional
+Xnature  of  the computer display to the advantage of certain
+Xmenu applications.   Many  flight  simulation  program,  for
+Xexample,   lay out directional headings in a typical compass
+Xformat (Figure 2).
+X
+X     Item placement in menus has been an important  research
+Xtopic  for  many  years.   Menu  organization  is  typically
+Xdivided    into    three    types[Dray    et     al     81]:
+Xalphabetical/numerical, categorical (functional), and random
+Xordering.  It is generally agreed that  the  performance  of
+Xsubjects  (i.e. time to seek a target) with different place-
+Xment styles converges  with  practice[Card  82,Perlman  84].
+XFurther studies [McDonald et al 83,Perlman 84] revealed that
+Xa functional placement of items is superior  when  the  task
+Xdomain  is  unambiguous  to  the  user whereas an alphabetic
+Xorganization can be useful in uncertain  task  descriptions.
+XSchultz  and  Curran[Schultz  and Curran 86] offer more evi-
+Xdence that broader, shallower  menus  are  better.   All  of
+Xthese  studies  have concentrated on the linear display for-
+Xmat.
+X
+X     Most commercial window systems available today  make  a
+Xgeneral package of linear menu presentation available to the
+Xprogrammer.  Libraries of software of menu display  routines
+Xare  widely  used as a default by programmers of many window
+Xsystems and applications[Xerox 85,Sun 86].  These  libraries
+Xoften  have  default  display  mechanisms which could easily
+Xaccomodate other presentation  methods  without  changing  a
+Xsingle  line  of  application  code.   Pie menus are such an
+Xalternative presentation method, one  with  many  advantages
+Xand few disadvantages (see section 4).
+X
+X1.2.  Pie Menus
+X
+X     The Pie menu is a concept which can have many implemen-
+Xtations,  two of which are described in a later section.  As
+Xa concept, Pie menus have the following properties:
+X
+X(1)  The selection made from a Pie menu is  based  upon  the
+X     angle  between  the  position  of  the mouse down event
+X     (where the menu is centered) and that of a later  mouse
+X     up  event.   Sometimes,  in some implementations, there
+X     may  be  intervening  mouse  clicks  before  the  final
+X     selecting event.
+X
+X(2)  The center of a Pie menu contains a  dead  zone  a  few
+X     pixels  wide.   When  the cursor is in the dead zone no
+X     selection is made.  Normally  when  a  Pie  menu  first
+X     appears the cursor is warped[3] into the dead zone.
+X
+X(3)  Pie menus usually permit selection even when the cursor
+X     is outside menu borders.
+X
+X(4)  Pie menus optionally return the distance from the  menu
+X     center, as well as the item selected.
+X
+X     Conceptually Pie menus can  parallel  linear  menus  in
+Xfunctionality.  Pie menus can be nested, either `layered' or
+X`walking' (Figure 3).  Pies can be thought of as  simply  an
+Xalternative  user  interface into a common underlying selec-
+Xtion process.
+X
+X     Notice that Pies have two  important  differences  from
+Xnormal  menus on simple selection tasks:  all items are near
+Xto and equidistant from  the  initial  mouse  position,  and
+Xgreater  resolution  of  selection  is  easily available via
+Xgreater motion.  The last point would have significance in a
+Xsituation  made noisy by any of the following factors: human
+X(hand jitter), electro-mecahnical (mouse  jitter),  environ-
+Xmental (room jitter).  By moving the mouse a larger distance
+Xfrom the Pie  menu  center  a  more  accurate  selection  is
+Xassured.    This  feature  of  Pie  menus  also  facilitates
+X`mouse-ahead'.  Our experience has been that even an experi-
+Xenced  and  confident  menu  user  will not mouse ahead to a
+Xlinear menu item more than two or three from the top,  while
+Xan experienced Pie menu user (one of  us[4])  easily  mouses
+Xahead to any item on an eight item Pie menu.
+X
+X     Pies can easily be used  as  "pull-down",  as  well  as
+X"pop-up",  menus.  To keep the menu below the selection only
+Xa partion of a Pie can be used, resulting in a fan-like menu
+Xdisplay.  Figure 4 shows a pull-down Pie menu.
+X
+X2.  Pie Implementation
+X
+X2.1.  Introduction and problems
+X
+X     We do not know of Pie menus in any commercial  systems.
+XImaginative  menu  formats, however, are inevitable with the
+Xlatest advances in window  management  systems[Gosling  85].
+XWindow  imaging systems using technology from laser printing
+Xprotocol  standards  such  as   Interpress[Xerox   84]   and
+XPostScript[Adobe  85] will make it possible to display arbi-
+Xtrarily shaped windows effectively on a  bitmapped  display.
+XCircular,  elliptical,  and  other  window  shapes (floral?)
+Xmenus will be possible to implement  easily[5].   There  are
+Xsome  obvious advantages to this organization for particular
+Xapplications:  compass directions,  time,  angular  degrees,
+Xand  spatially related names are some design ideas that work
+Xwell with Pie menus.  However, as the  next  section  shows,
+XPies win over linear menus even for ordinary tasks.
+X
+X     We have implemented Pies in two different  window  sys-
+Xtems:  X and Sunview.  The next subsection discusses details
+Xspecific to these implementations.  The  remainder  of  this
+Xsubsection  discusses  issues  that  any implementation will
+Xconfront: layout  within  windows,  and  menu  warping  near
+Xscreen edges.
+X
+X     There are two kinds of layout problems.  The  first  is
+Xthat,  for small numbers of items, Pies tend to take up more
+Xspace than linear menus because of the non-uniform space  in
+Xa  Pie  selection  `slice'.  A triangle is hard to fill com-
+Xpletely with most text or  graphics  found  in  menu  items.
+XBoth  of  our  implementations  used  strictly horizontal or
+Xvertical  letter  placement  with  Pies,  but  even  slanted
+Xletters would not fit much better.  One could argue that the
+Xunoccupied space in Pie slices is not wasted, since it  par-
+Xticipates  in  selection, but if screen space is critical it
+Xis still annoying.
+X
+X     The second layout problem is simply how to arrange text
+Xaround  a  Pie menu.  Which way should letters travel, or if
+Ximages are used, where should they  be  within  the  circle?
+XShould the radius of the Pie enlarge to make all text and/or
+Xpictures fit naturally?
+X
+X     Both of our implementations position the  midpoints  of
+Xeach  text  item  equally  around the Pie.  For a Pie with m
+Xitems, the kth item will be positioned with  its  upper-left
+Xcoordinates as follows:
+X
+X                      x=(dsin(O)+d-w)
+X                      y=(dcos(O)+d-h)
+X
+Xwhere d is the  diameter  of  the  Pie  menu  bounding  box,
+XO=2Jmk radians,  w  and  h are the width and height of the kth
+Xitem, and coordinate (0,0) is the upper-left corner  of  the
+XPie  box.   Using these formulas, the values of x and y must
+Xstill be limited so that the menu item  completely  fits  in
+Xthe Pie box, as follows:
+X
+X              x=max(0.0,min(d-w+2,max(2.0,x)))
+X
+X              y=max(0.0,min(d-h-2,max(2.0,x)))
+XThe values of 2.0 keep the Pie items at least 2 pixels  away
+Xfrom  the box.  The Sunview implementation can use rectangu-
+Xlar images called `Pixrects' as well as text, and these  are
+Xpositioned exactly as for text.
+X
+X     The Sunview implementation  attempts  to  automatically
+Xpick  a  diameter  for  the  Pie box.  It uses the heuristic
+Xd=3maxDeadZone+1, where max is the largest dimension, either
+Xwidth  or  height,  of any item, and DeadZone is the size of
+Xthe region at the center of a Pie where nothing is  selected
+X(typically  5).   This heurestic works well if the items are
+Xapproximately equal sized, but looks  crowded  if  their  is
+Xwide  variation in size or many items.  And alternative, not
+Ximplemented, would be to actually compute the space taken by
+Xeach  item,  and  enlarge the Pie until a minimum inter-item
+Xspacing is achieved.  The computational cost  would  not  be
+Xvery  high,  and  would be incurred only at the time of menu
+Xspecification.
+X
+X     One of our early concerns was for what we thought would
+Xbe  the  high  cost of computing selections from mouse posi-
+Xtions.  While a linear menu can simply compare  coordinates,
+Xa  Pie  needs trigonometry.  Our first implementation, in X,
+Xgoes to great length to avoid calling arctan.  In retrospect
+Xthis  was unnecessary, since arctan2 on our hardware is fast
+Xenough (2.3 milliseconds on a Sun-3 with 68881 FP chip,  6.6
+Xmilliseconds  on a Sun-2 with software-only FP) that it does
+Xnot interfere with accurate tracking.  A menu is only track-
+Xing  selections for a few seconds at a time, and an overhead
+Xof 6.6 milliseconds per cursor update still leaves plenty of
+Xidle cpu time.
+X
+X     The menu warping problem is common to  all  popup  menu
+Xsystems, but is particularily acute for Pie menus because of
+Xthe requirement that the cursor start in the center  of  the
+Xmenu.   Normally a menu will popup (or pulldown) starting at
+Xthe position of the cursor when the menu is first activated.
+XHowever,  if  the  cursor is close to the edge of the screen
+Xthe menu may not completely fit, and must be displayed in  a
+Xslightly  different screen position.  Because of mouse-ahead
+Xand other user expectations, if the menu is displayed  askew
+Xthen the cursor must also be moved so that it is in the same
+Xposition relative to the menu that it would  have  been  had
+Xthe  menu  not  moved.   This automatic moving of cursor and
+Xmenu near the edge of the screen is called `mouse warping'.
+X
+X     Linear menus are normally smaller than Pie  menus,  and
+Xthe  cursor  normally starts near the edge of a linear menu,
+Xoften at the top edge or the top item.  The  large  size  of
+XPie  menus,  and the need to move the mouse to the middle of
+Xthis larger size, make good warping more important for  Pies
+Xthan for linear menus.
+X
+X     The most basic warp  algorithm,  used  in  our  Sunview
+Ximplementation, is to simply force the menu onto the screen,
+Xand then warp the mouse to the middle.  Unfortunately,  this
+Xmakes  mousing  ahead  impossible,  since  all  mouse motion
+Xbefore the warp is lost.  A better algorithm, which we  used
+Xfor  a time in X, looks at the offset between the mouse down
+Xevent and the current mouse location, and warped  the  mouse
+Xto  the  center of the (repositioned) menu plus that offset.
+X____________________________________________________________
+X
+X                  Figure 1: A linear menu.
+X____________________________________________________________
+X
+X____________________________________________________________
+X
+X        Figure 2: Flight simulation compass display.
+X____________________________________________________________
+X
+X____________________________________________________________
+X
+X Figure 3: Nested pies, both `stack-of-cards' and walking.
+X____________________________________________________________
+X
+X____________________________________________________________
+X
+X                 Figure 4: A pull-down Pie.
+X____________________________________________________________
+X
+X____________________
+X   [3]Warping refers to moving the on-screen cursor when the
+Xuser  has  not moved the mouse.  Proper warping is essential
+Xto good menu "feel" when popping up menus near the  edge  of
+Xthe screen.  See additional discussion in section 2.1.
+X   [4]Hopkins.
+X   [5]Many of the more fanciful figures in this  paper  were
+Xgenerated directly from Postscript programs.
+X---------------------
+XHowever, this complicates things if  there  are  more  input
+Xevents  pending.   The  positions  associated  with  pending
+Xevents are still relative to the  unwarped  mouse  position,
+Xand  in  particular  the  angle towards the pending mouse up
+Xevent that specifies  the  current  selection  is  different
+Xafter  the  mouse has been warped. Also, if the last pending
+Xevent is a mouse down, the angle between that event and  the
+Xcurrent mouse position changes.
+X
+X     Our most sophisticated solution is  in  our  current  X
+Ximplementation.  There, we only put up a menu when there are
+Xno pending mouse button events. When there are events  pend-
+Xing,  they  are  acted  upon without putting up a menu. When
+Xthere are not, and more are needed to complete a  selection,
+Xa  menu  is  actually put up. If the menu would not fit com-
+Xpletely on the screen, it is moved by the appropriate offset
+Xback onto the screen, and the mouse is warped to its current
+Xlocation plus that same offset. Normal tracking then begins.
+X
+X     For instance, if at the time the mouse  down  event  is
+Xreceived, the mouse up event that completes the selection is
+Xalready pending, then there is already enough information to
+Xmake  the  selection.  It  is not appropriate to look at the
+Xcurrent mouse position, because the  selection  has  already
+Xbeen  completely  specified. At this point, putting the menu
+Xup serves no purpose but feedback, and slows  down  interac-
+Xtion.  The selection can be made and acted upon without even
+Xshowing a menu, if feedback is not required, or if acting on
+Xa selection provides the feedback.
+X
+X2.2.  Implementation Details
+X
+X     Our implementation of Pie menus in  the  Ultrix  window
+Xmanager  uwm  of the X Window System (V10r4)[Gettys 86] uses
+Xno new window management techniques, and in fact places  the
+Xcircularly  arranged  selection  items  within a rectangular
+Xpopup window (Figure 5).  Adding Pie menus to  uwm  required
+Xwriting  500  new  lines  of code, most of them changes to a
+Xsingle module.  The task took one of us (Don Hopkins)  about
+Xa  month  of part-time work, some of which was experimenting
+Xwith display algorithms.
+X
+X     At the time Pie  menus  were  first  implemented  (June
+X1986) there was not a standard menu package in X.  Different
+Xapplications  used  their  own  libraries.   Therefore,  our
+Ximplementation  was  put  into  one  of  those applications,
+X`uwm'.  Uwm is the most flexible of the X  window  managers,
+Xand is extensively customized for individual users by a spe-
+Xcial startup file (`.uwmrc').  Customization can include the
+Xspecification of new popup menus, and the action to be taken
+Xwhen menu items are selected.
+X
+X     We augmented the language of the .uwmrc file to include
+Xnew menu specification keywords.  There is a global keyword,
+X`piemenus', which when encountered causes menus  to  default
+Xto  Pie menus. The new keyword `Pulldownmenus' has the oppo-
+Xsite effect.  There are also  new  keywords  for  individual
+Xmenu    specifications:    `piemenu'   and   `pulldownmenu'.
+X`Pulldownmenu' forces the usual uwm menu, `piemenu' the  new
+Xstyle, regardless of the global keyword.  For Pie menus, the
+Xuser can also specify the  direction  and  distance  of  the
+Xfirst item of the menu.  By default the first item is put at
+Xthe `12 o'clock' position, at a distance determined  by  the
+X`radius' global keyword.
+X
+X     The Pie code was integrated into the existing uwm  menu
+Xcode  so  that  no part of uwm except the menu implemenation
+X(and the .uwmrc  parser)  knew  anything  about  Pies.   The
+Xresult was a very smooth integration, upward compatible with
+Xexisting use but, by setting  one  variable,  upgradable  to
+Xmake all menus Pies.
+X
+X     There is now (March 1987) a  second  implementation  of
+XPie  menus,  mostly compatible with the normal Sun Microsys-
+Xtems menu library, and living in  SunView  (see  Figure  6).
+XThis required changing no lines of existing Sun source code,
+Xbut is itself about 500 new lines of code.  Existing modules
+Xcan use Pie menus by compiling against the new library.  Not
+Xall features of the Sun menu library have been  implemented,
+Xjust all those that are used by the background menu process,
+X'suntools'.   This  implementation  took  one  of  us  (Mark
+XWeiser)  a  (snowed-in)  weekend.  It supports the following
+Xfeatures of Sunview menus:  nested (walking)  menus,  images
+Xor text for items, and user-procedure callback on selection.
+XIt does not support generating menus  on-the-fly,  or  every
+Xdifferent  Sunview  method  of  menu specification (of which
+Xthere are many).  It differs from our  X  implementation  in
+Xhaving  automatic diameter calculation, optional image-based
+Xitems, and less sophisticated warping.
+X
+X3.  Evaluation
+X
+X3.1.  Hypotheses
+X
+X     We  performed  a  controlled  experiment  to  test  two
+Xhypothesis:  that  Pie menus decrease the seek time for menu
+Xitems and that Pie  menus  are  especially  useful  in  menu
+Xapplications  suited  for a circular format or diametrically
+Xopposed item sets.  Only a  summary  of  the  experiment  is
+Xgiven  here--full  details will appear elsewhere[Callahan et
+Xal '87].
+X
+X     We expected Pie menus to do better primarily because of
+Xthe  decreased  distance to the target in Pies when compared
+Xto linear menus.  The distance to an item in any menu  style
+Xcan  be  defined as the minimum distance needed to highlight
+Xthe item as selected.  In both menu styles, this is  defined
+Xby  a  region rather than a point.  This region is typically
+Xof greater area than the actual target (Figure 7).  Once the
+Xcursor  has  entered  the region, the item is highlighted as
+Xfeedback to the user.  Note  that  the  regions  may  extend
+Xbeyond the menu window itself.  Even with linear menus where
+Xthe cursor may be placed initially  in  the  middle  of  the
+Xlist, the outer item choices suffer from their distance from
+Xthe initial cursor location.  Pie menus, in  fact,  enjoy  a
+Xtwo fold advantage because of their unique design: all items
+Xare equidistant, and that distance is in  fact  quite  small
+Xwhen measured as the cursor motion needed to select an item.
+X
+X3.2.  Experimental Design
+X
+X     The experiment is fairly straightforward  and  is  con-
+Xstructed  in  a  2x3 randomized block design [Kirk68] (Table
+X1).
+X____________________________________________________________
+X
+X  ___________________________________________________________________
+X  task:	        | `pie'		| `linear' 	| unclassified	|
+X  ====================================================================
+X  using pie menus	|		|		|		|
+X  ___________________________________________________________________
+X  using linear menus|		|		|		|
+X  ___________________________________________________________________
+X
+X           Table 1.  The 3x2 experimental design.
+X____________________________________________________________
+X
+XEach cell is an element of the cross product  of  menu  type
+Xand  task.  A typical Pie task would be a compass because it
+Xseems best suited functionally for Pie menus.  List of  ele-
+Xments, like OPEN/CLOSE and UP/DOWN, whose meanings are anto-
+Xnyms are also classified as Pie tasks.  Lists, like numbers,
+Xletters  and  ordinals, are best suited for linear menus and
+Xare thus classified as linear tasks.  Groups of  menu  items
+Xthat have no relation to each other fall in the unclassified
+Xcategory.  As it turned out, Pies were better for all  three
+Xgroups of menu items.
+X
+X     There are a total of 15 menus, a group of  5  for  each
+Xtask  type  (column).  Subjects performed the experiment for
+Xall cells in the experiment matrix in random order in accor-
+Xdance with a randomized block design [Kirk68].  The subjects
+Xsaw the same menu four times, twice  in  each  menu  format.
+XEach  subject therefore saw a total of 60 menus.  The target
+Xitem in each menu varied for the menu type and were balanced
+Xin their placement.
+X
+X     Subjects were taken from  the  University  of  Maryland
+XPsychology  Department  Subject Pool.  26 subjects performed
+Xthe experiment in addition to 16 pilot subjects.   All  sub-
+Xjects  were  undergraduate  students with little or no mouse
+Xexperience.  They were rewarded with 1  extra  credit  point
+Xfor participating.
+X
+X3.3.  Materials
+X
+X     The experiment was run on a Sun  Microsystems  Worksta-
+Xtion  Model  3/160 running MITs X window system with the uwm
+Xwindow manager modifed for Pie menus.  (This modification is
+Xdescribed  earlier in this paper).  To make a selection, the
+Xuser invokes the menu by pressing a mouse button,  continues
+Xto  hold the mouse button down and moves to an item which is
+Xthen highlighted, and releases the mouse  button  confirming
+Xthe selection.
+X
+X     A typical sequence of events for the user is  shown  in
+XFigure 8.  The computer posts the target name at the top  of
+Xthe  screen, the user invokes the current menu, moves to the
+Xtarget item, and confirms the  selection  by  releasing  the
+Xmouse button.  This sequence, called a task, was repeated 60
+Xtimes by each subject.  Each subject saw 6 sequences  of  10
+Xmenus  each.   In  each ten menu sequence, the menu type was
+Xthe same, either Pie or linear, and since there are  only  5
+Xmenus  per  task  type,  each  menu  appears  twice  in  the
+Xsequence.  The 10 menus sequences correspond to the cells in
+Xthe  experiment  table  design.   Each  subject  performed a
+Xsequence for all 6 cells  and  in  random  order.   60  data
+Xpoints  were  collected per subject.  A total of 26 subjects
+Xperformed the experiment for a total of 1560 data points.
+X
+X     For each task, the time from  the  first  mouse  button
+Xdown  to  the  correct target selection is the seek time for
+Xthe item.  If the user selected the wrong item, this time is
+Xincluded in this interval. The number of errors made as well
+Xas the sub-interval times when errors are made  is  recorded
+Xduring the experiment by the system.
+X
+X3.4.  Results
+X
+X     Figure 9 displays the target location by item,  plotted
+Xagainst the mean seektime.  The mean seektime across  target
+Xlocation  for Pie menus is fairly constant.  As expected for
+Xlinear menus, the mean seek time increases  proportional  to
+Xthe distance of the target from the initial cursor location.
+XThere was a slight learning effect for both Pies and  linear
+Xmenus,  but  Pies were consistently faster. This can be par-
+Xtially attributed to the constant item distance advantage of
+XPie  menus,  and  partially to the small motion necessary to
+Xmake a Pie selection.
+X
+X     Figure 10 plots the number of menus  seen  against  the
+Xmean  seek  time for all menus that appeared at a particular
+Xpoint in the sequence of 60 menus. The  region  between  pie
+Xand linear menu seek times seems fairly constant.  It may be
+Xreasonable to assume that for this configuration of 8  items
+Xon  a  pie  menu,  linear  menu  performance  will always be
+Xslightly slower (about 1.5 seconds).  This can be attributed
+Xto the constant item distance advantage of pie menus.
+X
+X     Figure 11 displays the target location plotted  against
+Xthe number of errors.  Pie and linear menus seem  to  suffer
+Xfrom  a  similar  phenomenon-errors  are  made more on items
+Xhalf-way down the list.  These are the items with  the  most
+Xinteraction with neighboring items[Card 82].
+X
+X____________________________________________________________
+X   Figure 5: A Pie as it appears in X, within rectangle.
+X____________________________________________________________
+X
+X____________________________________________________________
+X             Figure 6: Pie on a Sunview screen.
+X____________________________________________________________
+X
+X____________________________________________________________
+X           Figure 7: Pie menu activation region.
+X____________________________________________________________
+X
+X____________________________________________________________
+X  Figure 8: A typical task session for the Pie experiment.
+X____________________________________________________________
+X
+X____________________________________________________________
+X Figure 9: Target location (x) vs. seektime (y) in seconds.
+X____________________________________________________________
+X
+X
+X                             3
+X____________________________________________________________
+X Figure 10: Seektime (y) vs. time menu was seen by subject.
+X____________________________________________________________
+X
+X____________________________________________________________
+X  Figure 11: Target location (x) vs. number of errors (y).
+X____________________________________________________________
+X
+X     The difference between Pies and linear menus, for  both
+Xerrors  and  times, was very significant (at better than the
+X0.0001 level, according to SAS ANOVA and Tukey analysis).
+X
+X3.5.  Discussion of Experimental Results
+X
+X     This description of the experiment is greatly  abbrevi-
+Xated,  and so also is our discussion.  See the full paper on
+Xthe experiment for complete details and  discussion[Callahan
+Xet al '87].  The most basic limitation of this experiment is
+Xthat  it  only  addresses  menus  consisting  of  8   items.
+XSecondly,  it  does  not  offer  an  evaluation of the basic
+Xdisadvantage of Pies, increased usage of screen real estate.
+XThere were no nested menus in this experiment.  And there is
+Xthe question raised by the almost even division of  subjects
+Xbetween  Pie  and  linear  menus in subjective satisfaction.
+XMany claimed it was difficult to home  in  on  a  particular
+Xitem  because of the region of activation sensitivity of the
+XPie menu design.
+X
+X     One continuing issue with Pie menus is the limit on the
+Xnumber  of  items  that  can  be placed in a circular format
+Xbefore the clutter or size of the menu window is impractical
+Xfor   implementation  of  an  application  as  a  Pie  menu.
+XPerhaps, like the limiting factors active  in  linear  menus
+Xconcerning their lengths, Pie menus reach a similar breaking
+Xpoint beyond which other menu styles would be  more  useful.
+XAdditional  experiments  could determine where, if anywhere,
+Xthis point is.
+X
+X4.  Applications and Implications
+X
+X     Pie menus are not just another way of showing  a  menu.
+XThey  offer  an additional degree of information, the radius
+Xof selection, and open the door  to  some  rather  different
+Xinteraction  styles.   In  this section we speculate on some
+Xfuture uses of Pie menus.
+X
+X     Pie menus naturally extend to selecting  from  hundreds
+Xof  linearly  items.   We have actually used a Pie menu with
+X360 items to select a value;  Figure 12 is an example of  an
+Xvery natural 60 item menu.  This enables menus to  play  the
+Xrole  that  must  normally be filled by some completely dif-
+Xferent interaction formats, such as graphical sliders.
+X
+X     Pies menus raise the question of a philosophy  of  con-
+Xvenient directions. A selection's position relative to other
+Xselections is an important factor.  A  selections  could  be
+Xplaced opposite of one that complements it, and 90 (or what-
+Xever) degrees away from ones  that  are  orthogonal  to  it.
+X(Figure  2 is an example.)  There may be other ways  to make
+Xselection directions easy to remember and use.
+X
+X     Nested Pie menus tend to leave a trail  on  the  screen
+X(see Figure 13), and an equivalent kinaesthetic  'trail'  in
+Xthe  way  the  user's arm moves.  This could make nested Pie
+Xmenu selections  must  easier  to  remember,  using  'muscle
+Xmemory',  than  an equivalently nested linear menu.  Experts
+Xcould simply move ahead, while novices could wait to look at
+Xeach  menu.   The  authors'  own  experience is that mousing
+Xahead to nested menus is considerably easier with Pies.   In
+Xaddition to mouse ahead, the good kinaesthesia of Pies means
+Xa user can be looking  at  something  in  one  window  while
+Xtraversing menus in another.
+X
+X     A Pie menu  can  return  both  direction  and  distance
+Xinformation  about  a  selection.   A number of applications
+Xcould take advantage of this; generally anything  which  can
+Xuse two dimensions of input.  A few examples are:
+X
+X(1)  Specifying direction and distance in a  flight  simula-
+X     tor.
+X
+X(2)  Simultaneously selecting a font style  (direction)  and
+X     size (distance).
+X
+X(3)  Simultaneously selecting a window type and size.
+X
+X5.  Conclusions
+X
+X     Pies are seem to be an exciting new development in menu
+Xdesign.    Against   their   single  major  disadvantage  of
+Xincreased  screen  real-estate,  they  offer  the  following
+Xadvantages:
+X
+X(1)  More information returned (item and radius).
+X
+X(2)  Much less mouse motion necessary.
+X
+X(3)  All items are nearby and equidistant.
+X
+X(4)  Variable (and increased) precision of selections.
+X
+X(5)  Selecting a Pie menu item is twice as fast as selecting
+X     a linear-menu item (experimentally measured).
+X
+X(6)  Selecting a Pie menu item results in one-fourth as many
+X     errors  as selecting a linear-menu item (experimentally
+X     measured).
+X
+X(7)  Compatible with existing programming interfaces to menu
+X     systems.
+X
+X(8)  Relatively easy to implement.
+X
+XAcknowledgements
+X
+X     Ben Shneiderman provided advice on experimental design.
+XLinda Weldon helped with statistics.  Glenn Pearson and John
+XChin were generally helpful with menus and experiments.
+X
+X____________________________________________________________
+X                 Figure 12: Sixty item pie.
+X____________________________________________________________
+X
+X____________________________________________________________
+X             Figure 13: Trails of nested pies.
+X____________________________________________________________
+X                             4
+XCallahan et al '87.
+X     Jack  Callahan,  Don  Hopkins,  Mark  Weiser,  and  Ben
+X     Shneiderman,  "Experiments with Pie Menus," in prepara-
+X     tion, ().
+X
+XCard 82.
+X     Stuart K. Card,  "User  perceptual  mechanisms  in  the
+X     search  of computer command menus," Proc. Human Factors
+X     in Computer Systems,  pp. 190-196.  (March 1982).
+X
+XXerox 84.
+X     Xerox Corporation, Interpress Electronic Printing Stan-
+X     dard, Xerox Corporation, Stamford, Conn. (1984).
+X
+XDray et al 81.
+X     S. M. Dray, W. G. Ogden, and R. E. Vestewig, "Measuring
+X     performance with a menu-selection human computer inter-
+X     face," Proc. Human Factors Society, 25th  Annual  Meet-
+X     ing,  pp. 746-748 (1981).
+X
+XGettys 86.
+X     James Gettys, "Problems Implementing Window Systems  in
+X     UNIX,"  Proceedings of the 1986 Winter Usenix Technical
+X     Conference,  pp. 89-103 (January, 1986).
+X
+XGosling 85.
+X     James Gosling, "SunDew - A Distributed  and  Extensible
+X     Window  System,"  pp.  47-57  in  Methodology of Window
+X     Management, ed. F.R.A. Hopgood,Springer-Verlag  (1985).
+X     (SunDew has now gone commercial under the name NeWS.)
+X
+XMcDonald et al 83.
+X     James E. McDonald, Jim D. Stone, and Linda S.  Liebelt,
+X     "Searching for items in menus: The effects of organiza-
+X     tion and type of target," Proc. Human Factors  Society,
+X     27th Annual Meeting,  pp. 834-837.  (1983).
+X
+XSun 86.
+X     Sun Microsystems, SunView Programmer's Guide  (Revision
+X     A of 19)September 1986.
+X
+XPerlman 84.
+X     Gary Perlman, "Making the right  choices  with  menus,"
+X     INTERACT  '84,  First  IFIP International Conference on
+X     Human Computer Interaction,  pp. 291-295 North-Holland,
+X     (September 1984).
+X
+XShneiderman 86.
+X     Ben  Shneiderman,   Designing   the   User   Interface,
+X     Addison-Wesley Publishing Company (1986).
+X
+XAdobe 85.
+X     Adobe Systems, Postscript  Language  Reference  Manual,
+X     Addison-Wesley (1985).
+X
+XXerox 85.
+X     XeroxCorporation, Mesa Programmers Manual and ViewPoint
+X     Programmers Manual, Xerox Corporation, Palo Alto, Cali-
+X     fornia (1985).
+X
+XSchultz and Curran 86.
+X     E. Eugene Schultz Jr.  and  Patrick  S.  Curran,  "Menu
+X     Structure  and Ordering of Menu Selections: Independent
+X     or  Interactive   Effects?,"   SIGCHI   Bulletin   Vol.
+X     18(2)(October  1986).   (summary from poster session of
+X     CHI '86)
+//go.sysin dd *
+if [ `wc -c < piepaper.text` != 34588 ]; then
+	made=false
+	echo error transmitting piepaper.text --
+	echo length should be 34588, not `wc -c < piepaper.text`
+else
+	made=true
+fi
+if $made; then
+	chmod 644 piepaper.text
+	echo -n '	'; ls -ld piepaper.text
+fi
+echo Extracting usenix-summary
+sed 's/^X//' <<'//go.sysin dd *' >usenix-summary
+X	     Directional Selection is Easy as Pie Menus!
+X
+X			     Don Hopkins
+X			University of Maryland
+X		    Human Computer Interaction Lab
+X			College Park, MD 20742
+X			    (301) 454-1517
+X
+X		    Simple Simon popped a Pie Men-
+X			u upon the screen;
+X		    With directional selection,
+X			all is peachy keen!
+X
+XThe choices of a Pie Menu are positioned in a circle around the cursor,
+Xinstead of in a linear row or column. The choice regions are shaped like
+Xthe slices of a pie.  The cursor begins in the center of the menu, in an
+Xinactive region that makes no selection.  The target areas are all
+Xadjacent to the cursor, but in a different directions.
+X
+XCursor direction defines the choice.  The distance from the menu center
+Xto the cursor, because it's independent of the direction, may serve to
+Xmodify the choice.  The further away from the Pie Menu center the cursor
+Xis, the more precise the control of the selection is, as the Pie slice
+Xwidens with distance.
+X
+XWith familiar menus, choices can be made without even seeing the menu,
+Xbecause it's the direction, not the distance, that's important.
+X"Mousing ahead" with Pie Menus is very easy and reliable. Experienced
+Xusers can make selections quickly enough that it is not actually
+Xnecessary to display the menu on the screen, if the mouse clicks that
+Xwould determine the selection are already in the input queue.
+X
+XThe circular arrangement of Pie Menu items is quite appropriate for
+Xcertain tasks, such as inputing hours, minutes, seconds, angles, and
+Xdirections.  Choices may be placed in intuitive, mnemonic directions,
+Xwith opposite choices across from each other, orthogonal pairs at right
+Xangles, and other appropriate arrangements.
+X
+XPie menus have been implemented for uwm, a window manager for X-Windows
+Xversion 10, for the SunView window system, and for NeWS, Sun's
+Xextensible PostScript window system.  Don Hopkins did the uwm and NeWS
+Ximplementations, and Mark Weiser did the SunView implementation.
+X
+XJack Callahan has shown Pie Menus to be faster and more reliable than
+Xlinear menus, in a controlled experiment using subjects with little or
+Xno mouse experience. Three types of eight-item menu task groupings were
+Xused: Pie tasks (North, NE, East, etc...), linear tasks (First, Second,
+XThird, etc...), and unclassified tasks (Center, Bold, Italic, etc...).
+XSubjects were presented menus in both linear and Pie formats, and told
+Xto make a certain selection from each. They were able to make selections
+X15% faster, with fewer errors, for all three task groupings, using Pie
+XMenus. Ben Shneiderman gave advice on the design of the experiment, and
+XDon Hopkins implemented it in Forth and C, on top of the X-Windows uwm.
+X
+XThe disadvantage of Pie Menus is that they generally take up more area
+Xon the screen than linear menus. However, the extra area does
+Xparticipate in the selection. The wedge-shaped choice regions do not
+Xhave to end at the edge of the menu window -- they may extend out to the
+Xscreen edge, so that the menu window only needs to be big enough to hold
+Xthe choice labels.
+X
+XProper handling of pop-up Pie Menus near the screen edge is important.
+XThe menu should idealy be centered at the point where the cursor was
+Xwhen the mouse button was pressed.  If the menu must be moved a certain
+Xamount from its ideal location, so that it fits entirely on the screen,
+Xthen the cursor should be "warped" by that same amount.
+X
+XPie Menus encompass most uses of linear menus, while introducing many
+Xmore, because of their extra dimension. They can be used with various
+Xtypes of input devices, such as mice, touch pads, graphics tablets,
+Xjoysticks, light pens, arrow keypads, and eye motion sensors. They
+Xprovide a practical, intuitive, efficient way of making selections that
+Xis quick and easy to learn. And best of all, they are not proprietary,
+Xpatented, or restricted in any way, so take a look and feel free!
+X
+XReferences:
+X
+X    Pies: Implementation, Evaluation, and Application of Circular Menus
+X      By Don Hopkins, Jack Callahan, and Mark Weiser
+X      (Paper in preparation. Draft available from authors.)
+X
+X    A Comparitive Analysis of Pie Menu Performance. 
+X      By Jack Callahan, Don Hopkins, Mark Weiser, and Ben Shneiderman.
+X      Proc. CHI'88 conference, Washington D.C.: available from ACM, NY.
+X
+X    A Pie Menu Cookbook: Techniques for the Design of Circular Menus
+X      By Don Hopkins
+X      (Paper in preparation. Draft available from author.)
+//go.sysin dd *
+if [ `wc -c < usenix-summary` != 4405 ]; then
+	made=false
+	echo error transmitting usenix-summary --
+	echo length should be 4405, not `wc -c < usenix-summary`
+else
+	made=true
+fi
+if $made; then
+	chmod 644 usenix-summary
+	echo -n '	'; ls -ld usenix-summary
+fi

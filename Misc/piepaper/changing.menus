@@ -1,0 +1,3 @@
+Menus that will be changed dynamically, i.e. a kill ring menu, should
+always have the "current item" at the top. That way, you always know where
+it is, and can choose it without even having to look. 

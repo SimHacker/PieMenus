@@ -1,0 +1,2061 @@
+%
+%		@(#)X10.ps 9.5 88/01/19 Copyr 1985 Sun Micro
+%
+%
+%	       X Window System emulation package for NeWS.
+
+systemdict begin
+
+% ==========================================================================
+%			   Profiling routines.
+% ==========================================================================
+systemdict begin
+
+    /ProfDict 20 dict def
+
+    % name => --
+    /ProfBegin {
+	ProfDict exch currenttime put
+    } def
+
+    % name => --
+    /ProfEnd {
+	dup ProfDict exch get currenttime exch sub 60 mul
+	ProfDict 3 1 roll put
+    } def
+
+    % name => time
+    /ProfGet {
+	ProfDict exch get
+    } def
+
+    % name => --
+    /ProfSum {
+	ProfDict exch 0 put
+    } def
+
+    % name num => --
+    /ProfAdd {
+	ProfDict 2 index get		% name num dt
+	add				% name time
+	ProfDict 3 1 roll put
+    } def
+
+end
+% ==========================================================================
+
+
+% Note: the 'XXX' comments denote areas that need fixing.
+
+/DebuggingX? where {
+    pop
+} {
+    systemdict /DebuggingX? false put
+} ifelse
+
+% All definitions peculiar to X go in a dictionary called XServerDict.
+% This dictionary will be registered in systemdict.
+
+130 dict begin
+systemdict /XServerDict currentdict put
+
+
+%%
+% ==========================================================================
+%			    U T I L I T I E S
+% ==========================================================================
+
+/errfile (%stdout) (w) file def		% where all error messages go
+
+
+% Xprint: write one object to errfile
+%
+%	any  =>  --
+
+/Xprint {
+    dup type /stringtype eq {
+	errfile exch writestring
+    } {
+	errfile exch writeobject
+    } ifelse
+} def
+
+/Xdebug {
+    DebuggingX? {
+	Xprint
+    } {
+	pop
+    } ifelse
+} def
+
+
+/Xwritehex {
+    DebuggingX? {
+	0 4 24 {			% str i
+	    1 index exch		% str str i
+	    4 getinterval		% str substr
+	    errfile exch writehexstring	% str
+	    errfile ( ) writestring
+	} for
+	pop
+	errfile (\n) writestring
+	errfile flushfile
+    } {
+	pop
+    } ifelse
+} def
+
+% Print all objects above the mark, removing them, and then print a line
+% feed.  Example:
+%	[ (foo = ) foo Xfmt 
+% Prints out the value of foo nicely.
+% mark ... => --
+/Xfmt {
+    {
+	counttomark
+	dup 0 eq { pop pop exit } if
+	-1 roll Xdebug
+    } loop
+    (\n) Xdebug
+} def
+
+% Xpstack: print the contents of the stack to errfile, leaving the stack
+% unchanged.
+%
+%	anyN ... any1  =>  anyN ... any1
+
+/Xpstack {
+    DebuggingX? {
+	count 1 sub -1 0			% count-1 -1 0
+	{					% i
+	    index errfile exch writeobject
+	    errfile ( ) writestring
+	} for
+    } if
+} def
+
+
+%%
+% ==========================================================================
+%			    R E S O U R C E S
+% ==========================================================================
+
+% All X resources are referenced in an array called Xresources in
+% XServerDict.  Element zero of this array is an integer that references the
+% first element of a free list in this array.  If element zero is null, then
+% the array is full and must be stretched.
+
+% Each X resource is a dictionary with XResourceDictSize elements.  Some
+% elements of each resource are present in all resources.  These are
+% /ResourceType and /ResourceID.  /ResourceID is an integer that is the
+% resource dict's location in the Xresources array.  /ResourceType is one of
+% /XWindow, /XFont, /XBitmap, /XPixmap, or /XCursor.
+
+% XWindow resources contain: BaseCanvas, UserCanvas, UserTransform, OriginX,
+% OriginY, BorderPixmap, BackgroundPixmap, ClipMode, TileMode, WindowCursor,
+% ButtonGrabCount, InputMask, InterestedProc, SizeHint, WindowName,
+% OtherWindow.
+
+% XFont, XBitmap, XPixmap, and XCursor resources also contain a reference
+% count, /RefCount.  This count contains the number of sessions that have a
+% handle on this resource.  When the count drops to zero, the resource is
+% deallocated. [XXX This isn't done, unfortunately]
+
+% ==========================================================================
+% Xaddtoarray
+%	array object => array index
+% NB - the result array may not be the same as the input array
+% ==========================================================================
+
+/Xaddtoarray {
+    10 dict begin
+    /obj exch def /arr exch def
+    /free arr 0 get def
+    free null eq {			% stretch array if needed
+	/len arr length def
+	/newlen len 3 mul 2 idiv def
+	newlen array dup
+	arr exch copy pop
+	/arr exch def
+	arr len newlen 1 sub Xlinkfreelist
+	/free exch 0 get def
+    } if
+    /nextfree arr free get def		% update the free list
+    arr 0 nextfree put
+    arr free obj put			% store this object
+    arr free
+    end
+} def
+
+
+% ==========================================================================
+% Xinsertelement
+%	name object => index
+% Adds 'object' to the array referenced by 'name' and returns its index.
+% If the array needs to be expanded, 'name' is updated to reference it.
+% ==========================================================================
+
+/Xinsertelement	{			% name object
+    1 index load type /arraytype ne {
+	(!!! Xinsertelement needs an array\n) Xprint
+    } if
+    					% name object
+    1 index load exch Xaddtoarray	% name array' index
+    2 index load 			% name array' index array
+    2 index 				% name array' index array array'
+    ne {				% name array' index
+	3 1 roll			% index name array'
+	store				% index
+    } {					% name array' index
+	exch pop exch pop		% index
+    } ifelse
+} def
+	
+
+% ==========================================================================
+% Xdeleteelement
+%	name index => --
+% ==========================================================================
+
+
+/Xdeleteelement {			% name index
+    exch load dup			% index array array
+    dup 0 get				% index array array free
+    3 index exch			% index array array index free
+    put					% index array
+    0 3 -1 roll				% array 0 index
+    put					% -
+} def
+
+% ==========================================================================
+% Xlinkfreelist
+%	array first last => array
+% ==========================================================================
+
+/Xlinkfreelist {
+    exch dup 4 1 roll exch		% first array first last
+    1 sub 1 exch			% first array first incr end
+    {					% first array i
+	exch dup 3 -1 roll dup 1 add	% first array array i i+1
+	put
+    } for				% first array
+    dup 3 -1 roll 0 exch put		% array
+} def
+
+
+% ==========================================================================
+% Xnewresource
+%	type => id dict
+% ==========================================================================
+
+/Xnewresource {
+    Xresources XResourceDictSize dict	% type array dict
+    dup dup 5 2 roll			% dict dict type array dict
+    Xaddtoarray	4 1 roll		% dict id dict type array
+    /Xresources exch store		% dict id dict type
+    /ResourceType exch put		% dict id
+    2 copy				% dict id dict id
+    /ResourceID exch put		% dict id
+    % Append to this session handler's resource list
+    % XXX - This is rather clumsy, appending to the array like this.
+    % Either use a procedure to do it, or use a (growable!) dictionary.
+    mark				% dict id [
+    Xsessions SID get			% dict id [ sdict
+    /resources get			% dict id [ rsrclist
+    aload pop				% dict id [ rsrcs ...
+    counttomark 1 add index		% dict id [ rsrcs ... id
+    ]					% dict id rsrclist
+    Xsessions SID get			% dict id rsrclist sdict
+    /resources 3 -1 roll		% dict id sdict /resources rsrclist
+    put					% dict id
+    exch				% id dict
+} def
+
+
+% ==========================================================================
+% Xoldresource
+%	type id => -
+% Delete resource 'id' from the Xresources array.
+% ==========================================================================
+
+/Xoldresource {
+    dup dup 4 2 roll			% id id type id
+    Xfindresource {			% id id dict
+	dup /ResourceType get /XWindow eq {	% id id dict
+	    dup /BaseCanvas get		% id id dict cv
+	    Xwindows exch undef		% id id dict
+	} if
+	pop				% id id
+	dup Xresources 0 get		% id id id free
+	Xresources 3 1 roll put		% id id
+	Xresources 0 3 -1 roll put	% id
+    } {					% id id
+        pop				% id
+    } ifelse
+    					% id
+    % remove id from this sessions resource list; really, replace it with
+    % a zero.
+    Xsessions SID get			% id sdict
+    /resources get			% id rsrclist
+    dup length 1 sub 0 1 3 -1 roll	% id rsrclist 0 1 len-1
+    {					% id rsrclist i
+	3 copy				% id rsrclist i id rsrclist i
+	get				% id rsrclist i id rsrcid
+	eq {				% id rsrclist i
+	    2 copy			% id rsrclist i rsrclist i
+	    0 put			% id rsrclist i
+	    pop exit
+	} if
+	pop				% id rsrclist
+    } for
+    pop pop
+} def
+
+
+% ==========================================================================
+% Xbadresource
+%	type => -
+% XXX should send an error message back to the client, e.g.
+%     BadWindow, BadFont, BadBitmap, BadPixmap, or BadCursor
+% ==========================================================================
+
+/Xbadresource {
+    [   
+	/XWindow    { (Error! not a window\n) Xprint }
+	/XFont	    { (Error! not a font\n) Xprint }
+	/XBitmap    { (Error! not a bitmap\n) Xprint }
+	/XPixmap    { (Error! not a pixmap\n) Xprint }
+	/XCursor    { (Error! not a cursor\n) Xprint }
+	% the following should never be reached 
+	/Default    { (Error! bad type!\n) Xprint }
+    ] case
+} def
+
+
+% ==========================================================================
+% Xfindresource
+%	type id => dict true	    (if valid)
+%	type id => false	    (if not valid)
+% ==========================================================================
+
+/Xfindresource { 
+    dup Xresources dup length 1 sub	% type id id array maxi
+    3 -1 roll lt {			% type id array
+	(id too big\n) Xprint		% XXX should give an error message
+	pop pop Xbadresource
+	false
+    } {					% type id array 
+	exch dup 0 le {			% type array id
+	    (id negative\n) Xprint	% XXX should give an error message
+	    pop pop Xbadresource
+	    false
+	} { 				% type array id
+	    get dup			% type dict dict
+	    type /dicttype ne {		% type dict
+		(not an allocated resource\n) Xprint	    % XXX
+		pop Xbadresource
+		false
+	    } { 			% type dict
+		2 copy			% type dict type dict
+		/ResourceType get	% type dict type type'
+		ne {			% type dict
+		    pop			% type
+		    Xbadresource	% -
+		    false
+		} {			% type dict
+		    exch pop true	% dict true
+		} ifelse
+	    } ifelse
+	} ifelse
+    } ifelse
+} def
+
+
+% ==========================================================================
+% Xresdump
+% Dumps X resources to stdout.
+% ==========================================================================
+
+/Xresdump {
+    5 dict begin
+    /nfree 0 def
+    (Free list head = ) Xprint Xresources 0 get Xprint (\n) Xprint
+    1 1 Xresources length 1 sub {		    % i
+	Xresources 1 index get exch		    % resource i
+	Xprint (\t) Xprint			    % resource
+	dup type				    % resource type
+	% XXX really don't need a case stmt here, use a dictionary
+	[
+	    /dicttype { 
+		    (Resource: type=) Xprint
+		    /ResourceType get ==
+		}
+	    /integertype {
+		    (Free: next=) Xprint
+		    Xprint (\n) Xprint
+		    /nfree nfree 1 add def
+		}
+	    /nulltype {
+		    (Free: next=END\n) Xprint
+		    /nfree nfree 1 add def
+		    pop
+		}
+	    /Default { (!!! Invalid X Resource: ) Xprint == }
+	] case
+    } for
+    (Number of free elements = ) Xprint nfree Xprint (\n) Xprint
+    end
+} def
+
+
+% ==========================================================================
+% Xnukeresource
+%	rsrcid => --
+% Deletes rsrcid by getting its type, and then calling Xoldresource.
+% If rsrcid is zero, then it is ignored.
+% ==========================================================================
+
+/Xnukeresource {
+    dup 0 ne {
+	dup Xresources exch get
+	/ResourceType get
+	exch Xoldresource
+    } if
+} def
+
+
+% ==========================================================================
+% Xkillsession
+%	SID => --
+% Cleans up session SID.
+% ==========================================================================
+
+/Xkillsession {
+    dup Xsessions exch get		% sid sdict
+    dup /reqPID get killprocessgroup	% sid sdict
+    dup /channel get closefile		% sid sdict
+    /resources get			% sid rsrclist
+    { Xnukeresource } forall		% sid
+    Xsessions exch undef		% unregister this SID
+} def
+
+
+% ======================= global resource stuff ============================
+
+/Xresources 10 array 1 9 Xlinkfreelist def
+/XResourceDictSize 100 def
+/XSessionDictSize 100 def
+/XMaxSessions 20 def
+/XMaxWindows 50 def
+
+% ==========================================================================
+% Xmapfont
+%	string => fontscale fontfamily
+% XXX - this always succeeds; should it complain about unknown fonts?
+% ==========================================================================
+
+/Xmapfont {
+    [ 
+	(6x10)
+	(vtsingle)	{ 10 /Courier }
+	(8x13)		{ 13.333 /Courier }
+	(9x15)		{ 15 /Courier }
+	(vtsingle)	{ 10 /Courier }
+	(vtbold)	{ 10 /Courier-Bold }
+
+	(helv10)	{ 10 /Helvetica }
+	(helv10b)	{ 10 /Helvetica-Bold }
+	(helv12)	{ 12 /Helvetica }
+	(helv12b)	{ 12 /Helvetica-Bold }
+	(helv12i)	{ 12 /Helvetica-Oblique }
+
+	(timrom10)
+	(troman10)	{ 10 /Times-Roman }
+	(timrom10i)	{ 10 /Times-Italic }
+	(timrom10b)	{ 10 /Times-Bold }
+	(troman12)	{ 12 /Times-Roman }
+	(timrom12i)	{ 12 /Times-Italic }
+	(timrom12b)	{ 12 /Times-Bold }
+
+	/Default	{ 12 /Times-Roman }		% Default
+    ] case
+} def
+
+
+%%
+% ==========================================================================
+%			     R E Q U E S T S
+% ==========================================================================
+
+% grabbing stuff.
+
+/MouseState 10 dict def
+MouseState begin
+    /LeftMouseButton	/UpTransition def
+    /MiddleMouseButton	/UpTransition def
+    /RightMouseButton	/UpTransition def
+end
+
+
+% -- => bool		    bool=true if OK, false if not OK.
+/StartMouseGrabber {
+    XServerDict /MouseGrabber known not {
+	XServerDict begin
+	{
+	    MouseState begin
+	    /interestedSID SID def
+	    createevent dup /Action [ /DownTransition /UpTransition ] put
+	    dup /Name
+		[ /LeftMouseButton /MiddleMouseButton /RightMouseButton ]
+	    put
+	    expressinterest
+	    {
+		clear
+		awaitevent		% event
+		(MouseGrabber: sending event\n) Xdebug
+		Xmatrix setmatrix
+		0 0 currentcursorlocation exch 	    % event 0 0 y x
+		% encode the low byte of the event detail
+		% XXX - need to do high byte, too.
+		4 index /Name get	% event 0 0 y x evtname
+		[
+		    /LeftMouseButton	{ 2 }
+		    /MiddleMouseButton  { 1 }
+		    /RightMouseButton   { 0 }
+		] case			% event 0 0 y x detail
+		0 0 			% event 0 0 y x detail 0 0
+		7 index /Action get	% event 0 0 y x detail 0 0 evtact
+		[
+		    /DownTransition { ButtonPressed }
+		    /UpTransition { ButtonReleased }
+		] case			% event 0 0 y x detail 0 0 eventkind
+		xtransmitevent		% event evtstr
+		Xsessions interestedSID get	% event evtstr sdict
+		/channel get		% event evtstr xfile
+		dup 3 -1 roll		% event xfile xfile evtstr
+		writestring flushfile	% event
+		dup /Name get		% event name
+		exch /Action get	% name action
+		MouseState 3 1 roll	% MouseState name action
+		put
+	    } loop
+	} fork /MouseGrabber exch def
+	end
+	true
+    } {
+	false
+    } ifelse
+} def
+
+/KillMouseGrabber {
+    XServerDict /MouseGrabber get killprocess
+    XServerDict /MouseGrabber undef
+} def
+
+% Some utilities for X requests.
+
+% 	pixmapid => -
+% Set the grayscale based on the foreground of the specified pixmap
+/Xsetgrayfrompixmap {
+    /XPixmap exch Xfindresource {		% dict
+	/ForeGround get Xsetgray
+    } if
+} def
+
+% Sets the gray from a single pixel value.  XXX At present, 
+% zero is black, and any nonzero is white.
+%   int => -
+/Xsetgrayfrompixel {
+    dup 0 eq {
+	0 setgray
+    } {
+	1 setgray
+    } ifelse
+} def
+
+% 	int => -
+% Set the grayscale. 
+% Anything not black or white defaults to 50% gray
+/Xsetgray {
+	% (Xsetgray: ) Xdebug dup Xdebug (\n) Xdebug
+	dup dup 0 eq exch 1 eq or { 		% int
+	    setgray
+	} {
+	    pop .5 setgray
+	} ifelse
+} def
+
+
+% Set X rop function.
+% xfunc => -
+% XXX Hack!!! to get around setgray/setrasteropcode problem
+% opcode 3 == GXcopy
+/Xsetrasterfunc {
+    dup 3 eq {
+	pop
+	currentgray 0 eq { 15 } { 0 } ifelse
+	setrasteropcode
+    } {
+	XropArray exch get setrasteropcode
+    } ifelse
+} def
+
+% ==========================================================================
+% Demo Menu stuff.
+% ==========================================================================
+% The menu package leaves an event on the top of the stack, hence the 'pop'
+% in each handling procedure.
+/DemoMenu [
+    (Move)	    { pop Xdemomove }
+    (Resize)	    { pop Xdemoresize }
+    (Redisplay)	    { pop Xdemoredisplay }
+    (Quit)	    { pop Xdemoquit }
+] makemenu def
+
+/Xdemomove {
+    gsave
+    TheEvent /Canvas get setcanvas
+    interactivemove
+    currentcanvas Xwindows exch get begin
+	framebuffer setcanvas initmatrix
+	BaseCanvas getcanvaslocation 	% x y
+	% XXX need transform that takes a matrix argument!
+	transform Xmatrix setmatrix itransform
+	WindowHeight sub BorderWidth 2 mul sub
+	/OriginY exch def
+	/OriginX exch def
+    end
+    grestore
+} def
+
+/Xdemoresize {
+    TheEvent /Canvas get		% cv
+    Xwindows exch get			% windowdict
+    dup /SID get			% windowdict sid
+    Xsessions exch get			% windowdict sdict
+    begin begin
+	gsave
+
+	% get the window origin in world coordinates
+	% XXX This should use the BaseTransform of the X framebuffer
+	% resource, not 'Xmatrix'.
+	framebuffer setcanvas
+	Xmatrix setmatrix
+	OriginX OriginY transform initmatrix itransform	    % ox oy
+
+	% get a bounding corner for the new window (in X coordinates)
+	windowpackage begin getfbrect waitprocess aload pop end
+	transform Xmatrix setmatrix itransform		    % cx cy
+	/cy exch def /cx exch def
+
+	% calculate the new window dimensions
+	/Oheight OriginY cy sub abs def
+	/Owidth  OriginX cx sub abs def
+	Owidth  BorderWidth 2 mul sub /WindowWidth  exch def
+	Oheight BorderWidth 2 mul sub /WindowHeight exch def
+
+	% calculate the new origin (in X coordinates)
+	/OriginX OriginX cx min def
+	/OriginY OriginY cy min def
+
+	% move the base canvas to its new location, then reshape it
+	OriginX OriginY Oheight add	% (x,y) in X coordinates
+	/XWindow ParentWindow Xfindresource pop begin
+	    BaseCanvas setcanvas	% set to the parent canvas
+	    BaseTransform setmatrix transform
+	    initmatrix itransform	% (x,y) in parent coordinates
+	end
+	BaseCanvas setcanvas movecanvas
+
+	BaseCanvas setcanvas
+	gsave
+	    0 Oheight translate 1 -1 scale
+	    BaseTransform currentmatrix pop
+	grestore
+	0 0 Owidth Oheight rectpath BaseCanvas reshapecanvas
+	clipcanvaspath 0 setgray fill
+
+	% reshape the user canvas
+	0 0 WindowWidth WindowHeight rectpath UserCanvas reshapecanvas
+	UserCanvas setcanvas
+	BorderWidth dup movecanvas
+	UserCanvas mapcanvas
+	erasepage
+	gsave
+	    0 WindowHeight translate 1 -1 scale
+	    UserTransform currentmatrix pop
+	grestore
+
+	% send an ExposeWindow event with the new width and height
+	0 0 0 WindowHeight WindowWidth	% 0 0 0 h w
+	0 ResourceID			% 0 0 0 h w 0 win 
+	ExposeWindow xtransmitevent	% evstr
+	channel exch writestring
+	channel flushfile
+
+	grestore
+    end end
+} def
+
+/Xdemoredisplay {
+    TheEvent /Canvas get		% cv
+    Xwindows exch get			% windowdict
+    dup /SID get			% windowdict sid
+    Xsessions exch get			% windowdict sdict
+    begin begin
+	gsave
+	UserCanvas setcanvas erasepage
+	0 0 0 WindowHeight WindowWidth	% 0 0 0 h w
+	0 ResourceID			% 0 0 0 h w 0 win 
+	ExposeWindow xtransmitevent	% evstr
+	channel exch writestring
+	channel flushfile
+	grestore
+    end end
+} def
+
+/Xdemoquit {
+    (Killing session, SID=) Xdebug SID Xdebug (\n) Xdebug
+    reqPID killprocess
+    channel closefile
+    resources { Xnukeresource } forall
+    SID end				% pop session dictionary
+    Xsessions exch undef		% remove SID from Xsessions
+    currentprocess killprocessgroup
+} def
+
+%DEBUG!XXX systemdict /DemoMenuInterestDict 10 dict put
+
+
+% ==========================================================================
+% XCreateWindow (1)
+%	Request:    background border out-top out-left in-width in-height
+%		    xfunc == border width
+%		    xwind == parent window
+%	Reply:	    windowid
+% ==========================================================================
+
+/XCreateWindow {
+    /XWindow xwind Xfindresource {	% args parentdict
+	/XWindow Xnewresource begin	% args parentdict window-id
+	    pop				% args parentdict
+	    /ParentDict exch def	% args
+	    /ParentWindow ParentDict /ResourceID get def
+
+	    % store away all of the window parameters
+	    % args: background border out-top out-left in-width in-height
+
+	    /BorderWidth xfunc def
+	    /WindowHeight exch def
+	    /WindowWidth exch def
+	    /OriginX exch def
+	    /OriginY exch def
+	    /BorderPixmap exch def	% XXX should check it
+	    /BackgroundPixmap exch def	% XXX should check it
+
+	    % create the new base canvas
+	    ParentDict /BaseCanvas get setcanvas
+	    /BaseCanvas currentcanvas newcanvas def
+	    0 0
+	    WindowWidth  BorderWidth 2 mul add	% 0 0 w
+	    WindowHeight BorderWidth 2 mul add	% 0 0 w h
+	    rectpath
+	    BaseCanvas reshapecanvas
+	    BaseCanvas begin
+		/Transparent false def
+		/Retained true def
+	    end
+	    gsave
+		ParentDict /BaseTransform get setmatrix
+		OriginX OriginY transform
+	    grestore itransform		% xt yt
+	    WindowHeight sub BorderWidth 2 mul sub
+	    BaseCanvas setcanvas movecanvas
+	    gsave
+		 0 WindowHeight BorderWidth 2 mul add translate
+		 1 -1 scale
+		 /BaseTransform matrix currentmatrix def
+	    grestore
+	    BorderPixmap Xsetgrayfrompixmap
+	    clipcanvaspath fill
+
+	    % create the new user canvas
+	    /UserCanvas BaseCanvas newcanvas def
+	    0 0 WindowWidth WindowHeight rectpath
+	    UserCanvas reshapecanvas
+	    UserCanvas begin
+		/Transparent false def
+		/Retained true def
+		/Mapped true def
+	    end
+	    UserCanvas setcanvas
+	    gsave
+		 0 WindowHeight translate
+		 1 -1 scale
+		 /UserTransform matrix currentmatrix def
+	    grestore
+	    BorderWidth dup movecanvas
+	    BackgroundPixmap Xsetgrayfrompixmap
+	    clipcanvaspath fill
+
+	    % fill in other window parameters
+	    /ClipMode /ClipModeClipped def
+	    /TileMode /TileModeAbsolute def
+	    /WindowCursor 0 def
+	    /ButtonGrabCount 0 def
+	    /InputMask 0 def
+	    /InterestedProc currentprocess def
+	    /SizeHint [ 0 0 0 0 ] def
+	    /WindowName () def
+	    /OtherWindow 0 def
+	    /Mapped false def
+	    /SID SID def
+
+	    % tell the session's event handler to listen for events
+	    % from this window.
+	    createevent
+	    % XXXDEBUG! dup systemdict /DemoMenuInterestDict get SID 3 -1 roll put
+	    dup /Name /RightMouseButton put
+	    dup /Action /DownTransition put
+	    dup /Canvas BaseCanvas put
+	    RegisterInterest
+
+	    % add this resource to the Xwindows dict, keyed by BaseCanvas
+	    Xwindows BaseCanvas currentdict put
+
+	    ResourceID			% windowid
+	    xcode xtransmitparam
+	    xfile exch writestring
+	    xfile flushfile
+	end
+	
+    } {
+	(invalid parent window\n) Xprint Xpstack
+    } ifelse
+
+} def
+
+
+% ==========================================================================
+% XDestroyWindow (3)
+%	Request:    (none)
+%		    xwind = windowid
+%	Reply:	    (none)
+% ==========================================================================
+/XDestroyWindow  {
+    /XWindow xwind Xoldresource
+} def
+
+
+% ==========================================================================
+% XMapWindow (5)
+%	Request:    (none)
+%		    xwind == window id
+%	Reply:	    (none)
+%	Note:	    sends an ExposeWindow event.
+% ==========================================================================
+
+/XMapWindow {
+    /XWindow xwind Xfindresource { 
+	begin
+%	DebuggingX? {
+%	    BaseCanvas dup parentcanvas exch dup topchildcanvas 
+%	    Xpstack pop pop pop
+%	} if
+	BaseCanvas
+	setcanvas
+%	DebuggingX? {
+%	    BaseCanvas dup parentcanvas exch dup topchildcanvas 
+%	    Xpstack pop pop pop
+%	} if
+	% Note that we DONT setmatrix here 'cos of
+	% bizzarre coordinates on insertcanvas
+	clippath pathbbox 			% ll-x ll-y ur-x ur-y 
+	exch pop exch sub exch pop		% H(child)
+	currentcanvas parentcanvas
+	setcanvas
+	clippath pathbbox 			% ll-x ll-y ur-x ur-y 
+	exch pop exch sub exch pop		% H(child) H(parent)
+
+	exch sub OriginY sub OriginX exch	% Ox Oy 
+	% (about to getfbclick\n) Xdebug	% XXX - demo hack 
+%	pop windowpackage begin getfbclick end		%   (in place of above)
+	% (after getfbclick\n) Xdebug	%
+%	3 -1 roll sub					%
+	/Mapped true def
+
+	BaseCanvas setcanvas 
+	movecanvas
+	currentcanvas /Mapped true put
+	WindowWidth WindowHeight	% w h
+	end
+	% send an exposure event
+	0 0 0 				% w h 0 0 0
+	5 -2 roll exch			% 0 0 0 h w
+	0 xwind				% 0 0 0 h w 0 win 
+	ExposeWindow xtransmitevent	% evstr
+	xfile exch writestring
+	xfile flushfile
+	% (XMapWindow: sent exposure event.\n) Xdebug
+%	DebuggingX? {
+%	    currentcanvas dup parentcanvas exch dup topchildcanvas 
+%	    Xpstack pop pop pop
+%	} if
+    } if
+} def
+
+
+% ==========================================================================
+% XQueryWindow (20)
+%	Request:    (none)
+%		    xwind = windowid
+%	Reply:	    iconw opacity mapped bdwid outx outy inw inh
+%	Note:	    X.doc is inaccurate (?) with respect to the reply;
+%		    it lists out-left and out-right instead of outx and outy.
+% ==========================================================================
+/XQueryWindow {
+    /XWindow xwind Xfindresource {
+	begin
+	    0				% XXX - icon window
+	    1				% XXX - assume opaque
+	    Mapped { 1 } { 0 } ifelse	% XXX - handle "invisible"
+	    BorderWidth
+	    OriginY OriginX		% XXX - conflict with X.doc?
+	    % WindowHeight WindowWidth	% XXX reversed in X.doc?
+	    WindowWidth WindowHeight
+	    xcode xtransmitparam
+	    xfile exch writestring
+	    xfile flushfile
+	end
+    } {	
+	% XXX send BadWindow error reply
+    } ifelse
+} def
+
+
+% ==========================================================================
+% XStoreName (21)
+%	Request:    strlen
+%		    xdata == string
+%	Reply:	    (none)
+% ==========================================================================
+
+/XStoreName {
+    0 lt {
+	(!!! negative string length\n) Xprint
+	% XXX generate BadValue error
+    } {
+	/XWindow xwind Xfindresource { 
+	    begin
+	    /WindowName xdata def
+	    end
+	} if
+    } ifelse
+} def
+
+
+% ==========================================================================
+% XSetResizeHint (24)
+%	Request:    width0 widthinc height0 heightinc  XXX is this correct?
+%	Reply:	    (none)
+% ==========================================================================
+/XSetResizeHint {
+    /XWindow xwind Xfindresource {
+	begin				% width0 widthinc hieght0 hieghtinc
+	3 1 roll exch 3 -1 roll		% width0 height0 widthinc heightinc
+	SizeHint astore			% array
+	% (Size hint is now:\n) Xdebug
+	pop
+	end
+    } if
+} def
+
+
+% ==========================================================================
+% XSelectInput (27)
+%	Request:    eventmask
+%	Reply:	    (none)
+% ==========================================================================
+
+/XSelectInput {
+    (XSelectInput:) Xdebug
+    (  windowid=) Xdebug xwind Xdebug
+    (  eventmask=) Xdebug Xdebug
+    (\n) Xdebug
+} def
+
+
+% ==========================================================================
+% XGrabMouse (28)
+%	Request:    eventmask cursor
+%	Reply:	    (if successful, an empty reply is sent)
+% ==========================================================================
+/XGrabMouse  {
+    % XXX what to do here ???
+    pop pop
+    StartMouseGrabber {
+	xcode xtransmitparam		% replystring
+	xfile exch writestring
+	xfile flushfile
+    } {
+	% XXX send a BadGrab error message, instead of a successful
+	% reply, like the following.  Hack, because the X10R4 XCreate
+	% routine calls XGrabMouse redundantly.
+	xcode xtransmitparam		% replystring
+	xfile exch writestring
+	xfile flushfile
+    } ifelse
+} def
+
+
+% ==========================================================================
+% XQueryMouse (30)
+%	Request:    (none)
+%	Reply:	    key+buttonstate ycoord xcoord
+% XXX - relies on MouseState in XServerDict.  Only does mouse buttons.
+%	Doesn't cover nested windows.
+% ==========================================================================
+/XQueryMouse  {
+    5 dict begin
+	/detail 0 def
+	MouseState /LeftMouseButton get /DownTransition eq {
+	    /detail detail 16#0400 or def
+	} if
+	MouseState /MiddleMouseButton get /DownTransition eq {
+	    /detail detail 16#0200 or def
+	} if
+	MouseState /RightMouseButton get /DownTransition eq {
+	    /detail detail 16#0100 or def
+	} if
+	detail
+    end					% buttonstate
+    currentcursorlocation exch		% buttonstate y x
+    % XXX
+%	3 copy
+%	(XQueryMouse: x=) Xdebug Xdebug
+%	( y=) Xdebug Xdebug
+%	( buttons=) Xdebug Xdebug
+%	(\n) Xdebug
+    % XXX
+    0					% buttonstate y x 0
+    xcode
+    xtransmitparam			% replystring
+    xfile exch writestring
+    xfile flushfile
+} def
+
+
+% ==========================================================================
+% XClear (40)
+%	Request:    (none)
+%	Reply:	    (none)
+% ==========================================================================
+
+/XClear {
+    /XWindow xwind Xfindresource { 
+	begin
+	UserCanvas setcanvas clippath pathbbox 
+	BackgroundPixmap Xsetgrayfrompixmap fill
+	end
+    } if
+} def
+
+
+% ==========================================================================
+% XPixFill (41)
+%	Request:    mask srcpixel top left width height
+%		    xwind == window, xmask == planemask, xfunc == dispfunc
+%	Reply:	    (none)
+% XXX plane mask and mask bitmap are ignored
+% ==========================================================================
+
+/XPixFill {
+    /XWindow xwind Xfindresource {
+	begin
+	UserCanvas setcanvas
+	UserTransform setmatrix
+	% we are given (y,x,w,h) and rectpath wants (x,y,w,h)
+	4 2 roll exch 4 2 roll
+	rectpath			% mask srcpixel
+	Xsetgrayfrompixel		% mask
+	xfunc Xsetrasterfunc		% mask
+	pop
+	fill
+	end
+    } if
+} def
+
+
+% ==========================================================================
+% XPixmapPut (43)
+%	Request:    dtop dleft spix stop sleft swid shght
+%		    xwind == window, xmask == planemask, xfunc == dispfunc
+%	Reply:	    (none)
+% XXX xmask is ignored, only 1-bit pixmaps are handled
+% ==========================================================================
+
+/XPixmapPut {
+    (xfunc=) Xdebug xfunc Xdebug (\n) Xdebug
+    /XWindow xwind Xfindresource {
+	begin
+	UserCanvas setcanvas
+	UserTransform setmatrix
+	xfunc Xsetrasterfunc
+	% we have (y,x,w,h), and rectpath wants (x,y,w,h)
+	4 2 roll exch 4 2 roll rectpath	% dtop dleft spix
+	/XPixmap exch Xfindresource {
+	    begin			% dtop dleft
+	    gsave
+	    exch translate
+	    % RealWidth 0 translate
+	    % -1 1 scale
+	    RealWidth PixmapHeight scale
+	    RealWidth PixmapHeight false
+	    % [ RealWidth 0 0 PixmapHeight neg 0 PixmapHeight ]
+	    [ RealWidth 0 0 PixmapHeight 0 0 ]
+	    { PixmapBits } imagemask
+	    grestore
+	    end
+	} if
+	end
+    } if
+} def
+
+% ==========================================================================
+% XCopyArea (46)
+%	Request:    dtop dleft stop sleft swid shght
+%		    xwind == window, xmask == planemask, xfunc == dispfunc
+%	Reply:	    (none)
+% XXX xmask is ignored
+% ==========================================================================
+
+/XCopyArea {				% desty destx sy sx sw sh
+    % (xfunc = ) Xdebug xfunc Xdebug (\n) Xdebug
+    /XWindow xwind Xfindresource {
+	begin
+	UserCanvas setcanvas
+	UserTransform setmatrix
+	xfunc Xsetrasterfunc
+	% rectpath wants (x,y,w,h)
+	4 2 roll exch 4 2 roll		% desty destx sx sy sw sh
+	4 copy rectpath pop pop		% desty destx sx sy
+	4 -1 roll			% destx sx sy desty
+	exch sub			% destx sx dy
+	3 1 roll			% dy destx sx
+	sub exch			% dx dy
+	copyarea
+	end
+    } if
+} def
+
+
+% ==========================================================================
+% XText (47)
+%	Request:    spcpad icpad strlen backpix forepix fontid top left
+%		    xfunc == dispfunc, xmask == planemask, xdata == string
+%	Reply:	    (none)
+%
+% XXX - ignores padding and color, and forces GXCopy and AllPlanes
+%
+% This function implements both XText and XTextMask.  XTextMask inserts null
+% as the background pixel and calls this function.  If this is the case,
+% the background is not cleared before the text is drawn.
+% ==========================================================================
+
+/XText {
+    6 -1 roll 0 lt {		% spcpad icpad backpix forepix fontid top left
+	(!!! XText: negative string length!\n) Xprint
+	% XXX generate BadValue error
+    } if
+    3 -1 roll			% spcpad icpad backpix forepix top left fontid
+    /XFont exch Xfindresource {
+	begin
+	FontFamily findfont	% spcpad icpad backpix forepix top left font
+	FontScale scalefont
+	FontScale
+	end
+	/fscale exch def	% spcpad icpad backpix forepix top left font
+	dup setfont begin	% spcpad icpad backpix forepix top left
+	FontBBox 3 get
+	fscale mul		% spcpad icpad backpix forepix top left hght
+	3 -1 roll add		% spcpad icpad backpix forepix left oy
+	FontBBox 3 get fscale mul
+	FontBBox 1 get fscale mul
+			% spcpad icpad backpix forepix left oy ascent descent
+	end			% font dictionary
+    } if
+    /XWindow xwind Xfindresource {
+	begin
+	UserCanvas setcanvas
+	UserTransform setmatrix
+	end
+    } if
+    % we are now in X coordinates.
+    % Stack: spcpad icpad backpix forepix ox oy ascent descent
+
+    xdata stringwidth pop		% ... ox oy asc desc wid
+    4 index				% ... ox oy asc desc wid left
+    exch 1 index add			% ... ox oy asc desc left right
+    4 2 roll				% ... ox oy left right asc desc
+    4 index exch sub			% ... ox oy left right asc bot
+    4 index				% ... ox oy left right asc bot oy
+    3 -1 roll sub			% ... ox oy left right bot top
+    4 -1 roll exch			% ... ox oy right bot left top
+    newpath points2rect rectpath	% spcpad icpad bpix fpix ox oy
+    4 -1 roll				% spcpad icpad fpix ox oy bpix
+    dup null ne {
+	Xsetgray fill			% XText
+    } {
+	pop newpath			% XTextMask
+    } ifelse
+    
+    moveto				% spcpad icpad fpix
+    initmatrix				% don't show upside-down characters!
+    Xsetgray
+    xdata show				% spcpad icpad
+    pop pop				% XXX - ignoring these args for now
+} def
+
+
+% ==========================================================================
+% XTextMask (48)
+%	Request:    spcpad icpad strlen srcpix fontid top left
+%		    xfunc == dispfunc, xmask == planemask, xdata == string
+%	Reply:	    (none)
+%
+% XTextMask is almost identical to XText, except for the fact that XTextMask
+% has no background pixel specification.  Null is inserted in its place and
+% XText is called, and XText makes a specific check for this case.
+% ==========================================================================
+/XTextMask {
+    null		% spcpad icpad strlen srcpix fontid top left null
+    5 1 roll		% spcpad icpad strlen null srcpix fontid top left
+    XText
+} def
+
+
+% ==========================================================================
+% XLine (49)
+%	Request:    brushy brushx src y2 x2 y1 x1
+%		    xfunc == dispfunc, xmask == planemask
+%	Reply:	    (none)
+%
+% XXX - ignores brush widths, display function, and plane masks yet
+% ==========================================================================
+/XLine {
+    /XWindow xwind Xfindresource { 
+	begin				% brushy brushx src y2 x2 y1 x1
+	7 -1 roll 0 eq 7 -1 roll 0 eq or {
+		% XXX - generate BadValue error
+	} if				% src y2 x2 y1 x1
+	UserCanvas setcanvas
+	UserTransform setmatrix
+	5 -1 roll			% y2 x2 y1 x1 src
+	Xsetgray			% y2 x2 y1 x1
+	newpath
+	exch moveto exch lineto stroke	% -
+	end
+    } if
+} def
+
+
+% ==========================================================================
+% XDraw (50)
+%	Request:    patmul patlen patstr altsrc dmode brushy brushx src vcount
+%		    xfunc == dispfunc, xmask == planemask, xdata == vlist
+%	Reply:	    (none)
+%
+% XXX - ignores brush widths, display function, plane masks, and patterning
+% ==========================================================================
+
+% array obj => --
+% Does a 'def' to obj for each object in array.  For example, 
+%	[ /foo /bar /baz ] { (Hello\n) print } mdef
+% makes /foo, /bar, and /baz all be defined to the procedure.
+/mdef {
+    exch				% obj array
+    {					% obj a[i]
+	1 index				% obj a[i] obj
+	def				% obj
+    } forall
+    pop
+} def
+
+/DrawDict 20 dict def
+DrawDict begin
+    [ 0 32 ] { lineto  } mdef		% Absolute
+    [ 1 33 ] { rlineto } mdef		% DrawRelative
+    2 { moveto  } def			% DontDraw
+end
+
+/XDraw {
+    /XWindow xwind Xfindresource { 
+	begin				% pm pl ps as dm brx bry src vc
+	exch Xsetgray			% pm pl ps as dm brx bry vc
+	dup 9 1 roll			% vc pm pl ps as dm brx bry vc
+	0 lt 3 1 roll 0 le exch 0 le or or {
+	    % XXX - generate BadValue error
+	} if				% vc pm pl ps as dm
+	pop				% XXX - setdash currently unimplemented
+	4 { pop } repeat		% vc XXX - ignoring patterning for now
+	UserCanvas setcanvas
+	UserTransform setmatrix
+	% (XDraw: xfunc = ) Xdebug xfunc Xdebug (\n) Xdebug
+	xfunc Xsetrasterfunc
+	xdata 0 get xdata 1 get		% vc x0 y0
+	newpath moveto			% vc
+	xdata exch			% varray vc
+	1 sub 3 mul
+	0 3 3 -1 roll			% varray 0 3 vc-3
+	/drawloop ProfBegin
+	{				% varray i
+	    1 index exch		% varray varray i
+	    3 getinterval		% varray subarray
+	    aload pop			% varray x y flags
+	    DrawDict exch get exec
+	} for pop			% --
+	/drawloop ProfEnd
+	/drawloop ProfGet /drawsum exch ProfAdd
+	stroke
+	end
+    } if
+} def
+
+
+% ==========================================================================
+% XDrawFilled (51)
+%	Request:    tilepix srcpix vc
+%		    xfunc == dispfunc, xmask == planemask, xdata == vlist
+%	Reply:	    (none)
+%
+% XXX - ignores plane mask and tiling pixel
+% ==========================================================================
+
+/XDrawFilled {
+    /XWindow xwind Xfindresource {	% tilepix srcpix vc
+	begin
+	UserCanvas setcanvas
+	UserTransform setmatrix
+	exch Xsetgray			% tilepix vc
+	exch pop			% vc
+	xfunc Xsetrasterfunc		% vc
+	% copied from XDraw
+	xdata 0 get xdata 1 get		% vc x0 y0
+	newpath moveto			% vc
+	xdata exch			% varray vc
+	1 sub 3 mul
+	0 3 3 -1 roll			% varray 0 3 vc-3
+	{				% varray i
+	    1 index exch		% varray varray i
+	    3 getinterval		% varray subarray
+	    aload pop			% varray x y flags
+	    DrawDict exch get exec
+	} for pop			% --
+	fill
+	end
+    } {
+	% XXX send a BadWindow error reply
+    } ifelse
+} def
+
+% ==========================================================================
+% XSetUp (80)
+%	Request:    (none)
+%	Reply:	    #colorcells #bitplanes device protocol-version rootwindow
+%
+% XXX - should create the X resource for the framebuffer and make it shared,
+%	instead of having everybody create a new one.
+% ==========================================================================
+/XSetUp {
+    2 1 4 10				% cc pl dv vn
+    % create an X resource for the framebuffer, where the BaseCanvas and
+    % UserCanvas are the entire framebuffer.
+    /XWindow Xnewresource begin		% cc pl dv vn id
+    framebuffer				% cc pl dv vn id cv
+    dup /BaseCanvas exch def		% cc pl dv vn id cv
+    dup /UserCanvas exch def		% cc pl dv vn id cv
+    dup setcanvas			% cc pl dv vn id cv
+    clippath pathbbox			% cc pl dv vn id cv llx lly urx ury
+    4 -1 roll exch translate pop pop	% cc pl dv vn id cv
+    1 -1
+    scale				% cc pl dv vn id cv
+    /BaseTransform matrix currentmatrix def
+    /UserTransform BaseTransform def
+    clippath pathbbox			% cc pl dv vn id cv llx lly urx ury
+    3 -1 roll sub exch			% cc pl dv vn id cv llx dy urx
+    3 -1 roll sub exch			% cs pl dv vn id cv dx dy
+    2 copy				% cs pl dv vn id cv dx dy dx dy
+    /WindowHeight exch def
+    /WindowWidth exch def		% cs pl dv vn id cv dx dy
+    createcanvas			% XXX should be createtransparency
+					% cs pl dv vn id newcv
+    setcanvas				% cs pl dv vn id
+    /BorderPixmap 0 def			% XXX - should check it
+    /BackgroundPixmap 0 def	    	% XXX - should check it
+    /ClipMode /ClipModeClipped def
+    /TileMode /TileModeAbsolute def
+    /WindowCursor 0 def
+    /ButtonGrabCount 0 def
+    /InputMask 0 def
+    /InterestedProc currentprocess def
+    /SizeHint [ 0 0 0 0 ] def
+    /WindowName (Frame Buffer) def
+    /OtherWindow 0 def
+    /Mapped true def
+    /BorderWidth 0 def
+    /OriginX 0 def
+    /OriginY 0 def
+    end					% cs pl dv vn id
+
+    xcode
+    xtransmitparam
+    xfile exch writestring
+    xfile flushfile
+} def
+
+
+% ==========================================================================
+% XUngrabMouse (81)
+%	Request:    (none)
+%	Reply:	    (none)
+% ==========================================================================
+/XUngrabMouse {
+    KillMouseGrabber
+} def
+
+
+% ==========================================================================
+% XGetFont (88)
+%	Request:    namelen
+%		    xdata == fontname
+%	Reply:	    fontid
+% ==========================================================================
+/XGetFont {
+    pop			    % XXX should generate BadValue if strlen negative
+			    % XXX should see if the named font exists
+    /XFont Xnewresource begin		% fontid
+    xdata Xmapfont			% fontscale fontfamily
+    /FontFamily exch def
+    /FontScale exch def
+    /RefCount 1 def
+    end					% Pop resource dict off dictstack
+    dup /XFont exch Xfindresource
+	% (Font dictionary after GetFont\n) Xdebug 
+	{ pop } if
+    xcode				% fontid code
+    xtransmitparam
+    xfile exch writestring xfile flushfile
+} def
+
+
+% ==========================================================================
+% XFreeFont (89)
+%	Request:    fontid
+%	Reply:	    (none)
+% ==========================================================================
+/XFreeFont {
+    /XFont exch Xoldresource
+} def
+
+
+% ==========================================================================
+% XQueryFont (90)
+%	Request:    fontid
+%	Reply:	    fix/var baseline last first avgwid height
+%
+% XXX - This matches the Gettys mail msg (X.doc), but I think it should also
+%	return the font id and "pointer" to a width array to match monet's
+%	version of X.
+% ==========================================================================
+/XQueryFont {
+    /XFont exch Xfindresource { 
+	begin
+	FontFamily findfont 
+	FontScale scalefont
+	end				% Pop xfont dictionary
+	begin				% Push real font dictionary
+	IsFixedPitch {1} {0} ifelse	% fixed
+	FontBBox 1 get abs		% fixed baseline
+	WidthArray length 2 idiv 1 sub	% fixed baseline last
+	0				% fixed baseline last first
+	FontBBox 2 get			% XXX - should be "average" width
+	FontBBox 3 get FontBBox 1 get sub
+				    % fixed baseline last first width height
+	end
+    } if
+    xcode			% fixed baseline last first width height code
+    xtransmitparam
+    xfile exch writestring xfile flushfile
+} def
+
+
+% ==========================================================================
+% XStringWidth (92)
+%	Request:    strlen fontid
+%		    xdata == string
+%	Reply:	    width (in pixels)
+%
+% XXX - This does not match the monet X source; StringWidth gets passed
+%	FontInfo, QueryWidth looks more like this.
+% ==========================================================================
+/XStringWidth  {
+    exch 0 lt {				% fontid
+	(!!! negative string length!\n) Xprint
+	% XXX generate BadValue error
+    } {
+        /XFont exch Xfindresource {
+	    begin			% fontid
+	    FontFamily findfont
+	    FontScale scalefont
+	    end				% Pop font resource dict off dictstack
+	    setfont
+    	    xdata stringwidth pop	% width
+	} if
+    } ifelse
+    xcode				% width code
+    xtransmitparam
+    xfile exch writestring xfile flushfile
+} def
+
+
+% ==========================================================================
+% XFontWidths (93)
+%	Request:    fontid
+%	Reply:	    nbytes
+%		    data == array of shorts with width information
+% ==========================================================================
+/XFontWidths {
+    /XFont exch Xfindresource { 
+	begin
+	FontFamily findfont 
+	FontScale scalefont
+	end				% Pop xfont dictionary
+	% ps font dict is on stack
+	/WidthArray get			% WidthArray
+	% Make a new array that consist only of the even elements of
+	% WidthArray.
+	mark exch			% mark WidthArray
+	dup length 1 sub 0 2 3 -1 roll	% mark WidthArray 0 2 len-1
+	{				% mark ... WidthArray i
+	    exch dup 			% mark ... i WidthArray WidthArray
+	    3 -1 roll			% mark ... WidthArray WidthArray i
+	    get				% mark ... WidthArray a[i]
+	    exch			% mark .... WidthArray
+	} for
+	pop ]				% EvenArray
+	xcode xtransmitdata		% datastring
+	dup length			% datastring len
+	xcode xtransmitparam		% datastring replystring
+	xfile exch writestring	    	% write the reply
+	xfile exch writestring		% write the data
+	xfile flushfile
+    } {
+	% XXX send error message
+    } ifelse
+} def
+
+
+% ==========================================================================
+% XStoreBitmap (94)
+%	Request:    width height
+%		    xdata == bitmap data
+%	Reply:	    bitmapid
+% ==========================================================================
+/XStoreBitmap  {
+    /XBitmap Xnewresource begin		% width height bitmapid
+	/BitmapID exch def
+	/BitmapHeight exch def
+	/BitmapWidth exch def
+	xdata dup length string copy
+	/BitmapBits exch def
+	BitmapID			% bitmapid
+    end
+    xcode xtransmitparam		% replystring
+    xfile exch writestring
+    xfile flushfile
+} def
+
+
+% ==========================================================================
+% XFreeBitmap (95)
+%	Request:    bitmapid
+%	Reply:	    (none)
+%
+% XXX - needs error checking
+% ==========================================================================
+/XFreeBitmap {
+    /XBitmap exch Xoldresource
+} def
+
+
+% ==========================================================================
+% XFreePixmap (98)
+%	Request:    pixmapid
+%	Reply:	    (none)
+%
+% XXX - needs error checking
+% ==========================================================================
+/XFreePixmap  {
+    /XPixmap exch Xoldresource
+} def
+
+
+% ==========================================================================
+% XMakePixmap (99)
+%	Request:    bgpixel fgpixel bitmapid
+%	Reply:	    pixmapid
+%	Note:	    if bitmapid == 0, "a bitmap of all one bits suitable for
+%		    use as a tiling pixmap is used." (from X.doc)
+% ==========================================================================
+/XMakePixmap  {
+    /XPixmap Xnewresource begin			% bpix fpix bmap pid
+	% XXX
+	% (made pixmap, id=) Xdebug dup Xdebug (\n) Xdebug
+	4 1 roll				% pid bpix fpix bmap
+	/Bitmap exch def			% pid bpix fpix
+	/ForeGround exch def			% pid bpix
+	/BackGround exch def			% pid
+	Bitmap 0 ne {
+	    % Copy the bitmap directly into the pixmap
+	    % XXX ignore foreground and background for now
+	    /XBitmap Bitmap Xfindresource {
+		begin BitmapBits BitmapWidth BitmapHeight end
+		/PixmapHeight exch def
+		/PixmapWidth exch def
+		% reverse the WORDS in each scan line
+		10 dict begin
+		/srcbits exch def
+		/dstbits srcbits length string def
+		/len PixmapWidth 15 add 16 idiv 2 mul def
+		0 1 PixmapHeight 1 sub {
+		    /i exch def
+		    /s srcbits len i mul len getinterval def
+		    /d dstbits len i mul len getinterval def
+		    0 2 len 2 sub {
+			/j exch def
+			d j
+			    s len j sub 2 sub 2 getinterval
+			putinterval
+		    } for
+		} for
+		dstbits len 8 mul
+		end
+		/RealWidth exch def
+		/PixmapBits exch def
+	    } if
+	} if
+    end
+    xcode					% pid xcode
+    Xresources 2 get 3 1 roll			% XXX - Xresources[2] pid xcode
+    xtransmitparam
+    xfile exch writestring xfile flushfile
+} def
+
+
+% ==========================================================================
+% XStoreCursor (101)
+%	Request:    yoff xoff mask bgpix fgpix cursbitmap
+%		    func == display function
+%	Reply:	    cursor
+%	Note:	    if mask is 0, all pixels of the cursor are displayed 
+%		    (mask is all one bits?)
+%
+% XXX can't be done in the current NeWS implementation!
+% ==========================================================================
+/XStoreCursor {
+    /XCursor Xnewresource begin		% yo xo mask bgpix fgpix cursbitmap
+	/CursorID exch def
+	/CursorFG exch def
+	/CursorBG exch def
+	/CursorMask exch def
+	/CursorXoffset exch def
+	/CursorYoffset exch def
+	/CursorFunc xfunc exch def
+	% Characters in the /Cursor font:
+	% 0, 1 => nothing
+	% 2, 3 => standard arrow
+	% 4, 5 => bullseye
+	% 6, 7 => right arrow
+	% 8, 9 => cross
+	CursorID
+    end
+    xcode xtransmitparam		% replystring
+    xfile exch writestring
+    xfile flushfile
+} def
+
+
+% ==========================================================================
+% XFreeCursor (102)
+%	Request:    cursorid
+%	Reply:	    (none)
+%
+% XXX - needs error checking
+% ==========================================================================
+/XFreeCursor  {
+    /XCursor exch Xoldresource
+} def
+
+
+% ======================== Rasterop Code Table =============================
+
+% XXX The following is the correct ropArray, but it won't work until the
+% setrasteropcode vs. setgray problem is fixed.
+% /XropArray [ 0 8 4 12 2 10 6 14 1 9 5 13 3 11 7 15 ] def
+
+% /XropArray [ 15 15 15 15 5 5 5 5 1 9 5 13 3 11 7 15 ] def
+/XropArray [ 5 5 5 5 5 5 6 5 1 9 5 13 3 11 7 15 ] def
+
+% ========================= Request Code Table =============================
+
+/Xcodes 40 dict dup begin
+	1	/XCreateWindow 		def
+	3	/XDestroyWindow 	def
+	5	/XMapWindow		def
+%	9	/XUnmapTransparent 	def
+	20	/XQueryWindow		def
+	21	/XStoreName		def
+	24	/XSetResizeHint		def
+	27	/XSelectInput		def
+	28	/XGrabMouse 		def
+	30	/XQueryMouse 		def
+	40	/XClear			def
+	41	/XPixFill		def
+	43	/XPixmapPut 		def
+	46	/XCopyArea		def
+	47	/XText 			def
+	48	/XTextMask		def
+	49	/XLine			def
+	50	/XDraw			def
+	51	/XDrawFilled		def
+	80	/XSetUp			def
+	81	/XUngrabMouse		def
+	88	/XGetFont		def
+	89	/XFreeFont		def
+	90	/XQueryFont		def
+	92	/XStringWidth 		def
+	93	/XFontWidths		def
+	94	/XStoreBitmap 		def
+	95	/XFreeBitmap		def
+	98	/XFreePixmap 		def
+	99	/XMakePixmap 		def
+	101	/XStoreCursor		def
+	102	/XFreeCursor 		def
+end def
+
+
+% ==========================================================================
+% XInterpretRequest: dispatch an (unpacked) X packet to the proper routine.
+%
+%	pN ... p0 xwind xmask xfunc xcode xdata  =>  --
+%
+% Assumes that this session's dictionary is on the stack, and creates values
+% for xwind, xmask, xfunc, xcode, and xdata.
+% ==========================================================================
+
+/XInterpretRequest {
+    /xdata exch def
+    /xcode exch def
+    /xfunc exch def
+    /xmask exch def
+    /xwind exch def
+    % (SID=) Xdebug SID Xdebug ( req=) Xdebug
+    { Xcodes xcode get } stopped {
+	(!!! UNDEFINED REQUEST RECEIVED: ) Xprint
+	xcode Xprint (\n) Xprint
+	pop pop
+    } {
+	cvx
+	% dup cvlit Xdebug (\n) Xdebug
+	exec
+    } ifelse
+} def
+
+
+% ==========================================================================
+% XParseProtocol: read X requests from file until EOF.
+%	xfile  =>  --
+% ==========================================================================
+
+/COUNT 0 def
+/SUM 0 def
+
+% XXX
+% Revised readstring for performance measurement
+% file string prompt => string bool
+/_readstring {
+    XServerDict begin
+    /COUNT COUNT 1 add def
+    1 index type /filetype eq {
+	(UNKNOWN)
+    } if
+	pop
+	% Xdebug (: ) Xdebug			% file string
+    currenttime 3 1 roll		% t0 file string
+    systemdict /readstring get exec	% t0 string bool
+    currenttime 4 -1 roll		% string bool t1 t0
+    sub 60 mul				% string bool dt(sec)
+    dup SUM add /SUM exch def		% string bool dt
+	pop
+	% Xdebug (\n) Xdebug			% string bool
+    end
+} def
+
+
+% XXXDEBUG!
+% /AUTOBINDSAVE currentautobind def
+% false setautobind
+
+/XParseProtocol { 
+    /xfile exch def
+    /xreq 24 string def
+    /loopsum ProfSum
+    /reqsum ProfSum
+    /drawsum ProfSum
+    {
+	/loop ProfBegin
+	mark
+	xfile xreq
+	% (request)			% XXX
+	readstring			% string bool
+	not { 
+	    exit
+	} if
+	xreceiveparam			% <prs> wind mask func code nbyt
+	% add padding bytes if necessary
+	dup 4 mod 0 ne {		% <prs> wind mask func code nbyt
+	    4 add dup 4 mod sub
+	} if
+	dup 0 ne { 
+	    dup string			% ... code nbyt string
+	    xfile exch			% ... code nbyt file string
+	    % (data)			% XXX
+	    readstring			% ... code nbyt string bool
+	    not { 
+		(!!! no data!\n) Xprint
+		exit
+	    } if			% ... code nbyt string
+	    exch pop			% ... code string
+	    xreceivedata		% <prs> wind mask func code data
+	} { 
+	    pop null
+	} ifelse
+	/req ProfBegin
+	XInterpretRequest
+	/req ProfEnd
+	cleartomark
+	pause
+	/loop ProfEnd
+	/loop ProfGet /loopsum exch ProfAdd
+	/req  ProfGet /reqsum  exch ProfAdd
+    } loop
+    % profiling stuff.
+    % /reqsum ProfGet Xdebug ( / ) Xdebug /loopsum ProfGet Xdebug
+    % ( = ) Xdebug /reqsum ProfGet /loopsum ProfGet div
+    % 1000 mul round 10 div Xdebug (%\n) Xdebug
+    % /drawsum ProfGet Xdebug ( / ) Xdebug /loopsum ProfGet Xdebug
+    % ( = ) Xdebug /drawsum ProfGet /loopsum ProfGet div
+    % 1000 mul round 10 div Xdebug (%\n) Xdebug
+} def
+
+%XXXDEBUG! AUTOBINDSAVE setautobind
+
+%%
+% ==========================================================================
+%		       E V E N T   H A N D L I N G
+% ==========================================================================
+
+% Put symbols for X events into XServerDict.  (Transliterated from X.h)
+    /NoEvent		16#0000	def
+    /KeyPressed		16#0001	def
+    /KeyReleased	16#0002	def
+    /ButtonPressed	16#0004	def
+    /ButtonReleased	16#0008	def
+    /EnterWindow	16#0010	def
+    /LeaveWindow	16#0020	def
+    /MouseMoved		16#0040	def
+    /ExposeWindow	16#0080	def
+    /ExposeRegion	16#0100	def
+    /ExposeCopy		16#0200	def
+    /RightDownMotion    16#0400	def
+    /MiddleDownMotion   16#0800	def
+    /LeftDownMotion	16#1000	def
+    /UnmapWindow	16#2000	def
+    /FocusChange	16#4000	def
+
+% ==========================================================================
+%			E V E N T   H A N D L E R
+% ==========================================================================
+
+% Cause the current session's event handler to express interest.
+% interest => --
+/RegisterInterest {
+    createevent dup begin			% int evt
+	/ClientData 3 -1 roll def		% evt
+	/Name /ExpressInterest def		% evt
+	/Process evtPID def			% evt
+    end sendevent
+} def
+
+% Cause the current session's event handler to revoke interest.
+% interest => --
+/UnregisterInterest {
+    createevent dup begin			% int evt
+	/ClientData 3 -1 roll def		% evt
+	/Name /RevokeInterest def		% evt
+	/Process evtPID def			% evt
+    end sendevent
+} def
+
+
+% event name-action table for session events.
+% Each name corresponds to an event name, and each action is a procedure.
+% The event that triggered the action is in TheEvent.
+/SessionEventTable 15 dict dup begin
+    /ExpressInterest {
+	TheEvent /ClientData get
+	% (evthdlr: expressing interest in ) Xdebug dup Xdebug (\n) Xdebug
+	expressinterest
+    } def
+    /RevokeInterest { TheEvent /ClientData get revokeinterest } def
+    /LeftMouseButton { (Left Button\n) Xdebug } def
+    /MiddleMouseButton { (Middle Button\n) Xdebug } def
+    /RightMouseButton { DemoMenu showmenu } def
+end def
+
+% event handler process, one per session
+%	-- => evtPID
+/SessionEventHandler {
+    {
+	% log the initial interests
+	createevent
+	dup /Name [ /ExpressInterest /RevokeInterest ] put
+	expressinterest
+	{
+	    awaitevent
+	    % (evthdlr: ) Xdebug dup Xdebug (\n) Xdebug
+	    /TheEvent exch def
+	    SessionEventTable TheEvent /Name get % tbl name
+	    2 copy known {		% hlpr name
+		get exec
+	    } {				% hlpr name
+		(evthdlr: unknown event: ) Xdebug
+		Xdebug (\n) Xdebug
+		pop pop
+	    } ifelse
+	} loop
+    } fork
+} def
+
+
+% ==========================================================================
+%				 shutdown
+%
+% shut down the server, after cleaning up everything.
+% ==========================================================================
+
+/XShutDownServer {
+    XServerPid killprocessgroup
+    XServerDict begin
+    Xsessions {				% sid sdict
+	begin
+	(Killing session id=) Xdebug SID Xdebug (\n) Xdebug
+	reqPID killprocessgroup
+	channel closefile
+	resources { Xnukeresource } forall
+	end				% sid
+	Xsessions exch undef
+    } forall
+    (Xresources after all sessions killed:\n) Xdebug
+    DebuggingX? { Xresdump } if
+    XListenSocket closefile
+    end
+    systemdict /XServerDict undef
+    systemdict /XServerPid undef
+} def
+
+end
+
+% Only "globals" are XServerDict, XServerPid, and xserver.
+
+
+%%
+% ==========================================================================
+%		     S E R V E R   M A I N   L O O P
+% ==========================================================================
+
+systemdict /xserver {
+    % The following procedure is the X listener process.
+    % It waits for a connection and then forks a handler process.
+    {
+	clear
+	% clean off everything except systemdict
+	countdictstack 1 sub { end } repeat
+	XServerDict begin
+	newprocessgroup
+	framebuffer setcanvas initgraphics
+	% Create the session dict and the X matrix.
+	/Xsessions XMaxSessions dict def
+	/Xwindows XMaxWindows dict def
+	/nextSID 0 def			% next session-id
+	/XListenSocket (%socketl5901) (r) file def
+	gsave
+	initclip clippath pathbbox	% ll-x ll-y ur-x ur-y
+	4 -1 roll exch			% ll-y ur-x ll-x ur-y
+	translate pop pop
+	1 -1 scale
+	/Xmatrix matrix currentmatrix def
+	grestore
+	
+	% main server loop
+	{
+	    % The following line waits until a connection is attempted,
+	    % then it leaves an open file (xfile) on the stack.  Then, the
+	    % the handler process is forked.
+	    XListenSocket acceptconnection  % xfile
+
+	    % Make a dict for each session handler, and then save the
+	    % session's file, resource list, and session id in it.
+	    XSessionDictSize dict begin % xfile
+	    /channel exch def
+	    /resources 0 array def
+	    /SID nextSID def
+	    {
+		(Starting new session, id=) Xdebug SID Xdebug (\n) Xdebug
+
+		% save our process id, too.
+		/reqPID currentprocess def
+		newprocessgroup
+		/evtPID SessionEventHandler def
+		initmatrix		% XXX should this be here???
+
+		% start the session handler loop
+		channel XParseProtocol	% --
+
+		% Clean up session resources.
+		(Session terminating, id=) Xdebug SID Xdebug (\n) Xdebug
+		resources { Xnukeresource } forall
+		Xsessions SID undef
+		% XXX if the following isn't here, things don't get cleaned up
+		currentprocess killprocessgroup
+	    } fork pop
+
+	    % register the session dictionary in the Xsessions dict by its
+	    % session id.
+	    currentdict end		% sdict
+	    Xsessions nextSID 3 -1 roll	% Xsessions SID sdict 
+	    put				% XXX make sure Xsessions isn't full
+	    /nextSID nextSID 1 add def	% --
+	} loop
+    } fork				% serverpid
+    systemdict /XServerPid 3 -1 roll put
+    DebuggingX? {
+	([X server started]\n) print
+    } if
+} put
+
+DebuggingX? {
+    ([X10.ps loaded]\n) print
+} if
+
+end % systemdict

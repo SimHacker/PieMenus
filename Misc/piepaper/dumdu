@@ -1,0 +1,63 @@
+From don@brillig.umd.edu Tue Jan 13 02:31:31 1987
+Date: Tue, 13 Jan 87 02:24:10 EST
+From: Don Hopkins <don@brillig.umd.edu>
+To: mark@brillig.umd.edu
+Subject: Remember that strange idea I was trying to find words for
+Cc: don@brillig.umd.edu, unipress!mg@rutgers.rutgers.edu
+
+...of being able to choose from a pie menu in either of two ways:
+
+a) click down, move, click up
+    or
+b) click down, click up, move, click down, click up
+
+After realizing that stroking and sticky menus probably would not
+go over very well, I came up with:
+
+a) dmu selection
+b) dumdu selection
+
+...You can even pronounce them while you're doing them, sustaining
+the mmmmm for as long as you're moving. Here's how I'd pronounce them:
+
+a) [click down] d [move] mmmmmmmmm [click up] uh
+b) [click down] d [click up] uh [move] mmmmmmmmm [click down] d [click up] uh
+
+Both techniques are perfectly compatible with each other, and you can
+even interchanging between the two freely when traversing nested
+menus.
+
+And of course, dudu means no selection.
+
+	-Don
+
+	When traversing nested menus, the selection is made upon the
+	mouse up, and the next menu put up centered there. Upon the
+	next mouse down, the mouse is warped back to the center of the
+	menu. Be careful how this interacts with the mouse-ahead menu
+	supression feature, and possible menu repositioning. Only warp
+	if the mouse up is not already in the queue! 
+From mark@markssun.cs.umd.edu Tue Jan 13 14:06:10 1987
+Date: Tue, 13 Jan 87 09:36:29 EST
+From: mark@markssun.cs.umd.edu (Mark Weiser)
+To: don@mimsy.umd.edu
+Subject: dmu & dumdu
+
+Are the two techniques just as applicable to normal menus, and just
+as compatible with each other, or is there something about pies
+that makes them work especially well?
+-mark
+From don@brillig.umd.edu Tue Jan 13 14:07:35 1987
+Date: Tue, 13 Jan 87 14:06:31 EST
+From: Don Hopkins <don@brillig.umd.edu>
+To: mark@markssun.cs.umd.edu
+Cc: don@brillig.umd.edu
+Subject: dmu & dumdu
+
+They work with normal pull down menus, also. Provided you're not doing
+things like having one of the selections of the pulldown menu
+automatically selected by having the menu appear with the cursor over
+it. As long as the initial position of the menu is such that the mouse
+is over a region in which a mouse up would be a no-op.
+
+	-Don

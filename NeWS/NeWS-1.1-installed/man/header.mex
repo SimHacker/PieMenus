@@ -1,0 +1,105 @@
+.DN "\*(Sd 1.1 Manual"
+.RV "Revision 50 of 2 October 1987"
+.PA "800-2146-05"
+.\"   if you don't want the UNIX footnote to appear in the text
+.\"   (it's somewhat redundant since it appears in the TM's section)
+.\"   then set this:
+.nr UX 1
+.\"	?? what do P:, A:, D:, and V: all do??
+.	\" Ei - entry for NeWS PostScript extension (NO index)
+.de Ei
+.sp .1i
+.ne 1.7i
+.UH H "\\$1"
+.LP
+\\fH\\$2\\h'1m'\\f(HB\\$1\\fH\\h'1m' \\$3\\fR
+.br
+.nr S? 0
+..
+.	\" E: - entry for NeWS PostScript extension (with index) 
+.	\" !! Note: index collating sequence has "!" indicating bold
+.	\" we also use &! to indicate bold uppercase -- E: won't work
+.	\" for uppercase words.
+.de E:
+.Ei "\\$1" "\\$2" "\\$3"
+.IX "\\$1!" "" "\\fB\\$1\\fP" "" PAGE MAJOR
+..
+.de P:
+.RT
+.ne 2i
+.sp .2i
+.UH H "\\$1"
+.IX "cs_\\$1" "" "" "" PAGE MAJOR
+.IX "\\$1" "cs_\\$1"
+.if $3struct shape * .IX "Shapes" "\\$1"
+.if $3struct canvas * .IX "Canvases" "\\$1"
+.if $3struct psfont * .IX "Fonts" "\\$1"
+.if $3struct font * .IX "Fonts" "\\$1"
+.if !\\$3 \\fI\\h'-\\w'\\$3\|\ 'u'\\$3\|\ \\fR\c
+\\fBcs_\\$1\\fI\\$2\\fR
+.nr S? 0
+.nr V? 0
+.ds N? "\\$1"
+.br
+..
+.de A:
+.RT
+.ta +.5i
+.if \\$1struct shape * .IX "Shapes" "\\*(N?"
+.if \\$1struct canvas * .IX "Canvases" "\\*(N?"
+.if \\$1struct psfont * .IX "Fonts" "\\*(N?"
+.in \\n(GIu+.5i
+.ti \\n(GIu
+.ds A! \\fI\\$1\ 
+.if !\\$2gc \\h'-\\w'\\*(A!'u'\\*(A!\\fB\\$2\\fR	\\$3 \\$4 \\$5 \\$6 \\$7 \\$8 \\$9
+..
+.de V:
+.IX "\\$1" "" "" "" PAGE MAJOR
+.ie \\n(V? , \\fB\\$1\\fR
+.el \{.br
+.in \\n(GIu
+\\fI\\h'-\\w'Other versions:\ 'u'Other versions:\ \\fB \\$1\\fR\\c\}
+.nr V? 1
+..
+.	\" S: - "see also" line
+.	\" \% prevents hyphenation in additional 'see also's
+.de S:
+.IX "\\$1!" "" "\\fB\\$1\\fP"
+.ie \\n(S? , \%\\fB\\$1\\fR
+.el \{.br
+.in \\n(GIu
+\\fI\\h'-\\w'See also:\ 'u'See also:\ \\fB \\$1\\fR\\c\}
+.nr S? 1
+..
+.de D:
+.RT
+.in \\n(GIu
+..
+.\"
+.\" !! this here because they left it out of the tops of chapters:
+.PL RIGHT
+.\"
+.\" This is here because I couldn't be bothered typing all this stuff
+.\" everytime I wanted to include a file. 	ikarus
+.\"
+.de AS      \" begin program inclusion macro
+.KS
+.FN "\\$1"
+.BS
+.LS 4       \" can take argument (see .AX macro)
+.ft H
+.ta 3i
+..
+.de AE       \" end program inclusion
+.LE
+.BE
+.KE
+.TA
+..
+.de AX       \" program inclusion for >1 pg. programs
+.FN "\\$1"
+.BS
+.LS no
+.ft H
+.ta 3i
+..

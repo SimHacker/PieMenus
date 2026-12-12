@@ -1,0 +1,87 @@
+Note:  Personal opinions are in [square brackets].
+
+[Last modified: 14 May 1985, Chris Torek]
+
+Installation
+------------
+
+Look at the Makefile for installation instructions.  Everything is
+set up for a Vax running Berkeley Unix.  If you're running 4.2BSD
+Unix, you should only need to ``make winlib.a'' followed by a ``make
+install''.  For 4.1, you need to edit the Makefile to change the
+definitions of BCOPY and BCOPYC (see the Makefile) and you need
+to comment out the definitions in 4.2jobs.h.
+
+Not on a Vax?
+-------------
+
+If you're not on a Vax, several changes are in order.  First, take
+out the -DVAX flag in the Makefile.  Second, find out whether the
+definition of union chr in win.h must be changed.  For a 68000,
+the two char elements should be reversed.  Third, you'll probably
+get a name conflict on WBclear and WBclearline, and on setmode and
+setmodes in TrmTERM.c.  [Wonderful how the eight-character limit
+turns into 7 after compiling]  For the first, add the following
+line to win.h:
+
+#define WBclearline     WBclrln
+
+For the second, add the following line to the top of TrmTERM.c:
+
+#define setmodes        smodes
+
+Fourth, you may get an error in init.c (something like "Undefined:
+_IOLBF").  If so, change the appropriate line to remove the "_IOLBF|"
+from it.  [So much for "standard" I/O]
+
+Finally, you may not have ranlib.  See the Makefile for an alternative.
+
+The above changes were sufficient to make winlib run on a Sun
+Microsystems workstation and on a Codata CTW-300.  (Both are 68000
+based.)
+
+Berkeley 2.8, Anyone?
+---------------------
+
+More changes were sent from someone bringing up windows on a PDP11
+running Berkeley 2.8+ (2.8 with many 4.1a features):
+
+1.  Ranlib didn't work correctly; using the TSORT file worked.
+
+2.  globals.c didn't properly define the global variables because
+it includes win.h (which marks them external).  [This sounds like
+a compiler bug]  The solution used was to extract the type definitions
+from win.h and put them in globals.c, and to define a routine
+Windummy(){} in globals.c and call it from init.c (otherwise the
+linker ignored globals.o [sounds like a linker bug]).  [Another
+possibility is to move the definition of NoOperation to globals.c,
+although it doesn't really belong there.]
+
+Too big?
+--------
+
+Windows is undeniably large.  It can be shrunk considerably by
+changing two constants defined in display.c, namely MScreenLength
+and MScreenWidth.  These are the sizes-plus-one of the largest
+screen that can be handled.  It's currently set up to handle up to
+60 lines and up to 135 columns.
+
+Also, you could eliminate some of the Trm*.c terminal drivers.
+This requires a bit of modification to display.c as well.  Near
+the bottom of display.c there is a table of terminal types and
+drivers.  It should be reasonably obvious how to modify this.
+
+But it's so slow!
+-----------------
+
+The TrmTERM.c code for cursor motion is ridiculous.  I will probably
+eventually rewrite the whole module.  For now, if you have a
+particular terminal, write a special driver for it.  See the second
+paragraph under "Too Big?" for more info.
+
+(The following paragraph doesn't apply to 4.2BSD.)
+
+For greater speed, you may want to try rewriting bcopy (bcopy.c)
+and/or CopyLine (display.c) in assembly code.  I found rewriting
+bcopy to copy by words and changing CopyLine to call bcopy to copy
+the line text sufficient on the Sun.

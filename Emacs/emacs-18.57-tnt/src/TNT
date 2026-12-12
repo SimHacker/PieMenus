@@ -1,0 +1,8 @@
+NeWS.c
+dispnew.c
+emacs.c
+keyboard.c
+sysdep.c
+
+Need -DNO_REMAP because wire service has initialized global variables 
+that wind up read-only after being dumped.

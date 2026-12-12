@@ -1,0 +1,153 @@
+head     1.1;
+access   ;
+symbols  ;
+locks    ;
+comment  @@;
+
+
+1.1
+date     88.05.24.12.54.33;  author don;  state Exp;
+branches ;
+next     ;
+
+
+desc
+@NeWS 1.1 FCS
+@
+
+
+
+1.1
+log
+@Initial revision
+@
+text
+@%	@@(#) repeat.ps 9.2 88/01/19
+%
+%    repeat.ps:      make selected keyboard keys repeat if held down
+%
+%	Copyright (C) 1987 Sun Microsystems, Inc.
+%	J. Farrell      Tue Jul 14 14:45:27 PDT 1987
+
+UserProfile begin
+    /KeyRepeatThresh	1 60 div  2 div userdefault
+    /KeyRepeatTime	1 60 div 20 div userdefault
+end
+
+UI_private begin
+
+/repeater_private dictbegin
+
+/current_down null def
+
+/repeat_time  UserProfile /KeyRepeatTime get def
+
+/shuttle createevent dup begin
+    /Name	/RepeatShuttle def
+    /Action	/DownTransition def
+end def
+
+/repeat_keys_dict 128 dict def
+
+/repeat_keys_interest createevent dup begin
+    /Name repeat_keys_dict def
+    /Priority 2 def
+end def
+
+/repeat_events_dict 128 dict def
+
+/repeat_events_interest createevent dup begin
+    /Name repeat_events_dict def
+    /Action /DownTransition def
+    /Priority 4 def
+end def
+
+/do_repeat {		%	ev  =>  --
+    dup createevent copy dup begin
+	/TimeStamp TimeStamp repeat_time add def
+    end dup sendevent
+    /shuttle exch store
+    dup begin
+	/Name current_down def
+	/Process null def
+    end redistributeevent
+} def
+
+/repeater_changed {	%	ev  =>  --
+    begin Action /DownTransition eq {
+	current_down Name ne {
+	    current_down null ne {
+		shuttle recallevent
+	    } if
+	    /current_down Name store
+	    YLocation XLocation shuttle begin
+		/XLocation exch def
+		/YLocation exch def
+		/TimeStamp currenttime
+		    UserProfile /KeyRepeatThresh get add def
+	    currentdict end sendevent
+	    /repeat_time UserProfile /KeyRepeatTime get store
+	} if
+    } {
+	Name current_down eq /end_repeat load if
+    } ifelse
+    end
+ } def
+
+/end_repeat {
+    /current_down null store
+    shuttle recallevent
+    shuttle createevent copy dup begin
+	/Action /UpTransition def
+	/TimeStamp lasteventtime minim sub def
+    end sendevent
+} def
+
+/find_repeaters {	%	/name [ key class]		=>  --
+			%  OR	/name [ [ key class]... ]	=>  --
+    dup 0 get type /arraytype eq {
+	{ process_1_element } forall
+    } {
+	process_1_element
+    } ifelse pop
+} def
+
+/process_1_element {	%	[ key class ] =>
+    aload pop {
+	/anydown
+	/function
+	/letter
+	/shifted
+	/unshifted	{ /repeater_changed load def }
+	/Default	{ pop }
+    } case
+} def
+
+
+repeat_keys_dict begin
+    keyboard_positions { find_repeaters } forall
+%    0 1 255 (dup def } for
+end
+
+repeat_events_dict begin
+   /RepeatShuttle /do_repeat load def
+   UserProfile /ViewStop known {
+	UserProfile /ViewStop get {
+	    current_down null ne /end_repeat load if
+	} def
+   } if
+end
+
+dictend def	% repeater_private
+
+/repeat_proc {
+    repeater_private begin
+    newprocessgroup
+    shuttle /Process currentprocess put
+    repeat_keys_interest expressinterest
+    repeat_events_interest expressinterest
+    /awaitevent load loop
+} fork def
+
+end	%  UI_private
+@

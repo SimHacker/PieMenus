@@ -1,0 +1,20 @@
+{ % Start defining a listener process.
+    createevent dup begin
+    /Name /Hello def
+    end expressinterest
+    { (awaiting) == awaitevent (awaited) == == } loop
+} fork % Fork the listener process.
+
+createevent dup begin
+    /Name /Hello def
+    /Action /Mumble def
+end sendevent % Send the /Hello event. The listener process will wake up and print it.
+
+createevent dup begin
+    /Name /Goodbye def
+    /Action /Mumble def
+end sendevent
+
+% Kill off the listener process --
+% its process object has been on the stack all this time.
+killprocess

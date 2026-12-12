@@ -1,0 +1,142 @@
+head     1.1;
+access   ;
+symbols  ;
+locks    ;
+comment  @@;
+
+
+1.1
+date     88.05.24.12.54.32;  author don;  state Exp;
+branches ;
+next     ;
+
+
+desc
+@NeWS 1.1 FCS
+@
+
+
+
+1.1
+log
+@Initial revision
+@
+text
+@%
+%		@@(#)mouse.ps 9.2 88/01/19 Copyr 1985 Sun Micro
+%
+%  mouse.ps: do mouse processing in postscript,
+%		on events read from a window
+%
+%       Copyright (C) 1986 Sun Microsystems, Inc.
+%       J. Farrell      Mon Jul 21 17:41:15 PDT 1986
+%
+
+/Mouse 7 dict dup begin
+
+/start_translater null def
+/stop_translater null def
+/translater null def
+
+/default_ceilings [ 1   3 65535 ] def
+/default_factors  [ 1   2     4 ] def
+/scaling [ default_ceilings default_factors ] def
+
+/Mouse_internal 30 dict dup begin
+
+/mdebug	    0	def
+
+/x	 500	def
+/y	 500	def
+
+gsave
+    framebuffer setcanvas clippath pathbbox
+    1 sub /ymax exch def
+    1 sub /xmax exch def
+    /ymin exch def
+    /xmin exch def
+grestore
+
+
+/mousemotion {		% ev => -
+    mdebug 1 and 0 ne { dup /mevent exch def } if
+    dup geteventlocation			% ev x' y'
+    mdebug 2 and 0 ne {
+	(event x, y: ) print
+	1 index (     ) cvs print (, ) print
+	dup (     ) cvs print (\n) print
+    } if
+    y sub /dy exch def				% ev x'
+    x sub /dx exch def
+    mdebug 2 and 0 ne {
+	(deltas: ) print
+	dx (     ) cvs print (, ) print
+	dy (     ) cvs print (\n) print
+    } if
+    dy abs dx abs add				% ev delt
+    /ceils scaling 0 get def
+    0 1 ceils length 1 sub {			% ev delt i
+	mdebug 4 and 0 ne { (in loop: ) print stack } if
+	dup ceils exch get 2 index		% ev delt i ceil delt
+	ge { exch pop exit } { pop } ifelse
+    } for					% ev i
+    scaling 1 get exch get			% ev fact
+    mdebug 2 and 0 ne {
+	dup (scale factor: ) print (  ) cvs print (\n) print
+    } if
+    dup dx mul x add				% ev fact x"
+    dup xmin lt {
+	pop xmin} {dup xmax gt {pop xmax} if
+    } ifelse dup /x exch def exch		% ev x" fact
+    dy mul y add				% ev x" y"
+    dup ymin lt {
+	pop ymin} {dup ymax gt {pop ymax} if
+    } ifelse dup /y exch def			% ev x" y"
+    seteventlocation MouseDragged seteventname	% ev
+    mdebug 2 and 0 ne {
+	(move to ) print x (    ) cvs print
+	(, ) print y (    ) cvs print
+	(\n) print
+    } if
+} def
+
+/event_dict 4 dict dup begin
+    16#6e00  /mousemotion load	def
+    16#6e01  LeftMouseButton	def
+    16#6e02  MiddleMouseButton	def
+    16#6e03  RightMouseButton	def
+end def
+
+
+/mxlator {		
+    false setmousetranslation
+    createevent event_dict seteventname expressinterest
+    {	x y setcursorposition
+	awaitevent
+	mdebug 8 and 0 ne { dup == } if
+	dup geteventname dup xcheck { exec } { pop } ifelse
+	mdebug 16 and 0 ne {
+	    (After translation, x: ) print x (    ) cvs print
+	    (; y: ) print y (   ) cvs print
+	    (; event: ) print dup ==
+	} if
+	distributeevent
+    } loop
+} def
+
+/start_translater {
+    /translater {
+	Mouse_internal begin mxlator
+    } fork store
+} store
+
+/stop_translater {
+    true setmousetranslation
+    translater killprocess
+    /translater null def
+} store
+
+end def		%  Mouse_internal
+
+end def	    %  Mouse
+@

@@ -1,0 +1,166 @@
+head     1.1;
+access   ;
+symbols  ;
+locks    ;
+comment  @@;
+
+
+1.1
+date     88.05.24.12.54.37;  author don;  state Exp;
+branches ;
+next     ;
+
+
+desc
+@NeWS 1.1 FCS
+@
+
+
+
+1.1
+log
+@Initial revision
+@
+text
+@%
+% "@@(#)stroke.ps 9.2 88/01/19
+%
+% Copyright (c) 1985 by Sun Microsystems, Inc.
+%
+
+
+% Slow (but correct) thick line drawing code.  It converts the path to
+% another path that encloses the region that should be filled to draw
+% the line.  This (==&slow_stroke_handler_proc) is normally invoked by
+% the "stroke" operator when linequality>1 and the linewidth is
+% greater than 1 pixel.
+% 
+% There are a couple of bugs in these routines.  I'll fix them
+% someday, but time has run out.
+% - There are sometimes missed pixels where a mitered or beveled
+% linejoin butts against the end of the two line segments.  This is
+% called by numerical problems.  The besenham errors of the straight
+% segment ends sometimes interact badly with the sides of the
+% miter/bevel patch.
+% - square line caps (& round) draw full squares & full circles.
+% These may lap outside the line if the line is curved or short.
+
+/&tempvec 6 array def
+/&capcode [ { } 
+	 { 0 0 .5 0 360 arc &closeop }
+	 { -.5 -.5 moveto .5 -.5 lineto .5 .5 lineto -.5 .5 lineto &closeop }
+	] def
+/&bevelcorner {
+   0 0 moveto theta 180 le
+     { 0 -.5 lineto theta sin 2 div neg theta cos 2 div neg } 
+     { 0 .5 lineto theta sin 2 div theta cos 2 div } ifelse
+   lineto &closeop
+} def
+/&joincode [
+	 { 
+	   0 0 moveto theta &miteranglelimit le
+	   { 0 -.5 lineto
+	     theta 2 div tan 2 div neg 0 rlineto
+	     theta sin 2 div neg theta cos 2 div neg
+	     lineto &closeop }
+	   { 360 theta sub &miteranglelimit le
+	     {  0 .5 lineto
+		theta 2 div tan 2 div 0 rlineto
+		theta sin 2 div theta cos 2 div
+		lineto &closeop }
+	     {  //&bevelcorner exec } ifelse
+	   } ifelse
+	 } 
+	 { closepath 0 0 .5 0 360 arc &closeop } 
+	 //&bevelcorner
+	] def
+
+/&handlelineto {
+	1 index 1 index moveto exch atan dup /theta exch def rotate
+	currentpoint
+	curveopen {
+	    theta 2 div tan 2 div dup neg
+	    -.5 transform /cy1t exch def /cx1t exch def
+	    .5 transform /cy1b exch def /cx1b exch def
+	    translate
+	    0 .5 moveto
+	    cx1b cy1b itransform curvature controlpoint
+	    cx0b cy0b itransform lineto
+	    cx0t cy0t itransform lineto
+	    cx1t cy1t itransform curvature controlpoint
+	    0 -.5 lineto &closeop
+	    /curveopen false def
+	} 
+	{    0 -.5 rmoveto 0 1 rlineto 0 .5 lineto 0 -.5 lineto &closeop
+	     first { //&tempvec currentmatrix pop
+		/first false def
+		translate
+		0 0 transform /y1 exch def /x1 exch def }
+	      { //&joincode currentlinejoin get exec translate } ifelse
+	} ifelse
+} def
+
+/&handleopenline  {
+	//&capcode currentlinecap get exec
+	{ 0 0 0 0 0 0 } currentmatrix //&tempvec setmatrix
+	//&capcode currentlinecap get exec setmatrix
+} def
+
+/&tempdict 40 dict def
+
+/&strokepath { //&tempdict begin
+    { 0 0 0 0 0 0 } currentmatrix currentlinewidth currentlinewidth scale
+    /lineopen false def
+    /curveopen false def
+    /veryfirst true def
+    /&miteranglelimit 1 currentmiterlimit div arccos 2 mul def
+    { { 1 index 1 index transform /y0 exch def /x0 exch def
+	veryfirst { newpath /veryfirst false def } if
+	lineopen //&handleopenline if
+	translate /first true def }
+      { &handlelineto /lineopen true def }
+      { }
+      { first not { 
+	  x0 y0 itransform &handlelineto
+	  x1 y1 itransform
+	  1 index 1 index moveto exch atan dup /theta exch def rotate
+	  //&joincode currentlinejoin get exec
+        } if
+	/lineopen false def }
+      { /curvature exch def
+	1 index 1 index moveto exch atan dup /theta exch def rotate
+	0 -.5 transform /cy0t exch def /cx0t exch def
+	0 .5 transform /cy0b exch def /cx0b exch def
+	currentpoint
+	first { //&tempvec currentmatrix pop /first false def
+		translate 0 0 transform /y1 exch def /x1 exch def }
+	      { theta 0 ne { //&joincode currentlinejoin get exec } if
+		translate }
+	ifelse
+	/lineopen true def
+	/curveopen true def
+      }
+    } pathforallvec
+    lineopen //&handleopenline if
+    setmatrix end
+} def
+
+/&tempdict 1 dict def
+&tempdict begin /&closeop /closepath load def end
+/strokepath {
+    dashpath
+    //&tempdict begin
+    //&strokepath exec
+    end
+} def 
+
+/&tempdict 1 dict def
+&tempdict begin /&closeop /fill load def end
+/&slow_stroke_handler_proc {
+    //&tempdict begin
+    //&strokepath exec
+    end
+} def
+
+/tan { dup sin exch cos dup 0 eq { pop pop 9999 } { div } ifelse } def
+@

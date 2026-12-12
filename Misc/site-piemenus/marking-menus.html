@@ -1,0 +1,1400 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type"
+content="text/html; charset=iso-8859-1">
+<meta name="GENERATOR" content="Microsoft FrontPage Express 2.0">
+<title></title>
+</head>
+
+<body bgcolor="#FFFFFF">
+
+<h3><a
+href="http://www.patents.ibm.com/details?pn=US05689667__&amp;s_clms=1">US5689667</a>:
+Methods and system of controlling menus with radial and linear
+portions</h3>
+
+<hr>
+
+<h4>Inventor(s): Kurtenbach; Gordon P., Toronto, Canada<br>
+Applicant(s): Silicon Graphics, Inc., Mountain View, CA<br>
+Publication Date: Nov. 18, 1997 Application Date: June 6, 1995 <br>
+Application Number: US1995000469913 <br>
+IPC Class (Ed. 6): G06F 003/00; <br>
+US Class: 395/352; 395/353; 395/358; 345/146; <br>
+Field of Search: 395-155-161,326-358 ; 345-117-120,146,902 ; </h4>
+
+<hr>
+
+<p>Abstract: A system that combines a radial marking menu portion
+with a linear menu portion in a single menu display. Item
+selection in the linear portion is performed by location
+selection using a pointing device. Item selection in the marker <font
+color="#FF0000">[sic]</font> portion is determined by the pattern
+of a stroke made by the pointing device with the system ignoring
+linear menu items across which the stroke completely passes. </p>
+
+<hr>
+
+<h4>U.S. REFERENCES: (No patents reference this one) </h4>
+
+<table border="1">
+    <tr>
+        <th align="left">Patent</th>
+        <th align="left" nowrap>Inventor</th>
+        <th align="left" nowrap>Issued</th>
+        <th align="left">Title</th>
+    </tr>
+    <tr>
+        <td><a
+        href="http://www.patents.ibm.com/details?pn10=US04496699">US4496699</a></td>
+        <td nowrap>Driskell</td>
+        <td nowrap>1 /1985</td>
+        <td>Process for polymerizing high melt index olefins and
+        polymerization catalysts used therefore <br>
+        <font color="#FF0000">[This must be a bogus patent
+        number]</font></td>
+    </tr>
+    <tr>
+        <td><a
+        href="http://www.patents.ibm.com/details?pn10=US05303388">US5303388</a></td>
+        <td nowrap>Kreitman et al.</td>
+        <td nowrap>4 /1994</td>
+        <td>Method to display and rotate a three-dimensional icon
+        with multiple faces</td>
+    </tr>
+    <tr>
+        <td><a
+        href="http://www.patents.ibm.com/details?pn10=US05500935">US5500935</a></td>
+        <td nowrap>Moran et al.</td>
+        <td nowrap>3 /1996</td>
+        <td>Apparatus and method for translating graphic objects
+        and commands with direct touch input in a touch based
+        input system</td>
+    </tr>
+    <tr>
+        <td><a
+        href="http://www.patents.ibm.com/details?pn10=US05524196">US5524196</a></td>
+        <td nowrap>Blades</td>
+        <td nowrap>6 /1996</td>
+        <td>Method and system for manipulating data through a
+        graphic user interface within a data processing system</td>
+    </tr>
+    <tr>
+        <td><a
+        href="http://www.patents.ibm.com/details?pn10=US05559944">US5559944</a></td>
+        <td nowrap>Ono</td>
+        <td nowrap>9 /1996</td>
+        <td>User specification of pull down menu alignment</td>
+    </tr>
+</table>
+
+<hr>
+
+<h4>Exemplary Claim(s): </h4>
+
+<p>What is claimed is: </p>
+
+<ol>
+    <li>A display process, comprising: <ul>
+            <li>displaying a menu comprising a radial marking
+                menu portion and a linear location menu portion; <font
+                color="#FF0000">[ok: pie menus are radial menus
+                but they aren't marking menus]</font></li>
+            <li>determining whether a stroke by a pointing device
+                has an end point in a linear location selection
+                region indicating selection of a linear location
+                menu item corresponding to the linear selection
+                location region; and<font color="#FF0000"> [ok:
+                you can't patent selecting items by point at
+                their label. None of the pie menu items are
+                linear, the overflow items maintain their
+                circular layout, which is an essential feature.]</font></li>
+            <li>determining a corresponding pattern selection
+                region when a stroke direction is not in the
+                linear location selection region and indicating
+                selection of a radial marking menu item
+                associated with a pattern selection region. <font
+                color="#FF0000">[ok: pie menus do not do pattern
+                recognition, and are purely base on the direction
+                between path endpoints, not the rest of the path,
+                not the timing.]</font></li>
+        </ul>
+    </li>
+    <li>A process as recited in claim 1, wherein the menu
+        includes at least one selectable linear location menu
+        item. <font color="#FF0000">[Pie menu overflow items are
+        not linear, they are clustered in the same circular
+        layout as in pies.]</font></li>
+    <li>A display process, comprising: <ul>
+            <li>determining whether a menu is being displayed; <font
+                color="#FF0000">[prior art]</font></li>
+            <li>determining a menu selection responsive to a
+                stroke direction if the menu is not being
+                displayed; <font color="#FF0000">[prior art]</font></li>
+            <li>determining whether the stroke has an end point
+                in a menu item label when the menu is displayed
+                indicating selection of a menu item corresponding
+                to the menu item label; <font color="#FF0000">[ok:
+                pies do not select the radial items by pointing
+                at the labels, just the slices. the radial labels
+                may overlap other slices but pointing at them
+                does not select them]</font></li>
+            <li>determining a corresponding pattern selection
+                region when the stroke end point is not in the
+                menu item label and when the menu is displayed,
+                and indicating selection of a radial marking menu
+                item corresponding to the pattern selection
+                region. <font color="#FF0000">[ok: interpreted as
+                coupled with the claim above, pie menus behave
+                differently as described above. interpreted on
+                its own: prior art]</font></li>
+        </ul>
+    </li>
+    <li>A menu selection system, comprising: <ul>
+            <li>a display; <font color="#FF0000">[prior art]</font></li>
+            <li>a pointing device for making a stroke with an end
+                point; and <font color="#FF0000">[prior art]</font></li>
+            <li>a computer connected to said display and said
+                pointing device, determining a radial or linear
+                menu type responsive to whether a menu is
+                displayed on said display, determining a radial
+                menu item selection based on stroke direction
+                when a menu is not displayed, determining a
+                radial menu item selection when a menu is
+                selected and the end point does not reside in a
+                linear menu label and making a linear menu item
+                selection when the end point resides in a linear
+                menu label. <font color="#FF0000">[ok: pie menus
+                have always implemented display premption,
+                determined radial menu item selection based on
+                stroke direction (between endpoints) whether or
+                not the menu was displayed. pie menus behave the
+                same whether or not they were displayed, so they
+                are different than this invention. pie menu
+                overflow items are not linear, but arranged in
+                the same circular layout as the radial portion,
+                because the radial portion can be focused on any
+                group of 8 or fewer items.]</font></li>
+        </ul>
+    </li>
+</ol>
+
+<hr>
+
+<h4>Related U.S. Applications: none </h4>
+
+<h4>Priority Number(s): none </h4>
+
+<h4>Other References:</h4>
+
+<ul>
+    <li>LaLonde et al, &quot;Pie Menus&quot;, Joop, v. 2, n. 1,
+        May/Jun. 1989, pp. 47-54. </li>
+    <li>Callahan et al, &quot;An Empirical Comparison of Pie vs.
+        Linear Menus&quot;, ACM, 1988, pp. 95-100, (with
+        illustrations). </li>
+    <li>Hopkins et al, &quot;Pies: Implementation, Evaluation,
+        and Application of Circular Menus&quot;, UM CS Dept.
+        Tech. Report, 1988, pp. 1-25. </li>
+    <li>Gordon P. Kurtenbach, &quot;An Empirical Evaluation of
+        Some Articulatory and Cognitive Aspects of Marking
+        Menus&quot;, Human-Computer Interaction, 1993, vol. 8,
+        pp. 1-23. </li>
+    <li>Gordon Kurtenbach and William Buxton, &quot;The Limits Of
+        Expert Performance Using Hierarchic Marking Menus&quot;,
+        Interchi '93, Apr. 24-29, 1993, pp. 482-487. </li>
+    <li>G. Kurtenbach, T.P. Moran and W. Buxton, &quot;Contextual
+        Animation of Gestural Commands&quot;, Computer Graphics
+        forum, vol. 13, (1994) no. 5, pp. 305-314. </li>
+    <li>Don Hopkins, &quot;The Design and Implementation of Pie
+        Menus&quot;, Dr. Dobb's Journal, Dec. 1991. </li>
+    <li>Gordon Paul Kurtenbach, &quot;The Design and Evaluation
+        of Marking Menus&quot;, 1993, pp. 1-173. </li>
+    <li>Gordon Kurtenbach and William Buxton, &quot;User Learning
+        and Performance with Marking Menus&quot;, Human Factors
+        in Computing Systems CHI '94, Apr. 24-28, 1994, pp.
+        258-264. </li>
+</ul>
+
+<h4>Agents: none </h4>
+
+<h4>Primary/Assistant Examiners: Breene; John E.;</h4>
+
+<hr>
+
+<p>1</p>
+
+<p>METHODS AND SYSTEMS OF CONTROLLING MENUS WITH RADIAL AND
+LINEAR PORTIONS</p>
+
+<p>BACKGROUND OF THE INVENTION</p>
+
+<p>1. Field of the Invention</p>
+
+<p>The present invention is directed to a method and apparatus
+for producing, controlling and displaying menus that combine
+radial marking menus and linear menus and, more particularly, to
+a system that combines a pattern selectable menu with a location
+selectable menu into a single display.</p>
+
+<p><font color="#FF0000">This hinges on the definitions of
+&quot;pattern selectable menu&quot; and &quot;</font><a
+href="http://work.ucsd.edu:5141/cgi-bin/http_webster?isindex=location&amp;method=exact"><font
+color="#FF0000">location</font></a><font color="#FF0000">
+selectable menu&quot;. Is &quot;pattern selection&quot; the same
+as gesture recognition, looking at the path and the timing of the
+stroke? Is pointing at a statically wedge shaped target region
+considered &quot;location selection&quot; even though the shape
+of the target is non-rectangular and may not coincide directly
+with the label area? I believe that definition applies, so pie
+menus could be said to be &quot;locational&quot;. But pie menu
+selection is defined purely &quot;directionally&quot; by the
+direction between endpoints of the path, which is equivalent to
+dividing the screen area up into &quot;locational&quot; wedge
+shaped targets, but this patent uses the term &quot;directionally
+based selection&quot; to exclude pie menus and refer to marking
+menus, which is vague and inaccurate.]</font></p>
+
+<p>2. Description of the Related Art</p>
+
+<p>Menus <font color="#FF0000">[sic]</font> selection in modern
+user interfaces is a fundamental and frequently used operation.
+In general, the length of time it takes to select from a menu is
+small (seconds or fractions of second). However, because menu
+selection is a high frequency operation in some types of
+applications, reducing the time involved in selecting from a menu
+can result in significant time savings in overall time it takes
+to accomplish a larger task. It is for this very reason that menu
+selection speed up (&quot;accelerator&quot;) techniques like
+&quot;hot keys&quot; and marking menus are popular. </p>
+
+<p>Each accelerator technique has its own advantages and
+disadvantages. For example, hot keys can select from a large set
+of menu items, for example, every key on the keyboard can be used
+as a hot key. However, this is at the cost of the user
+remembering the associations between menu items and keys. Hot
+keys are also not effective if a user is working on a system that
+does not include a keyboard or the user must move between the
+keyboard and another device while operating the interface. For
+example, the user may have to move the same hand from a mouse, to
+the keyboard, and then back to the mouse. </p>
+
+<p>Marking menus is a pop up menu technology that displays menu
+items in a circle, around the cursor whereas traditional menus
+(linear menus) display menu items in a linear fashion, for
+example, top to bottom. <font color="#FF0000">[Here the patent
+defines linear by example: top to bottom. Which implies
+one-dimensional, i.e. left to right. </font><a
+href="http://work.ucsd.edu:5141/cgi-bin/http_webster?isindex=linear&amp;method=exact"><font
+color="#FF0000">Linear</font></a><font color="#FF0000"> according
+to Webster's: 1. Of or pertaining to a line; consisting of lines;
+in a straight direction; lineal. 2. (Bot.) Like a line; narrow;
+of the same breadth throughout, except at the extremities; as, a
+linear leaf. WordNet: linear adj 2: of or in or along or relating
+to a line; involving a single dimension; &quot;a linear
+foot&quot; [syn: {one-dimensional}] [ant: {planar}, {cubic}]]</font></p>
+
+<p>Because of this difference, item selection can be performed
+more rapidly with marking menus than with linear menus. For
+example, a user can select from marking menus by
+&quot;flicking&quot; or making a stroke of the cursor in the
+direction of a desired menu item. Thus, the user does not have to
+wait for the menu to be displayed to select from it. However, as
+the number of items in a marking menu increases, rapid selection
+without popping up the menu becomes difficult because the angular
+difference between menu items becomes small and difficult for the
+user to articulate. To combat this problem, the number of items
+in a marking menus is generally limited to eight or less. <font
+color="#FF0000">[Prior art: scrolling spiral pie menu in NeWS,
+that limited the number of radial items displayed ot 8,
+demonstrated on video tape at BayCHI talk.]</font></p>
+
+<p>What is needed is a combination of a radial marking menu and a
+linear menu in the same display such that the number of items in
+the menu can be increased beyond eight items while still
+permitting rapid selection for the items of the marking menu
+using a marking or stroke pattern and selection of the items of
+the linear menu using a locational method. </p>
+
+<p>SUMMARY OF THE INVENTION</p>
+
+<p>It is an object of the present invention to combine radial
+marking menus with linear menus in the same display. <font
+color="#FF0000">[But it is the object of ActiveX pie menus to
+combine radial pie menus (different from marking menu according
+to Bill Buxton himself), and two dimensional locational menus
+that can be activated as radial pie menus with the same layout,
+by paging with the &quot;page up&quot; and &quot;page down&quot;
+keys, or clicking in the middle of the locational items.]</font></p>
+
+<p>It is another object of the present invention to combine
+marking menu selection techniques with location selection
+techniques. <font color="#FF0000">[Pie menus don't use marking
+menu selection techniques (gesture recognition). What's the
+difference between &quot;marking menu selection techniques&quot;
+and &quot;pattern based menu selection&quot;. Are they the same?]</font></p>
+
+<p>It is an additional object of the present invention to provide
+a menu display in which selection of some items are accelerated. <font
+color="#FF0000">[Prior art. Mac menu keyboard accelerators.
+Scrolling spiral pie menu.]</font></p>
+
+<p>It is also an object of the present invention to provide a
+process that distinguishes between linear (or location) based
+menu selection and pattern-based menu selection. <font
+color="#FF0000">[Linear menus are not necessarily the same thing
+as locational menus. Locational menus may be two-dimensional,
+i.e. non-linear. The term &quot;pattern-based menu
+selection&quot; has not been well defined. I assume it refers to
+gesture recognition and time sensativity, which does not apply to
+pie menus. Is it the same as &quot;marking menu selection
+techniques&quot;? Then why not use one well defined term, instead
+of two undefined ones? I would appreciate it if the language of
+this patent were more precise.]</font></p>
+
+<p>The above objects can be attained by a system that combines a
+radial marking menu, in which item selection is performed by
+marking a menu item with a cursor mark, with a linear menu, in
+which item selection is performed by selection at a particular
+location. The system distinguishes between parts of the display
+in which the linear menu is located and parts of the display in
+which the radial marking menu is located. <font color="#FF0000">[Pie
+menus don't have marking menu parts, and they don't have linear
+menu parts. They do have locational menu parts, but they are not
+linear.]</font></p>
+
+<p>These together with other objects and advantages which will be
+subsequently apparent, reside in the details of construction and
+operation as more fully hereinafter <font color="#FF0000">[triple
+word score!]</font> described and claimed, reference being had to
+the accompanying drawings forming a part hereof <font
+color="#FF0000">[double word score!]</font>, wherein <font
+color="#FF0000">[double word score!] </font>like numerals refer
+to like parts throughout. <font color="#FF0000">[I'm impressed,
+that's very legal sounding. But please don't ever write that way
+in public.]</font></p>
+
+<p>BRIEF DESCRIPTION OF THE DRAWINGS</p>
+
+<p>FIG. 1 illustrates typical hardware of the present invention;</p>
+
+<p>FIG. 2 illustrates a linear or location selection type menu;<font
+color="#FF0000"> [</font><a
+href="http://work.ucsd.edu:5141/cgi-bin/http_webster?isindex=linear&amp;method=exact"><font
+color="#FF0000">Linear</font></a><font color="#FF0000"> does not
+equal locational. Linear is clearly defined in English as
+one-dimensional.]</font></p>
+
+<p>FIG. 3 illustrates a radial marking type menu;</p>
+
+<p>FIG. 4 illustrates submenu selection using a marking menu;</p>
+
+<p>FIG. 5 depicts selection using a marking pattern without
+producing a display;</p>
+
+<p>FIG. 6 shows a combined radial marker <font color="#FF0000">[sic]</font>
+and linear menu according to the present invention;</p>
+
+<p>FIG. 7 illustrates selection operations of the invention;</p>
+
+<p>FIGS. 8-11 comprise flowcharts of the steps of the present
+invention; and <font color="#FF0000">[the pie menu tracking
+algorythms are completely different]</font></p>
+
+<p>FIGS 12 and 13 depict an icon menus and expansion thereof from
+a tool pallet.<font color="#FF0000"> [prior art: pie menus used
+as accellerators for SimCity icon tool menu pallet, distributed
+on the SGI, before Alias had marking menus.]</font></p>
+
+<p>DESCRIPTIONS OF THE PREFERRED EMBODIMENTS</p>
+
+<p>The present invention typically has a hardware configuration,
+as illustrated in FIG. 1, that includes a computer 20 which
+generates and displays menus on a display 22. A user interacts
+with the display 22 through the computer system 20 using an
+interface device, such as a keyboard 24, and a pointing device
+26, such as a mouse. The computer 20 includes the conventional
+hardware necessary to interact with a pointing device 26, such as
+motion detection circuits and button depression detection
+circuits, and the appropriate storage media, such as a hard disk
+or a floppy disk on which the process discussed herein is stored.
+The computer 20 can be any type of computer from a
+personal/portable computer to a main frame computer with a
+typical computer being a workstation type computer that is used
+for high volume production operations in which menu selection is
+a significant portion of the operations performed by a user, such
+as in CAD/CAM and animation operations. The display 22 can also
+be any type of display that is capable of displaying a menu, such
+as a CRT display or a liquid crystal display. The pointing device
+26 can be any type of pointing device including a pen, a mouse, a
+track ball, a track point or a joy stick, either separate from or
+part of the keyboard 24. The display 22 and pointing device 26
+can also be combined into a single device, such as a touch
+sensitive screen.</p>
+
+<p>The present invention combines a radial marking menu with a
+linear menu into a single display where the radial and linear
+portions are associated with each other and displayed
+simultaneously. The present invention allows the menus to be
+selected using the pattern and location techniques of these two
+types of menus. The selection and display arrangement of linear
+and radial menus will be discussed before discussing their
+combination. </p>
+
+<p>A linear menu 20, as illustrated in FIG. 2, is typically a
+linear array of menu items where the number shown in FIG. 2 is
+fourteen items (1-14) but where the array shown is a single
+dimensional array. <font color="#FF0000">[This example is linear
+as well as locational.] </font>The number of items can, of
+course, be less than or greater than 14 <font color="#FF0000">[agree]</font>
+and the items can be arranged in two or more dimensions or even
+in an arbitrary arrangement<font color="#FF0000"> [disagree: the
+term &quot;linear&quot; clearly mean one-dimensional, as shown in
+the example. The term &quot;</font><a
+href="http://work.ucsd.edu:5141/cgi-bin/http_webster?isindex=location&amp;method=exact"><font
+color="#FF0000">location</font></a><font color="#FF0000">al&quot;
+does not imply one-dimensionality, but it has quite a different
+meaning and usage than &quot;linear&quot; (technically refering
+to the style of input tracking rather than the format of display
+layout, and not meaning one dimensional. ), but this paragraph is
+about &quot;</font><a
+href="http://work.ucsd.edu:5141/cgi-bin/http_webster?isindex=linear&amp;method=exact"><font
+color="#FF0000">linear</font></a><font color="#FF0000">&quot;
+menus not &quot;</font><a
+href="http://work.ucsd.edu:5141/cgi-bin/http_webster?isindex=location&amp;method=exact"><font
+color="#FF0000">location</font></a><font color="#FF0000">al&quot;
+menus. You cannot redefine terms of the English language, nor can
+you patent locational menu selection, because of all the prior
+art.]</font> The main feature of a linear menu is the way in
+which it is used to select a desired item. <font color="#FF0000">[The
+main feature is that they are one-dimensional, as </font><a
+href="http://work.ucsd.edu:5141/cgi-bin/http_webster?isindex=linear&amp;method=exact"><font
+color="#FF0000">linear</font></a><font color="#FF0000"> is
+defined in Websters.]</font> <font color="#FF0000">[The following
+is a definition of &quot;locational selection&quot;, not
+&quot;linear selection&quot;, in fact uses the word
+&quot;location&quot; but not &quot;linear&quot;:]</font>
+Typically, a pointer (or cursor) 32, such as an arrow as shown,
+is moved to the <a
+href="http://work.ucsd.edu:5141/cgi-bin/http_webster?isindex=location&amp;method=exact">location</a>
+or area defined by the menu item desired to be selected by
+manipulating the pointing device 26 and the selection is made by
+depressing (or releasing) a button that is typically associated
+with the pointing device 26 but which could be in a separate
+interface device, such as the keyboard 24. the computer 10
+determines the <a
+href="http://work.ucsd.edu:5141/cgi-bin/http_webster?isindex=location&amp;method=exact">location</a>
+of the pointer 32 at the time the button is depressed (or
+released) and if the pointer is within the area defined by a menu
+item, that item is selected. If the pointer is not within any
+areas defined by menu items nothing is selected. <font
+color="#FF0000">[The following incorrectly defines </font><a
+href="http://work.ucsd.edu:5141/cgi-bin/http_webster?isindex=linear&amp;method=exact"><font
+color="#FF0000">linear</font></a><font color="#FF0000"> menus as </font><a
+href="http://work.ucsd.edu:5141/cgi-bin/http_webster?isindex=location&amp;method=exact"><font
+color="#FF0000">location</font></a><font color="#FF0000">al
+menus:]</font> That is, <a
+href="http://work.ucsd.edu:5141/cgi-bin/http_webster?isindex=linear&amp;method=exact">linear</a>
+menus use the <a
+href="http://work.ucsd.edu:5141/cgi-bin/http_webster?isindex=location&amp;method=exact">location</a>
+of the pointer 32 to determine the item selected. <font
+color="#FF0000">[Linear menus could use a pair of arrow keys, a
+knob or slider slider in your other hand, the pitch of your
+voice, or a wheel like on the IntelliPoint mouse, to select
+between the one-dimensional array of items. All of those
+techniques are </font><a
+href="http://work.ucsd.edu:5141/cgi-bin/http_webster?isindex=linear&amp;method=exact"><font
+color="#FF0000">linear</font></a><font color="#FF0000"> but non-</font><a
+href="http://work.ucsd.edu:5141/cgi-bin/http_webster?isindex=location&amp;method=exact"><font
+color="#FF0000">location</font></a><font color="#FF0000">al,
+proving that linear and locational menus are not the same.]</font></p>
+
+<p>If the user depresses (or releases) the selection button while
+the pointer 32 is positioned over Menu Item 1, as shown in Fig.
+2, Menu item 1 would be selected. Using a linear menu <font
+color="#FF0000">[wrong: you mean a locational menu]</font>
+requires that the user position the pointer 32 in the area of the
+display defined by the item to be selected. This can take a
+considerable amount of time for the user and accurate positioning
+is required. The accurate positioning is even more critical when
+the item is an icon that can be rather small. </p>
+
+<p>Radial menus include two types: pie menus and marking menus.
+Pie menus are typically used in item selection using the location
+principles of linear menus as discussed above.<font
+color="#FF0000"> [This is true given the definition of location
+as meaning pointing at static areas, no matter what their shape.
+This statement concedes the fact that locational and linear menus
+are different, because pie menus are clearly locational, yet not
+linear.]</font> Marking menus operate on the principle of the
+direction of the cursor or pointer motion as being the basis for
+item selection. <font color="#FF0000">[So do pie menus. Operating
+on the primciple of the direction of cursor motion does not
+exclude a menu from being locational, as long as the area
+locations are defined by the direction, as with pie menus.]</font>
+Marking is a menu selection operation which works as follows. A
+user activates the selection indicator of the pointing device 26,
+such as by pressing down on the screen with a pen or holding down
+the button on a mouse and waits for a short interval of time
+(approximately 1/3 second). <font color="#FF0000">[Pie menus
+allow you to click (press and release) to see the menu
+instantly.]</font> A radial menu 40, such as illustrated in FIG.
+3, then appears (&quot;pops-up&quot;) directly under the tip of
+the pen 52. A user then highlights an item by keeping the pen
+pressed <font color="#FF0000">[Pie menus allow you to
+&quot;click&quot; a menu up and select without keeping the pen
+pressed (holding the button down).]</font> and making a stroke 42
+towards the desired item. The stroke 42 is created by the
+computer constantly redrawing a straight line between the center
+44 of the menu 40 and the current location of the pointer (that
+is, the stroke 42 behaves like a &quot;rubber band line&quot;
+between the center of the menu and the pointer). <font
+color="#FF0000">[Pie menus don't draw a rubber band line.]</font>
+The computer 20 highlights a particular item when the pointer
+moves into the angular range associated with that menu item (for
+example, angle range 46, associated with Menu Item 1 in FIG. 3).
+If the item has no submenu, the highlighted item can be selected
+by lifting the pen. If the item does have a sub-menu, and the
+user stops moving the pointer, the submenu is displayed with the
+center 48 of the new menu under the pen 52 (see FIG. 4). <font
+color="#FF0000">[pie menus only select submenus when you click,
+not when you stop moving the cursor.]</font> The user then
+continues, from the new center 48, selecting the newly displayed
+sub-menu by providing another stroke 50 with the pen 52. Lifting
+the pen 52 will cause the current series of highlighted items to
+be selected. In the example of FIG. 4 the items selected are
+&quot;Groceries&quot; in the main menu 54 and &quot;Fruit &amp;
+Veg&quot; in the submenu 56. The menus are then removed from the
+screen. At any time a user can indicate &quot;no selection&quot;
+of the submenu 56 by moving the pen back to the center (48) of
+the submenu before lifting, or change the selection by moving the
+pen to highlight another item before lifting. Finally, a user can
+&quot;back-up&quot; to a previous menu by pointing to its center
+44. </p>
+
+<p>Another, faster, was to make a selection without popping up
+the menu is by drawing a mark 58 as illustrated in FIG. 5. A mark
+can be drawn by pressing the pen down and immediately moving. The
+direction of the mark 58 dictates the particular item selected
+from the menu. In the present invention if only a mark is made,
+as will be discussed in more detail later, and the menu is not
+allowed to pop-up, the system interprets the mark as if the
+linear portion of the present invention does not exist. This is
+called &quot;marking&quot; mode as opposed to the
+&quot;menuing&quot; mode when the combined marking and linear
+menu is displayed which will be discussed in more detail later.<font
+color="#FF0000"> [This is a new definition of &quot;marking&quot;
+mode. Previously published papers by Kurtenback and Buxton
+defined &quot;marking&quot; mode without any reference to
+&quot;linear&quot; menu items, as inhibiting the display of the
+pop-up menu as long as the cursor is moving. They made the
+incorrect distinction that &quot;pie menus&quot; did not
+implement display inhibition (their inaccurate definition was
+that a pie menu was a radial menu that always popped up). So
+their original distinction between marking menus and pie menus
+was based on a misunderstanding of pie menus, as I have
+implemented (they refered my published papers, but evidentally
+without ever trying out the freely available software, or they
+would not have made that mistake). I believe the distinction
+between marking menus and pie menus is not in the display
+premption, but in that marking menus attempt to perform gesture
+recognition, and look at the shape and timing of the intermediate
+points along the path. The linear portion of the menu and the
+associated input tracking quirks are embellishments of marking
+menus, but not essential features that define marking menus. This
+invention describes marking menus with linear portions, and tries
+to confuse the definitions of linear and locational. My ActiveX
+pie menus are pie menus (radial, but not marking) with locational
+(but not linear) portions, layed out in reading order in groups
+of 8 or fewer, that you can page the radial portion between.] </font></p>
+
+<p>Thus, marking menus allow items to be selected in two
+different ways., Using the method of FIG. 4 radial menus can be
+sequentially displayed and selections made. The method of FIG. 5
+uses marking without menu display to make the same selection. The
+first method is good when the user is unfamiliar with the menu.
+The second method is good when the user is familiar with the menu
+and wants to avoid waiting for the display of the menu. <font
+color="#FF0000">[Pie menus allow clicking up the menu instantly
+so users unfamiliar with the menu are never forced to wait.]</font></p>
+
+<p>Marking menus avoid some of the problems of hot keys. A user
+does not have to remember the association between keys and menu
+items. The user only needs to remember the spatial layout of menu
+items. Typically users very quickly learn the spatial location of
+menu items, especially for frequently used commands. Marking
+menus also do not require a keyboard for operation. <font
+color="#FF0000">[They require you to press control and shift to
+invoke them in Alias, which users on the net have complained
+about. ActiveX pie menus fully support any mouse button and
+keyboard navigation and operation.]</font> However, because human
+capability is limited in the accuracy in which angles can be
+drawn, the number of menu items in marking menus is generally
+limited to eight items.<font color="#FF0000">[Prior art:
+scrolling spiral pie menus.]</font></p>
+
+<p>In many situations modern user interfaces use menus with more
+than eight items. For example, the number of items in pop-up
+menus in the ALIAS V6 package ranges from 8 to 15 items, with an
+average of 12.75 items per pop-up menu. Higher number of items
+can be used in marking menus by making the menus hierarchic. In
+this case rapid menu selection requires a zig-zag type line with
+pauses rather than just a simple stroke. For example, a 64 item
+menu can be made up of an eight item menu where each item leads
+to another eight item submenu. Thus, if a user interface designer
+wishes to convert an application which uses linear menus into one
+which uses marking menus, the designer must convert any menu that
+takes more than eight items into an hierarchic menu. This
+conversion process requires extra work and linear menu items may
+not decompose naturally into hierarchic categories.</p>
+
+<p>The present invention combines marking menus and linear menus
+into a single menu 60, as illustrated in FIG. 6, such that
+converting linear menus into a marking menu does not require the
+decomposition of menu items into categories. In the invention up
+to the first eight items of the traditional linear menu that are
+the most highly selected are mapped directly to a marking menu
+portion 62. The additional (&quot;overflow&quot;) items are
+mapped to a linear menu portion 64, which is displayed at the
+same time the marking menu portion 62 is displayed. The linear
+portion 64 is shown below the marker <font color="#FF0000">[sic]</font>
+portion 62, however, the linear portion position can be varied as
+desired as long as it appears simultaneously on the same display.</p>
+
+<p>The present invention, as depicted in FIG. 6, has the
+following advantages. First, as stated before, conversion of
+linear menus to this format is simple. No decomposition into
+hierarchic categories is needed and more than eight item <font
+color="#FF0000">[sic]</font> per menu can be used. Second,
+accelerated selection can be performed on the first eight items,
+such that time savings can be realized over traditional linear
+menus. Third, because some of the items in the meun 60 are laid
+out side by side as opposed to top to bottom, the overall height
+of menu 60 takes up approximately the same screen space as a
+traditional linear menu and there fore this new menu 60 can be
+displayed at the same location as tradition <font color="#FF0000">[sic]</font>
+linear menus (for example, the menu can be pop-up or pop-down,
+etc.).</p>
+
+<p>The invention has some characteristics different from
+traditional linear menus. First, the user must pause to display
+the menu before selecting an item from the linear portion 64 of
+the menu. <font color="#FF0000">[This is not the case with pie
+menus: pausing is allowed, but never required, and doesn't effect
+tracking, only feedback.]</font> This is not a great disadvantage
+since these items are by definition supposed to be infrequently
+used commands. <font color="#FF0000">[Arguable. Good research
+topic. From my experience with window managers and SimCity, there
+are usually more than 8 frequently used commands, and I believe
+it's important never to require the user to pause.] </font>If the
+position where the menu pops-up is very close the <font
+color="#FF0000">[sic] </font>edge of the screen, there may not be
+enough room to select some of the items from the radial portion
+62 of menu using a flick. For example, suppose the menu 60 pops
+up when a user presses the mouse button down right in the top
+left corner of the screen. At this point there is no room to
+&quot;flick&quot; the cursor up or to the left to select some of
+the menu items. <font color="#FF0000">[Pie menus have always
+solved the screen edge problem by offsetting the menu to fit on
+the screen, and offsetting the cursor by the same amount, without
+losing any cursor motion between the button down and the
+(deferred) pop-up timer event. I believe it's important to
+properly solve the screen edge problem instead of dismissing it
+as the following statement does:]</font> In practice, this is not
+a serious problem since there are very few situations where a
+menu is popped up right along the edge for<font color="#FF0000">
+[sic]</font> the screen. <font color="#FF0000">[Wrong: Ever heard
+of a Mac &quot;menu bar&quot; or Windows &quot;tool bar&quot;?]</font>
+Also, the amount of room needed to flick can be very small. <font
+color="#FF0000">[There is no room at all to flick if you moved
+the cursor until it hit the screen edge, in order to use the menu
+bar (or tool bar). Bruce Tognazini points out in his &quot;100
+mile high menu bar&quot; essay that Fitts law explains why the
+menu bar is so easy to hit: the screen edge condition makes it a
+very tall target, so people can quickly move the cursor up until
+it hits the top of the screen, then click to pop up a menu. So
+it's important not to punt on the screen edge problem.]</font>
+Finally, the radial portion 62 of menu 60 represents a grouping
+of menu items that is based on frequency of selection. In linear
+menus, items are generally grouped together based on function.
+Therefore, the conversion of this new menu system might require
+rearrangement of items in a menu. Fortunately, the particular
+grouping of menu items has little value once a user becomes
+familiar with a menu layout and therefore this is not a serious
+problem in the long run. <font color="#FF0000">[I disagree, I
+think the grouping has an important effect on long term
+usability. What if a window manager or SimCity were randomly
+grouped, instead of logically?]</font> </p>
+
+<p>The creation of such a combined menu requires that a displayed
+menu 70, as illustrated in FIG. 7, be divided into different
+regions. <font color="#FF0000">[Here is the definition of
+&quot;linear region&quot;:]</font> In the linear region which is
+defined by each of the areas of the individual menu items,
+&quot;display buttons&quot; or selection regions 72 are defined. <font
+color="#FF0000">[Here is the definition of &quot;marking
+region&quot;:]</font> In the marking region, which is all of the
+display outside the display buttons 72 and 73, the selection
+regions are defined by angular ranges 74. During operation if a
+stroke or mark, such as stroke 76, has an end point 78 that is
+within a linear selection region 72 or within a label 73 (and the
+pen is lifted at that point), the item of the end point 78 is
+selected which in this example is Item 5. If a stroke 80 is in a
+region of the marking menu portion, the item selected is the item
+of the coinciding range or wedge which in this particular example
+is Item 4. If a stroke 82 ends in a <font color="#FF0000">[Here
+is an undefined term:]</font> marker <font color="#FF0000">[sic]</font>
+region 74 after crossing one or more linear regions 72, the item
+selected is the item of the coinciding wedge or <font
+color="#FF0000">[Undefined term again:]</font> marker <font
+color="#FF0000">[sic]</font> region which in this particular
+example is item 3. That is, whenever the end point of the stroke
+does not lie within a linear region 72 (or label 73), the
+coinciding or corresponding <font color="#FF0000">[Undefined term
+again:]</font> marker <font color="#FF0000">[sic] </font>region
+item is selected. A radial menu label can fall outside an angular
+range associated with that label, however, pointing to a menu
+item overrides the angular ranges. <font color="#FF0000">[Not the
+case with pie menus.]</font> For example, a portion of Menu Item
+2 (the area of the label for Item 2) in FIG. 6 can lie, depending
+on how the angular ranges of each item are defined, in the
+angular range for Menu Item 3. However, pointing directly to the
+label of Menu Item 2 will highlight it even if the pointer is in
+the angular range of Menu Item 3. Linear menu items, such as 72
+in Fig. 7, have no &quot;angular range&quot; features and the
+user must position the pointer directly over the label for the
+item to be selected. </p>
+
+<p>The invention behaves differently from the description above
+when the user does not display the menus but draws a mark. <font
+color="#FF0000">[Pie menus do not behave differently during
+&quot;mouse ahead&quot;, as described here.]</font> In this case,
+the mark is interpreted as if the linear menu items do not exist.
+For example, if a mark like 76 were drawn this would not result
+in the selection of linear menu item 5, but in radial item menu
+3. This has the advantage that a user can quickly select radial
+menu items with a quick mark (a &quot;flick&quot;) without
+accidentally selecting linear menu items. </p>
+
+<p>The present invention is directed to the combination of radial
+menus and linear menus in the same display. <font color="#FF0000">[This
+patent only claims to combine &quot;radial menus&quot; and
+&quot;linear menus&quot;. The ActiveX pie menu implementation
+does not infringe on this claim, since it combines &quot;radial
+pie menus&quot; and &quot;</font><a
+href="http://work.ucsd.edu:5141/cgi-bin/http_webster?isindex=location&amp;method=exact"><font
+color="#FF0000">location</font></a><font color="#FF0000">al
+menus&quot;, which are distinct from </font><a
+href="http://work.ucsd.edu:5141/cgi-bin/http_webster?isindex=linear&amp;method=exact"><font
+color="#FF0000">linear</font></a><font color="#FF0000"> menus,
+according to Webster's dictionary.]</font> If the invention were
+to follow the typical rules for menu selection in the prior art
+this would mean that all menu selections (either by displaying a
+menu or by drawing a mark) would be based on the location of the
+cursor at the end of the stroke. <font color="#FF0000">[Pie menus
+follow typical rules by this definition, i.e. they are
+&quot;locational&quot;.]</font> This in turn would result in
+selection errors when a user tries to select from the menu of the
+present invention quickly. <font color="#FF0000">[I'd like to see
+a scientific study that supports this claim, or even a users
+manual that documents it.]</font> Thus, the advantage and
+distinction of the present invention is apparent. <font
+color="#FF0000">[Arguably. But this patent has staked out a
+territory that Alias intends to legally protect (by urinating, if
+one interprets the term &quot;</font><a
+href="http://work.ucsd.edu:5141/cgi-bin/http_webster?method=exact&amp;isindex=marking&amp;db=*"><font
+color="#FF0000">marking</font></a><font color="#FF0000">&quot; in
+its </font><a
+href="http://work.ucsd.edu:5141/cgi-bin/http_webster?method=exact&amp;isindex=micturate&amp;db=*"><font
+color="#FF0000">micturational</font></a><font color="#FF0000">
+sense, as practiced by territorial canines). So the definite
+legal perils of treading on that &quot;marked&quot; territory far
+outweigh any subtle advantages, proven or not.]</font></p>
+
+<p>The operation of the process of determining the selection is
+illustrated in the flowcharts of FIGS. 8-11. Typically such a
+process is interrupt driven with interrupts occurring based on an
+interrupt time or based on events, such as the depression/release
+of a mouse button or the detection of mouse movement. As can be
+seen from a visual review of FIGS 8-11 the operations performed
+begin with an exit from a wait state 120 and return to this state
+120. The exit from the wait state is caused by an event, which
+event is checked to determine the type if event as discussed in
+more detail below. The operations can generally be broken into
+pen-down -- FIG. 8, pen-drag -- FIG.9, pen-still -- FIG. 11 and
+pen-up -- FIG. 11.</p>
+
+<p>The pen-down operation of FIG.8 first checks 122 to determine
+whether the mouse button down event has occurred. If not, the
+system returns to the wait state 120. Otherwise, <font
+color="#FF0000">[Definition of &quot;marking menu mode&quot; or
+&quot;marking mode&quot;:]</font> the mode is set 124 to the
+marking menu mode and the menu selection is set 126 to the
+starting or highest menu in the hierarchy. A system timer is then
+set 128 to ensure that the system detects that the pen/mouse is
+no longer moving or is still. The current position of the cursor
+and the time are then recorded 120. </p>
+
+<p>In the pen-drag operation the first check performed, as
+depicted in FIG. 9, is to determine 140 whether the event of the
+mouse moving while the button is down has occurred. If not, again
+the system returns to the wait state 120. If so, a check 142 is
+made of the distance of movement of the cursor or pointer against
+a movement threshold. If the threshold has been exceeded the
+timer is reset 144. In both cases the next step is a
+determination 146 concerning the mode. If the mode is not the <font
+color="#FF0000">[Use of defined term:]</font> marking mode, the
+item of the particular location of the cursor or pointer is
+highlighted and the item is recorded 150 as the current choice.
+If the mode is the <font color="#FF0000">[Use of undefined term:]</font>
+marker <font color="#FF0000">[sic]</font> mode, the current
+cursor location and the time is recorded. </p>
+
+<p>In the pen-still operation (FIG. 10), the first check 160 is
+to determine whether the timer event has occurred, if not, the
+wait state 120 is entered. In this operation the system also
+checks 162 on the mode. In the <font color="#FF0000">[Use of
+undefined term:]</font> marker <font color="#FF0000">[sic]</font>
+mode the mode is set 164 to the menu mode and the mark is
+replaced 166 by the appropriate menus as previously discussed.
+The time is then set 168 and the wait state is entered. When not
+in the <font color="#FF0000">[Use of undefined term:] </font>marker
+<font color="#FF0000">[sic]</font> mode, the system sets 170 the
+timer and determines 172 whether the cursor is in the center of
+the parent menu. If so, the child menu is removed 174 from the
+display. If not in the center of the parent menu, a determination
+176 is made as to whether the position is over a label menu item.
+If not, a determination 178 is made as to whether the cursor is
+beyond the edge of the radial menu. If it is beyond the edge, a
+determination 180 is then made as to whether the item has a
+submenu. If a submenu exists for the item, the submenu is
+displayed 182 and the submenu is made 184 the current menu. </p>
+
+<p>The pen-up operation as depicted in FIG. 11 performs the item
+selection determination. The system determines 192 whether the
+mouse button up event has occurred and if it is up, stops 194 the
+timer. If the current mode is determined 194 not to be the <font
+color="#FF0000">[Use of defined term:] </font>marking mode, the
+menus are all erased 196 and the selection is made 198 based on
+the recorded menu choices. If the mode is the <font
+color="#FF0000">[Use of undefined term:] </font>marker <font
+color="#FF0000">[sic]</font> mode, the current cursor position
+and time is recorded 200. A line is then drawn 202 from the <font
+color="#FF0000">[sic]</font> between the previous and current
+cursor positions. The mark is then erased 204, the saved
+positions and times are used to determine 206 the menu choices
+from the mark and the selection is executed 198.</p>
+
+<p>It is important that an implementation take certain
+characteristics of typical window operating systems, with which
+the invention is typically used, into account as well as
+accounting for how such operating systems interface with
+applications. One problem is that many operating systems do not
+issue an event when a cursor or pointer moved by a pointing
+device stops moving and the velocity drops to zero. Another
+problem is that some systems will not relinquish control unless
+an interrupt is generated. As a result, for such systems the
+implementation must include a provision for periodically sampling
+pointing device (cursor) position, such as by including timer
+interrupts, so that the various steps discussed above will work
+properly. Some operating systems do not include provisions for
+saving a portion of a screen into which a menu such as that of
+the present invention is &quot;popped.&quot; In such systems the
+implementation needs to provide for saving and restoring the
+portion of the display over written by the pop-up menu when or
+after the particular selection by the user is made. <font
+color="#FF0000">[Either that or be able to repaint the area, like
+every window system can.]</font> Because of such problems it is
+preferred that the invention be implemented in a XWINDOWS <font
+color="#FF0000">[sic]</font> system, such as available from
+Silicon Graphics, Inc. <font color="#FF0000">[The proper name is
+&quot;The X Window System&quot;, not &quot;XWINDOWS&quot;. And
+no, the X Window System is not at all preferred. It does not
+provide timer events -- the operating system or toolkit services
+must be used instead; the support for X11 save-behind windows is
+optional and an X server may well choose not to implement it; in
+fact, many SGI X11 servers don't, because of hardware
+constraints; SGI workstations do however provide an overlay plane
+that is ideal for popping up menus, but the X toolkit does not
+support it, and programming an X11 widget to use it is very
+difficult. I have implemented pie menus on the SGI workstation in
+two different window systems: 4Sight (SGI's own hybrid NeWS and
+X11 server) and TCL/Tk on standard X11, as well as the previous
+version of the window system X10, and X11 was by far the most
+difficult of the systems to use for the task. NeWS supported
+timer events directly, so I did not have to resort to interrupts,
+and it allowed me to easily access the overlay plane to draw the
+popup menus, so there was no need for save-behinds, which the SGI
+window system did not support anyway. Because of the design of
+SGI's graphics accellerator, reading bits back from the screen to
+implement save-behind windows was very inefficient, and it's
+usually much faster to redraw instead. However, SGI workstations
+do have hardware overlay planes, which are perfect for pop-up
+menus and interaction feedback; it's just that X11 makes them
+very difficult to access. This patent makes no mention of popping
+up menus in the overlay plane, and I suspect that's because X11
+made it too difficult, which is a shame, because it's a very well
+known and useful technique to ignore. From my direct experience
+with solving these very problems on SGI's own window systems, I
+find it absurd that somebody would &quot;prefer&quot; to
+implement pop-up menus of any kind on X11, especially SGI's
+version of X11. For more detailed information, or if you don't
+fully appreciate the absurdity of the claim that
+&quot;XWINDOWS&quot; is &quot;preferred&quot;, see &quot;</font><a
+href="http://www.catalog.com/hopkins/unix-haters/x-windows/disaster.html"><font
+color="#FF0000">The X-Windows Disaster</font></a><font
+color="#FF0000">&quot; and &quot;</font><a
+href="http://www.catalog.com/hopkins/unix-haters/x-windows/i39l.html"><font
+color="#FF0000">Window Manager Flames</font></a><font
+color="#FF0000">&quot; that I wrote, as well as Tom Davis's
+embarrassing &quot;</font><a
+href="http://www.catalog.com/hopkins/unix-haters/tirix/embarrassing-memo.html"><font
+color="#FF0000">Software Usability</font></a><font
+color="#FF0000">&quot; memo leaked from SGI, and Drew Olbrich's </font><a
+href="http://www.catalog.com/hopkins/unix-haters/tirix/audio-panel.html"><font
+color="#FF0000">comments on the Irix Audio Panel</font></a><font
+color="#FF0000">, complaining that pulldown menus on the SGI are
+not being displayed in the overlay planes.]</font></p>
+
+<p>Additional details concerning the preferred implementation of
+the process depicted by FIGS. 8 and 11 are set forth in
+pseudocode included herein as an Appendix. It is preferred that
+the process as described herein be implemented in a language such
+as C. However, any language suitable for user interface display
+generation and processing with a pointing device can be used. </p>
+
+<p>The invention has been described with respect to examples that
+depict menus with text labels. However, in many cases the
+preferred mode of display is to use icons. An example of an icon
+menu that includes radial as well as linear menu items that are
+arranged in a three-column array is illustrated in FIG. 12. In
+this example eight icons 210-224 are shown in the marking menu
+portion 62 arranged around a center 226 at which a pointer is
+located. The linear or location selection portion 64 includes six
+icons 228-238. This menu is selected in the same way a the text
+label menu previously described with the user being required to
+understand the meaning of the icons. The linear menus can be
+arranged in a two dimensional arrangement as shown in FIG. 12 and
+the linear menu can be arbitrarily located at any location around
+the radial menu that is desired depending on where the radial
+menu actually pops up, something generally decided in the
+original design of the menu. </p>
+
+<p>FIG. 13 illustrated icon sets 250-264 of a tool box 266 and
+the expansion of the tool pallet 268 of a selected one of the
+tool sets 252 with the pointer being positioned at the center of
+the pallet when expanded allowing continued marking or location
+dependent selections from the center of the pallet. This
+illustrates that the pallet can be expanded from a small and
+generally hard to decipher icon display representation. In
+addition, the marking selection process can be used to select
+icons from the small representations of the icons on the left in
+this figure even when the icons have not been popped-up or
+expanded to full size, when they might not be
+&quot;readable&quot; and when the user would have to remember
+which icon represents which selection.</p>
+
+<p>The menu items shown and discussed herein have included text
+labels and icons, however, other types of menu items such as
+moving pictures, symbols, sound, etc can be substituted. The
+invention can also be used with any type of menu in a variety of
+contexts, such as a tool pallet, pulldown menu and object hot
+spots. The stroke or &quot;ink trail&quot; or &quot;rubber band
+line&quot; also need not be displayed. The number of items in
+each portion of the menu can vary and the items can be in any
+desired arrangement. <font color="#FF0000">[This contradicts the
+definition of &quot;</font><a
+href="http://work.ucsd.edu:5141/cgi-bin/http_webster?isindex=linear&amp;method=exact"><font
+color="#FF0000">linear</font></a><font color="#FF0000">&quot;.]</font></p>
+
+<p>The many features and advantages of the invention are apparent
+from the detailed specification and, thus, it is intended by the
+appended claims to cover all such features and advantages of the
+invention which fall within the true spirit and scope of the
+invention. Further, since numerous modifications and changes will
+readily occur to those skilled in the art, it is not desired to
+limit the invention to the exact construction and operation
+illustrated and described, and accordingly all suitable
+modification and equivalents may be resorted to, falling within
+the scope of the invention. <font color="#FF0000">[I arrived at
+paging pie menus through my own prior research years ago into
+scrolling pie menus, that limit the number of items to 8, and
+allow you to stir around the center to reveal the rest of the
+hidden items. I later refined scrolling pie menus into paging pie
+menus, that page the pie menu portion between groups of 8 items,
+that are formatted in the same two-dimensional (non-linear)
+layout as the pie portion, and use locational selection.]</font></p>
+
+<hr>
+
+<p>APPENDIX</p>
+
+<p>Marking menus with overflow items pseudo-code algorithm.</p>
+
+<p>Assumed system configuration:</p>
+
+<p>Assume we have an event based input system. Three types of
+events are reported to the application:</p>
+
+<p>1) the mouse button being pressed down</p>
+
+<p>2) the mouse location changing when the mouse button is down</p>
+
+<p>3) the mouse button being released</p>
+
+<p>Assume we have a system capable of scheduling timer interrupts
+with at least a 1/10 of a second frequency. </p>
+
+<p>When events of type 1, 2, and 3 occur the procedures
+MMpendown, MMpendrag, MMpenup are respectively called. The
+current mouse x, y location is passed into each of these
+procedures. When a timer interrupt occurs a procedure called
+MMpenstill is called.</p>
+
+<p>Notes on pseudo-code conventions:</p>
+
+<p>If a subroutine is used more than once, its first occurrence
+in the pseudo-code consists of an english <font color="#FF0000">[sic]</font>
+description followed by a name for the procedure in brackets.
+Subsequent uses of the subroutine simply use its name.</p>
+
+<p>Some pseudo-code lines are high-level descriptions of more
+complicated subroutines. These lines may be followed by a name
+for the routine in brackets. A more detailed pseudo code
+description for the routine is given later. </p>
+
+<p>Notes of variables. PAUSETIME is a length of time user must
+hold the mouse to trigger the display of the menu. In practice
+PAUSETIME is approximately 1/3 second. JITTERTOLERANCE is
+approximate <font color="#FF0000">[sic]</font> 5 pixels. </p>
+
+<p>Comments for explanation are enclosed in by <font
+color="#FF0000">[sic]</font> &quot;[]&quot; </p>
+
+<hr>
+
+<p>MMpendown(x, y)</p>
+
+<blockquote>
+    <p>Set the current mode to be MARKING<br>
+    Set the current menu to be the root or starting menu<br>
+    Schedule a timer interrupt in PAUSETIME (Starttimer)<br>
+    Record x, y position as first point in the mark, and time
+    this position occured. <font color="#FF0000">[sic]</font> </p>
+</blockquote>
+
+<p>MMpendrag(x, y)</p>
+
+<blockquote>
+    <p>If the x,y position has moved a &quot;significant
+    amount&quot; in from its last position (CursorMoved?)</p>
+    <blockquote>
+        <p>Unschedule the timer interrupt (Stoptimer)<br>
+        Starttimer</p>
+    </blockquote>
+    <p>If current mode is MARKING</p>
+    <blockquote>
+        <p>Save the x,y position and the time this position
+        occured <font color="#FF0000">[sic]</font><br>
+        Draw a line segment from previous x,y location to the
+        current x,y location</p>
+    </blockquote>
+    <p>else</p>
+    <blockquote>
+        <p>Hilite the menu item which is associated with the x,y
+        location (Menuchoice)<br>
+        Record this menu item as being the choice for the current
+        menu</p>
+    </blockquote>
+</blockquote>
+
+<p>MMpenstill(x, y)</p>
+
+<blockquote>
+    <p>If current mode is MARKING</p>
+    <blockquote>
+        <p>Stoptimer<br>
+        Set the current mode to MENUING<br>
+        Replace the mark with menus (ReplaceMark)<br>
+        Starttimer</p>
+        <p>If current position is in a parent menu center</p>
+        <blockquote>
+            <p>Undisplay submenus till you reach the parent menu
+            whose center is being pointed to</p>
+        </blockquote>
+        <p>else if the current x,y position is over a menu label
+        or beyond the edge af <font color="#FF0000">[sic]</font>
+        the current menu radius and the currently selected menu
+        item has a sub-menu</p>
+        <blockquote>
+            <p>display the submenu of the currently selected item<br>
+            Make the submenu the current menu</p>
+        </blockquote>
+    </blockquote>
+</blockquote>
+
+<p>MMpenup(x, y)</p>
+
+<blockquote>
+    <p>Stoptimer</p>
+    <p>If current mode is MARKING</p>
+</blockquote>
+
+<blockquote>
+    <blockquote>
+        <p>Save the x,y position<br>
+        Draw a line segment from previous x,y location to the
+        current x,y location<br>
+        Remove all drawn line segments from the screen<font
+        color="#FF0000"> [Gee that last one we drew didn't last
+        long, did it? Hope the computer's slow enough the user
+        can see the flicker.]</font><br>
+        Use the saved x,y positions to determine the menu choices
+        associated with the mark (SelectionfromMark)</p>
+    </blockquote>
+    <p>else <font color="#FF0000">[this was indented to the right
+    in the patent, but there was no similarly indented if to
+    match it with, so I assumed a typographical error and
+    indented this and the following line back, which might change
+    the meaning of the program, but it was wrong anyway.]</font></p>
+    <blockquote>
+        <p>Remove the displayed menus from the screen</p>
+    </blockquote>
+    <p>Execute the menu choices<br>
+    MenuChoice</p>
+    <p>If the cursor is directly over one of the menu item labels
+    [check both the radial portion of the menu and the overflow
+    potion] [this step is critical to the algorithm. It makes
+    selection when the menu is displayed behave differently from
+    selection by drawing a mark. See comment *** below for how
+    selection by a mark is determined]</p>
+    <blockquote>
+        <p>then the menu choice is that menu item <font
+        color="#FF0000">[indented for clarity]</font></p>
+    </blockquote>
+    <p>else if the cursor is in the center of the radial menu</p>
+    <blockquote>
+        <p>then there is no menu choice <font color="#FF0000">[indented
+        for clarity]</font></p>
+    </blockquote>
+    <p>else</p>
+    <blockquote>
+        <p>the choice is the menu item associated with the radial
+        wedge the cursor is in. <font color="#FF0000">[indented
+        for clarity]</font></p>
+    </blockquote>
+</blockquote>
+
+<p>SelectionFromMark</p>
+
+<blockquote>
+    <p>If the mark is very small (length &lt; size of the center
+    graphic)</p>
+    <blockquote>
+        <p>then no selection was made <font color="#FF0000">[indented
+        for clarity]<br>
+        [assuming return from this function, or &quot;else&quot;
+        before next &quot;if&quot;, since the rest of the code
+        should not be executed, but that isn't stated]</font></p>
+    </blockquote>
+    <p>If the menu structure is only 1 level deep</p>
+    <blockquote>
+        <p>then using the starting point of the mark and the
+        ending point determine which radial wedge the endpoint is
+        in, The item associated with that wedge is the choosen <font
+        color="#FF0000">[sic]</font> item</p>
+    </blockquote>
+    <p>else</p>
+    <blockquote>
+        <p>Determine bends and pauses along the marks that
+        correspond to possible transitions from menu selections
+        to submenu selections (GetArticulationPoints)<br>
+        From this series of points determine the series of menu
+        item selections made based on the radial wedges only [***
+        this is the key to algorithm: marks are analyzed as if no
+        overflow items are present in the menus]</p>
+    </blockquote>
+</blockquote>
+
+<p>GetArticulationPoints</p>
+
+<blockquote>
+    <p>Using the list of points and times recorded as the mark
+    was being made, find points where the user paused for at
+    least 1/2 second</p>
+    <p>If the number of pause points is greater than the maximum
+    depth the menu structure </p>
+    <blockquote>
+        <p>consider the mark a scribble and return no
+        articulation points. </p>
+    </blockquote>
+    <p>If there are less pause points than the maximum menu depth
+    + 1</p>
+    <blockquote>
+        <p>Find the angle changes along the mark that are greater
+        then 22.5 degrees [22.5 degrees is 1/2 of 45 degrees
+        which is the angular difference between adjacent wedges.
+        Therefore a change of at least 22.5 degrees in line
+        direction indicates the user meant to select from
+        different wedge in a submenu] <font color="#FF0000">[or
+        that they simply jittered or made a mistake]</font></p>
+    </blockquote>
+    <p>Use the first maximum menu depth - 1 of them as the
+    articulation points</p>
+</blockquote>
+
+<p>ReplaceMark</p>
+
+<blockquote>
+    <p>GetArticulationPoints<br>
+    For each articulation point determine the series of menu
+    items selection based on radial wedge only.<br>
+    Display those menus each centered at the corresponding
+    articulation points.</p>
+</blockquote>
+
+<p>CursorMoved?</p>
+
+<blockquote>
+    <p>Return true if ABS(previous x location - current x
+    location) + ABS(previous y location - current y location)
+    &gt; JITTERTOLERANCE</p>
+</blockquote>
+
+<hr>
+
+<p>What is claimed is:</p>
+
+<ol>
+    <li>A display process, comprising:<ul>
+            <li>displaying a menu comprising a radial marking
+                menu portion and a linear location menu portion;</li>
+            <li>determining whether a stroke by a pointing device
+                has an end point in a linear location selection
+                region indicating selection of a linear location
+                menu item corresponding to the linear selection
+                location region; and</li>
+            <li>determining a corresponding pattern selection
+                region when a stroke direction is not in the
+                linear location selection region and indicating
+                selection of a radial marking menu item
+                associated with a pattern selection region.</li>
+        </ul>
+    </li>
+    <li>A process as recited in claim 1, wherein the menu
+        includes at least one selectable linear location menu
+        item.</li>
+    <li>A display process, comprising:<ul>
+            <li>determining whether a menu is being displayed;</li>
+            <li>determining a menu selection responsive to a
+                stroke direction if the menu is not being
+                displayed;</li>
+            <li>determining whether the stroke has an end point
+                in a menu item label when the menu is displayed
+                indicating selection of a menu item corresponding
+                to the menu item label;</li>
+            <li>determining a corresponding pattern selection
+                region when the stroke end point is not in the
+                menu item label and when the menu is displayed,
+                and indicating selection of a radial marking menu
+                item corresponding to the pattern selection
+                region.</li>
+        </ul>
+    </li>
+    <li>A menu selection system, comprising:<ul>
+            <li>a display;</li>
+            <li>a pointing device for making a stroke with an end
+                point; and</li>
+            <li>a computer connected to said display and said
+                pointing device, determining a radial or linear
+                menu type responsive to whether a menu is
+                displayed on said display, determining a radial
+                menu item selection based on stroke direction
+                when a menu is not displayed, determining a
+                radial menu item selection when a menu is
+                selected and the end point does not reside in a
+                linear menu label and making a linear menu item
+                selection when the end point resides in a linear
+                menu label.</li>
+        </ul>
+    </li>
+</ol>
+
+<p align="center">* * * * *</p>
+
+<hr>
+
+<p align="center"><img src="marking/fig00.JPG" width="228"
+height="213"></p>
+
+<hr>
+
+<p align="center"><img src="marking/fig01.JPG" width="149"
+height="209"></p>
+
+<hr>
+
+<p align="center"><img src="marking/fig02.JPG" width="183"
+height="449"></p>
+
+<hr>
+
+<p align="center"><img src="marking/fig03.JPG" width="219"
+height="208"></p>
+
+<hr>
+
+<p align="center"><img src="marking/fig04.JPG" width="266"
+height="231"></p>
+
+<hr>
+
+<p align="center"><img src="marking/fig05.JPG" width="150"
+height="159"></p>
+
+<hr>
+
+<p align="center"><img src="marking/fig06.JPG" width="305"
+height="322"></p>
+
+<hr>
+
+<p align="center"><img src="marking/fig07.JPG" width="309"
+height="308"></p>
+
+<hr>
+
+<p align="center"><img src="marking/fig08.JPG" width="95"
+height="350"></p>
+
+<hr>
+
+<p align="center"><img src="marking/fig09.JPG" width="186"
+height="378"></p>
+
+<hr>
+
+<p align="center"><img src="marking/fig10.JPG" width="309"
+height="415"></p>
+
+<hr>
+
+<p align="center"><img src="marking/fig11.JPG" width="310"
+height="400"></p>
+
+<hr>
+
+<p align="center"><img src="marking/fig12.JPG" width="231"
+height="192"></p>
+
+<hr>
+
+<p align="center"><img src="marking/fig13.JPG" width="288"
+height="246"></p>
+
+<p>&nbsp;</p>
+
+<hr>
+</body>
+</html>

@@ -1,0 +1,130 @@
+Introduction
+  Definition of Pie Menus
+    Output
+      Pie Menus output direction and distance
+      Outputs can be continuous or discrete
+      Direction
+        Continuous: Dial
+        Discrete: Slice
+      Distance
+        Continuous: Pull
+        Discrete: Layer
+    Input
+      Path, with two endpoints
+      Positional input (x,y)
+      Way to specify endpoints
+  Advantages of Pie Menus
+    Faster
+    More reliable
+    Better utilization of available information
+    Take less attention to use
+    Visual feedback not required
+    Mouse ahead menu supression
+    Easily learned
+      Remember directions instead of order
+      Muscle memory
+    Natural way to arrange spatially related choices
+    Arbitrary precision
+    Choices are O(1) instead of O(n)
+    Astheticly pleasing
+  Drawbacks
+    Usage of available information
+  What they're good for: Applications
+    Pie Menus
+      Slices
+      Outputs discrete angles, and radius
+      Pie Menus with arguments
+      Layered Pie Menus
+      Natural applications
+        Clock hands
+        Compass
+    Pie Knobs (Theta Menus)
+      Percentage, intensity
+      Relative, absolute
+      Outputs continuous angles, and radius
+      Pie knobs with arguments
+      Layered Pie Knobs
+      Radius Amplified Pie Knob
+        Radius controls magnitude of angle
+      Dynamic mouse tracking -vs- Button event tracking
+    Pie Vectors (2-d)
+      2-d vector
+      Line segment
+      Rectangle
+      Angle, Radius
+      2-d Translation
+      Instead of scroll bars
+    Pie Balls
+      Point on a sphere
+      3-d Unit vector
+      Surface orientation
+      3-d Rotation
+    Nested/Multi-stroke
+      Mouse Tracking
+      Mouse button handling
+      Highlighting
+      Walking menus
+  What they work on: Hardware
+    Mouse
+    Touch pad
+      On/off
+      Pressure sensative
+    Touch screen
+    Graphics tablet
+    Joystick
+    Lightpen
+    Mole
+    Eye motion sensors
+    Track ball
+    Atari Joystick
+  Philosophy
+    Slice placement
+    	Complementary and paired selections
+    	Orthogonal selections
+    	Directionaly related selections
+    	Mnemonic directions
+    Convenience
+    	Easy directions
+    	Angle size
+    	Precision
+    Learnability
+    	Novice users
+	Expert users
+	Learning curve
+    Asthetics
+        Provides a consistant interface for inputing a wide variety of data
+  What's been done
+    Implementation
+      What's been tried
+      What's been found to work
+        Quadrant/Slope
+	Mouse tracking
+        Highlighting
+        Relative slice/layer sizes
+        Mouse warping when menus repositioned and nothing in input queue
+        Menus near screen edge
+        Screen edge wraping
+	Mouse ahead menu supression
+        Mouse clicking: dmu -vs- dumdu
+          dumdu
+            down-up-move-down-up
+	    novice
+          dmu
+            down-move-up
+	    expert
+          dudu
+            down-up-down-up
+	    cancel
+      What needs to be tried
+    Experiment
+      Formal statement of Hypothesis
+      Rationale behind the hypopethesis
+      Experiment design
+      What factors are being tested
+      Variables
+      Constants
+      Test procedures
+      Data
+      Results
+      What results were expected? Why?
+Implementation

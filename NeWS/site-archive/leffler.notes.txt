@@ -1,0 +1,9 @@
+"Unfortunately, neither DISPLAY POSTSCRIPT or NeWS provide direct
+support for decoding compressed image data."
+
+readcanvas supports run length encoded Sun raster files.
+
+What about the need to transform event coordinates to PostScript coordinates
+How NeWS events transform automatically
+
+Describe the NeWS "magic dictionary" approach

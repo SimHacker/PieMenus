@@ -1,0 +1,232 @@
+head     1.1;
+access   ;
+symbols  ;
+locks    ;
+comment  @@;
+
+
+1.1
+date     88.05.24.12.53.11;  author don;  state Exp;
+branches ;
+next     ;
+
+
+desc
+@NeWS 1.1 FCS
+@
+
+
+
+1.1
+log
+@Initial revision
+@
+text
+@magic:AdobeSequence begin
+/A 65 def
+/AE 225 def
+/Aacute 256 def
+/Acircumflex 257 def
+/Adieresis 258 def
+/Agrave 259 def
+/Aring 260 def
+/Atilde 261 def
+/B 66 def
+/C 67 def
+/Ccedilla 262 def
+/D 68 def
+/E 69 def
+/Eacute 263 def
+/Ecircumflex 264 def
+/Edieresis 265 def
+/Egrave 266 def
+/F 70 def
+/G 71 def
+/H 72 def
+/I 73 def
+/Iacute 267 def
+/Icircumflex 268 def
+/Idieresis 269 def
+/Igrave 270 def
+/J 74 def
+/K 75 def
+/L 76 def
+/Lslash 232 def
+/M 77 def
+/N 78 def
+/Ntilde 271 def
+/O 79 def
+/OE 234 def
+/Oacute 272 def
+/Ocircumflex 273 def
+/Odieresis 274 def
+/Ograve 275 def
+/Oslash 233 def
+/Otilde 276 def
+/P 80 def
+/Q 81 def
+/R 82 def
+/S 83 def
+/Scaron 277 def
+/T 84 def
+/U 85 def
+/Uacute 278 def
+/Ucircumflex 279 def
+/Udieresis 280 def
+/Ugrave 281 def
+/V 86 def
+/W 87 def
+/X 88 def
+/Y 89 def
+/Ydieresis 282 def
+/Z 90 def
+/Zcaron 283 def
+/a 97 def
+/aacute 284 def
+/acircumflex 285 def
+/acute 194 def
+/adieresis 286 def
+/ae 241 def
+/agrave 287 def
+/ampersand 38 def
+/aring 288 def
+/asciicircum 94 def
+/asciitilde 126 def
+/asterisk 42 def
+/at 64 def
+/atilde 289 def
+/b 98 def
+/backslash 92 def
+/bar 124 def
+/braceleft 123 def
+/braceright 125 def
+/bracketleft 91 def
+/bracketright 93 def
+/breve 198 def
+/bullet 183 def
+/c 99 def
+/caron 207 def
+/ccedilla 290 def
+/cedilla 203 def
+/cent 162 def
+/circumflex 195 def
+/colon 58 def
+/comma 44 def
+/currency 168 def
+/d 100 def
+/dagger 178 def
+/daggerdbl 179 def
+/dieresis 200 def
+/dollar 36 def
+/dotaccent 199 def
+/dotlessi 245 def
+/e 101 def
+/eacute 291 def
+/ecircumflex 292 def
+/edieresis 293 def
+/egrave 294 def
+/eight 56 def
+/ellipsis 188 def
+/emdash 208 def
+/endash 177 def
+/equal 61 def
+/exclam 33 def
+/exclamdown 161 def
+/f 102 def
+/fi 174 def
+/five 53 def
+/fl 175 def
+/florin 166 def
+/four 52 def
+/fraction 164 def
+/g 103 def
+/germandbls 251 def
+/grave 193 def
+/greater 62 def
+/guillemotleft 171 def
+/guillemotright 187 def
+/guilsinglleft 172 def
+/guilsinglright 173 def
+/h 104 def
+/hungarumlaut 205 def
+/hyphen 45 def
+/i 105 def
+/iacute 295 def
+/icircumflex 296 def
+/idieresis 297 def
+/igrave 298 def
+/j 106 def
+/k 107 def
+/l 108 def
+/less 60 def
+/lslash 248 def
+/m 109 def
+/macron 197 def
+/n 110 def
+/nine 57 def
+/ntilde 299 def
+/numbersign 35 def
+/o 111 def
+/oacute 300 def
+/ocircumflex 301 def
+/odieresis 302 def
+/oe 250 def
+/ogonek 206 def
+/ograve 303 def
+/one 49 def
+/ordfeminine 227 def
+/ordmasculine 235 def
+/oslash 249 def
+/otilde 304 def
+/p 112 def
+/paragraph 182 def
+/parenleft 40 def
+/parenright 41 def
+/percent 37 def
+/period 46 def
+/periodcentered 180 def
+/perthousand 189 def
+/plus 43 def
+/q 113 def
+/question 63 def
+/questiondown 191 def
+/quotedbl 34 def
+/quotedblbase 185 def
+/quotedblleft 170 def
+/quotedblright 186 def
+/quoteleft 96 def
+/quoteright 39 def
+/quotesinglbase 184 def
+/quotesingle 169 def
+/r 114 def
+/ring 202 def
+/s 115 def
+/scaron 305 def
+/section 167 def
+/semicolon 59 def
+/seven 55 def
+/six 54 def
+/slash 47 def
+/space 32 def
+/sterling 163 def
+/t 116 def
+/three 51 def
+/tilde 196 def
+/two 50 def
+/u 117 def
+/uacute 306 def
+/ucircumflex 307 def
+/udieresis 308 def
+/ugrave 309 def
+/underscore 95 def
+/v 118 def
+/w 119 def
+/x 120 def
+/y 121 def
+/ydieresis 310 def
+/yen 165 def
+/z 122 def
+/zcaron 311 def
+/zero 48 def
+end
+@

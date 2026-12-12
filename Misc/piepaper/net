@@ -1,0 +1,15 @@
+
+arpa: dcec20, usc, css
+
+dcec20: nsa2, arpa, bragg, cmu
+
+bragg: dcec20, texas
+
+texas: collins, bragg, ucla
+
+ucla: xerox, texas, cit, isi27
+
+xerox: sri2, ucla, sumex, berk
+
+berk: uwash, lbl, sri2, xerox
+
