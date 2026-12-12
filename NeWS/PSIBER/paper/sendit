@@ -1,0 +1,12 @@
+#!/bin/csh -f
+
+set files=(DISTRIBUTION psiber.tar.Z.uu.splita{a,b,c,d,e,f,g,h,i,j})
+set to=($*)
+
+foreach file ($files)
+  echo Mailing $file to $to ...
+#  mail -s $file $to < $file
+  (echo "Subject: $file" ; echo ; cat $file) | nice +5 /usr/lib/sendmail -oem -dq $to
+  echo Zzz...
+  sleep 60
+end

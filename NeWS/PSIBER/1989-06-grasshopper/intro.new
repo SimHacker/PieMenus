@@ -1,0 +1,113 @@
+Introduction
+
+The CyberSpace Deck lets you graphically display and manipulate
+PostScript data strutures, programs, and processes in the virtual
+memory space of NeWS.  
+
+Views of data objects appear in overlapping canvases, and you can 
+adjust the views and manipulate the objects with the mouse. 
+
+You can move the objects around on the screen, 
+view their inner structure by opening them up as deep as you want, 
+and zoom into parts you want to examine
+by adjusting the size of each displayed object.
+
+The objects can also be copied, pasted into other objects, edited, pushed onto 
+the stack, and executed by the PostScript interpreter. 
+
+You can run PostScript functions by clicking on them, or by
+typing them into a text window; they are immediately executed, 
+and a visual display of the objects on the PostScript 
+operand stack is updated to show the results. 
+
+Deep or complex data structures can be more easily grasped by applying
+various viewers to them. 
+
+NeWS applications running in other windows can be debugged using the 
+existing NeWS debug commands in harmony with the graphical stack and 
+object display.
+
+The CyberSpace Deck is a NeWS application, written entirely in
+PostScript, the result of an experiment in using a graphical 
+programming environment to construct a interactive visual user 
+interface to itself. 
+
+========================================================================
+
+The CyberSpace Deck window contains a text window near the bottom, a
+"spike" growing out of the text window, and a bunch of XXXX (we need a
+word!) subwindows?  containing PostScript objects.
+
+The text window is the standard input and output of a PostScript
+process, like using the "psh" program.  You can type PostScript code
+into it, and the process will execute it.  As execution proceeds, the
+operand stack is displayed as a set of objects "stuck" on the spike.
+Objects can be dragged off the spike with the mouse; they stay where
+you drop them.  (This pops them off the stack.)  You can also drag
+objects to push, insert, or rearrange the stack.  If you drag an
+object which is just floating in space, its image moves but nothing
+else happens.
+
+Another way to interact with the CyberSpace Deck is to bring up menus.
+The mouse "menu" button brings up a menu that operates on the thing under
+the mouse.  For example, if the mouse is on a dictionary, the menu
+provides ways to XXXXXXX.  All the menus in the CyberSpace Deck are
+currently Pie Menus; they appear in round windows, and you pick from
+them by 
+
+
+
+========================================================================
+
+Middle button selection
+
+Left button assorted,changeable.
+
+There is a window onto a NeWS process, that you can type PostScript code
+at, and see the results.  The window has a spike sticking up representing
+the process's operand stack.  Objects that are on the process's stack are
+displayed in windows with their label tabs impaled on the spike.  (Figure
+xxx) The stack is updated to display the results of PostScript expression
+you type in or click on.  You can perform direct stack manipulation with
+the mouse:  drag the windows up and down the spike to change their order
+on the stack, and drag them on and off the spike to push and pop them.
+
+========================================================================
+
+You can click on things to select
+them, execute them, cut and paste them into other data structures,
+open them up to show their substructure, open the substructures up
+deeper and deeper, control the point size and shrink factor of the
+tree's labels, push things onto the stack, change their type, etc.
+
+ whose purpose is to
+provide a visual 
+direct manipulation 
+the interactive PostScript programming environment.
+
+It allows you to 
+display and manipulate
+graphical and textual views
+of the programs and data structures 
+
+ the window system and user interface. 
+
+navagate the trees 
+
+You can 
+ view live data structures as trees that you can open up to any depth.
+The 
+that you can zoom in on at different point sized, 
+
+ is to provide a graphical interface to 
+graphically manipulatable realization of the otherwise invisible structures
+that make up the parts of the user interface 
+
+programming environment,
+
+interactivly, graphically,
+
+visualizing, editing, manipulating,
+
+data structures, programs, graphical objects,
+

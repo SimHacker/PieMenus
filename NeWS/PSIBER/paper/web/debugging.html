@@ -1,0 +1,38 @@
+<title>The Shape of PSIBER Space, Section 4. Debugging Programs</title>
+
+<h2>4. Debugging Programs.</h2>
+
+     The NeWS debugger lets you take on and examine the state of a broken 
+process.  
+<a href="references.html#Sun">[Sun, NeWS 1.1 Manual]</a>
+<a href="references.html#Gosling">[Gosling, The NeWS Book]</a>
+The debugger is a
+PostScript program originally written for use with "psh" from a terminal 
+emulator.  It is notorious for being difficult to use, but quite powerful.  
+However, the debugger is much nicer in conjunction with the graphical stack, 
+the object display, and a pallet of handy debugging commands, that you can 
+invoke with the mouse. <p>
+
+     When you enter a broken process with the debugger, you get a copy of its
+operand and dictionary stacks. You can examine and manipulate the objects on
+the stack, look at the definitions of functions and variables, and execute
+instructions in the scope of the broken process. You can change the stack,
+copy it back, and continue the process, or just kill it. You can push onto the
+spike the broken process, its dictionary stack, and its execution stack, and
+open them up to examine the process's state. <p>
+
+     I use the debugger extensively in developing the PSIBER Space Deck, both
+from a terminal emulator and from the deck itself.  Using the deck to debug
+itself is an interesting experience.  One of the most common uses is to 
+redefine a function by selecting some text in from Emacs and executing it.  
+But it's still easy to make a mistake and crash it. <p>
+
+<a href="userinterface.html">
+Next section, 5. The User Interface.</a> <p>
+
+<a href="interpreter.html">
+Previous section, 3. Interacting with the Interpreter.</a> <p>
+
+<a href="psiber.html">
+Back to contents.</a> <p>
+

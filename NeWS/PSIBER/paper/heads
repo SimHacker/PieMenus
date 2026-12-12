@@ -1,0 +1,34 @@
+foreach file (*split*)
+? ls -l $file
+? head -2 $file
+? end
+-rw-r--r--  1 don         99161 Dec 16 08:04 psiber.tar.Z.uu.splitaa
+begin 644 psiber.tar.Z
+M'YV0<.:D$5-&S@L`"!,J7,BPH<.'$"-*G(@0A,4;-6J``&`1!`T9,#9VG#%#
+-rw-r--r--  1 don         99200 Dec 16 08:04 psiber.tar.Z.uu.splitab
+M1X#QG.:<TI>6F=%.12U!/Z]SLXC[G/2<NDE@,OH[C7?DG`%!12WGG."8N$GU
+M,:!=`Q!@9>Y.6AOF%L<H'UU]3*5FA"['7*=R8IE:!BE=IUUBF7@E03*C+W!J
+-rw-r--r--  1 don         99200 Dec 16 08:04 psiber.tar.Z.uu.splitac
+MN4B/E#:M@$Y(\;&8RB8=&.DG48-QG^PU)S6%+(5LQ$P^+&F@.V6Y-ZTW@6:4
+M50B/;T4M/UJ!?"7W0])!ZUHR]G%+UM]=K6G'.--J7_=U/TF7)?Y7C#C&=!HH
+-rw-r--r--  1 don         99200 Dec 16 08:04 psiber.tar.Z.uu.splitad
+M[S2X%'85!#L2#Q@[=8!)"55"KR-Q*F>7J1\Q#HTGF$EJ'\$XE@;.+N(!63A`
+M+-XP*3@L(/=\`WE7>-Y.5S&?</@.74/.:7`&-4(8-'HGWSS%.%^`91`V&IH?
+-rw-r--r--  1 don         99200 Dec 16 08:04 psiber.tar.Z.uu.splitae
+M4WD>,0GS^(KG?YHNV+-V2L_MR14>W^[<:N!S@$1/TNF\,AOJY)WD+B99%#)Q
+M'FX4RFLS+JB_.)D&2>HBS&:`;]1%L&3/`1B+;A09RYX(A5F4+IZR&J)/IEN>
+-rw-r--r--  1 don         99200 Dec 16 08:04 psiber.tar.Z.uu.splitaf
+M1"JH"GH3GE8SF@P3P0JI+ID:N$3V1A.$B7*;5>@9K#LW&!JB(F!%,\2.WI[1
+M61!N1!*,##"9CXW1JF2,TZJT9;<U:P[+*-MRB2S>JD23]C9L(1<=(V-%!N6J
+-rw-r--r--  1 don         99200 Dec 16 08:04 psiber.tar.Z.uu.splitag
+M%[=;)?=HYM7(%!AHE`A`?36+N2D!C>I79$U$",]%V^8$N+,J!X6R(EO19DY@
+M2P@X-)QD[62KE$TH2H/KH$PDONJ8M`6@>8'XF*5B,WN"JEV(AHZCC[MRBTL+
+-rw-r--r--  1 don         99200 Dec 16 08:04 psiber.tar.Z.uu.splitah
+MOJEP4"X1.0PV8-L]K4F-5^8@RA0ZI%@4_9DZ!S"+)1ZC`];+T)GA?W#,^']H
+M?H7+T4W3?[M/>'V[#`<A/(ZN&"8]FJOC#MY\)']+J#86%$G=/YJT.W).&NM#
+-rw-r--r--  1 don         99200 Dec 16 08:04 psiber.tar.Z.uu.splitai
+MM_^L_5S^U_S=_U8!00`L!I+Y=?QK^@X(O?M6`N#Z00`2"^@%]_[]^$L$;A:2
+M_"H@,/U8_3/^X/^W_ZS]7/[7_-W_5@%!`"P&DOEU_&OZ#@B]^]/[@0N(_^@%
+-rw-r--r--  1 don         49338 Dec 16 08:04 psiber.tar.Z.uu.splitaj
+M?8"J!8BC9@"Y19V4,DH&X)LJ`%H8&@L=JH1T2*$7&%\$3*NF_E/[1&>"?&I'
+M0`P80(D6)0L$J/Y3`=`C59SF`089O(NS`/XT8HH6\)X"3Q^@A=&.Z5)43U%&

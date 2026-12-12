@@ -1,0 +1,757 @@
+========================================================================
+
+The CyberSpace Deck Manual
+
+  Don Hopkins			Grasshopper Group	       6 July 89
+  don@brillig.umd.edu		grass@toad.com
+
+========================================================================
+
+Introduction
+
+The CyberSpace deck lets you graphically display and manipulate the
+many data strutures, programs, and processes living in the virtual
+memory space of NeWS.
+
+The Network extensible Window System (NeWS) is a multitasking object
+oriented PostScript programming environment.  NeWS programs and data
+structures make up the window system kernel, the user interface
+toolkit, and even entire applications.
+
+The CyberSpace deck is one such application, written entirely in NeWS,
+the result of an experiment in using a graphical programming
+environment to construct a interactive visual user interface to
+itsself.
+
+It displays views of data structures in overlapping windows that can be
+moved around on the screen, and manipulated with the mouse:  you can
+copy and paste pieces of data around, execute them, edit them, open
+their substructures up to any depth, change the scale to shrink and
+magnify parts of the display, and pop up menus of other useful
+commands. Deep or complex data structures can be more easily grasped
+by applying various viewers to them.
+
+There is a window onto a NeWS process, a PostScript interpreter that
+you can type commands to interactivly (like with "psh").  The window
+has a spike sticking up out of it, representing the process's operand
+stack.  Objects on the process's stack are displayed in windows with
+their label tabs pinned on the spike.  (Figure xxx) You can feed
+PostScript expressions to the interpreter by typing them with the
+keyboard, or pointing at them with the mouse, and the stack display is
+dynamically updated to show the results.
+
+As well as being able to examine and manipulate the objects on the
+stack, you can also manipulate the stack directly with the mouse:  drag
+the objects up and down the spike to change their order on the stack,
+and drag them on and off the spike to push and pop them.  You can take
+objects off the spike and set them aside to refer to later, and close
+them into icons so they don't take up as much screen space.
+
+The CyberSpace deck can be used as a "hands on" way to learn about
+programming in PostScript and NeWS.  You can try out examples from
+cookbooks and manuals, and understand and explore the system with the
+help of the interactive data structure display.
+
+NeWS processes running in the same window server can be debugged using
+the existing NeWS debug commands in harmony with the graphical stack
+and object display.
+
+========================================================================
+========================================================================
+
+Concepts
+
+This section is about concepts you need to be familiar with to use
+the CyberSpace Deck.  It describes the most important types of
+PostScript data structures, and tells you what they look like when
+displayed on the screen.
+
+There are references to sections of other manuals that explain the 
+concepts in more detail.
+
+Blue: Adobe PostScript Language Tutorial and Cookbook
+Red: Adobe PostScript Language Reference Manual
+NeWS: NeWS 1.1 Manual
+
+  Object
+
+      ~Blue 2: Stack and Arithmetic~
+      ~Blue 2.1: The PostScript Stack~
+      ~Red 3.2: Interpreter~
+
+      An object is any NeWS data structure that you can push onto the
+      stack or refer to in other objects.  Each object has a type, some
+      attributes, and a value.
+      ~Red 3.4: Data Types and Objects~
+
+      (The word "object" is used here in a more general sense than in
+      "object oriented programming."  The more specific words "class"
+      and "instance" are used instead.)
+      ~NeWS 6: Classes~
+
+      When an object is displayed in a window, its type is shown in the
+      window tab.  An object's type precedes its value when it's
+      displayed inside of another object.  Examples:  "array [6]",
+      "integer 100" (Figure xxx)
+
+      Some types of objects, like arrays and strings, contain
+      references to their actual bodies stored elsewhere in memory, and
+      the bodies are not actually moved around in memory when the
+      objects are pushed onto the stack or stored in other objects.
+      ~Blue 8.1: PostScript Arrays~
+      ~Red 3.4: Data Types and Objects; Simple and Composite Objects~
+
+      The bodies of such objects contain references counts, and they
+      are automatically garbage collected when there are no longer any
+      references to them.
+      ~NeWS 11.8: Object Cleanup~
+
+  Executable/Literal
+
+      ~Blue 4.2: Defining Procedures and Variables~
+      ~Red 3.4: Data Types and Objects; Attributes of Objects~
+
+      Each object has an attribute that makes it either executable or
+      literal.  This affects how the PostScript interpreter deals with
+      it (whether it's code or data).  Each reference to an object has
+      its own executable/literal bit, so you can have executable and a
+      literal references to the same object at once.
+
+      Executable objects are shown in an italic font, and literal
+      objects are shown in a non-italic font.  (Figure xxx)
+
+  String
+
+      ~Blue 5.0: Printing Text; Introduction~
+      ~Red 3.3: Syntax; Strings~
+      ~Red 3.4: Data Types and Objects; String~
+
+      Strings are delimited by parenthesis:  "string (foobar)" The
+      parenthesis inside the string do not have to be quoted if they
+      balance:  "string (Copyright (C) 1989)" If a string is longer
+      than 80 characters, then only the first 80 are displayed,
+      followed by an elipse:  "string (blablabla...bla)..."
+
+  Name
+
+      ~Blue 4: Procedures and Variables~
+      ~Red 3.3: Syntax; Names"
+      ~Red 3.4: Data Types and Objects; Name~
+
+      Names are used as keys in dictionaries, to store the values of
+      variables and procedures.
+
+      Literal names are displayed with a slash before them: "name /foo"
+      Executable names are displayed in italics, without a leading 
+      slash: "name foo"
+
+  Array
+
+      ~Blue 7: Loops and Conditionals~
+      ~Blue 8: Arrays~
+      ~Red 3.3: Syntax; Arrays, Procedures~
+      ~Red 3.4: Data Types and Objects; Array~
+      ~Red 3.6: Execution: Execution of Specific Types~
+
+      PostScript arrays are polymorphic:  Each array element can be an
+      object of any type.  A PostScript procedure is just an executable
+      array of other objects, to be interpreted one after the other.
+
+      A literal array is shown with its length enclosed in square
+      brackets:  "array [6]" An executable array (a procedure) is shown
+      in italics, with its length enclosed in braces:  "array {37}"
+
+      When you open up an array, lines are drawn emanating out to the
+      right, leading from the array to each of its elements, which are
+      displayed as "index: type value", in a smaller point size.
+
+  Dictionary
+
+      ~Blue 4: Procedures and Variables~
+      ~Red 3.4: Data Types and Objects; Dictionary~
+
+      Dictionaries associate keys with values.  The key (the index into
+      the dictionary) can be an object of any type (except null), but
+      is usually a name.  The value can be anything at all.
+      Dictionaries are used to hold the values of variables and
+      functions, as structures or records, as classes and instances,
+      and for many other things.
+
+      A dictionary is displayed by showing the number of keys it
+      contains, a slash, and the maximum size of the dictionary,
+      enclosed in angled brackets:  "dict <31/200>"
+
+      When you open up a dictionary, lines are drawn emanating out to
+      the right, leading from the dictionary to each of its elements,
+      which are displayed as "key :  type value" in a smaller point
+      size.
+
+  Class
+
+      ~NeWS 6: Classes~
+
+      NeWS uses an object oriented programming package, which
+      represents classes and instances as dictionaries.
+
+      When a class dictionary is displayed, its class name will be
+      shown, instead of its actual type "dict":  "MessageItem <10/200>"
+
+  Instance
+
+      ~NeWS 6: Classes~
+
+      When an instance dictionary is displayed, its type will be shown
+      as a period followed by its class name:  ".MessageItem <31/200>"
+
+  Magic Dictionary
+
+      ~NeWS 11: NeWS Type Extensions~
+      ~NeWS 11.2: NeWS Type Extensions; Objects as Dictionaries~
+
+      Magic dictionaries are certain types of NeWS objects, such as
+      processes, canvases, and events, that appear to be dictionaries,
+      but are really special data types.  They have a fixed set of keys
+      with special meanings (such as a process's /OperandStack, or a
+      canvas's /TopChild), but otherwise, you can manipulate them just
+      like regular dictionaries.  Special things may happen when you
+      read or change the values of the keys (for example, setting the
+      /Mapped key of a canvas to false makes it immediately disappear
+      from the screen).
+
+  Selections
+
+      ~Red 3.4: Data Types and Objects~
+      ~NeWS 5: The Extended Input System~
+      ~NeWS 5.4: The Extended Input System; 
+		   Selection Overview and Data Structures~
+
+      The CyberSpace Deck recognizes several types of selections:
+
+      text
+
+	  A string of ASCII text, selected from something like a
+	  terminal emulator, text canvas, or text editor.
+
+      object
+
+	  A single PostScript object, of any type.
+
+      pointer
+
+	  PostScript does not have an explicit notion of a "pointer",
+	  but if we consider the meaning, "a way to reference or
+	  replace an object in memory," the term "pointer" means a
+	  *pair* of PostScript objects:  a container and an index, that
+	  specify the location of another PostScript object.  The
+	  container (usually an array or dictionary) holds the object,
+	  and the index into the container (usually an integer or name)
+	  tells which element of the container the object is.
+
+	  The PostScript operators "get" and "put" take pointers as
+	  arguments.  ~Red 6.3:  get, put~
+
+	  The advantage of selecting a pointer to an object, rather
+	  than the object itself, is that whoever uses the selection is
+	  able to tell where the object came from, and/or can replace
+	  the selection with a new value.
+
+      interval
+
+	  A subsequence of an array or string, a contiguous subset of
+	  the original elements, sharing the same storage.  ~Red 6.3:
+	  getinterval, putinterval~ Process
+
+      ~Red 3.5: Stacks~
+      ~NeWS 2.1: NeWS Extensions Overview; The Lightweight Process Mechanism~
+      ~NeWS 11.6: NeWS Type Extensions; Processes as Dictionaries~
+
+  Canvas
+
+      ~NeWS 1.3: Introduction; Canvases~
+      ~NeWS 2.2: NeWS Extensions Overview; Canvases and Shapes~
+      ~NeWS 11.3: NeWS Type Extensions; Canvases as Dictionaries~
+
+  Event
+
+      ~NeWS 1.4: Introduction; User Interaction -- Input~
+      ~NeWS 3: Input~
+      ~NeWS 11.4: NeWS Type Extensions; Events as Dictionaries~
+
+========================================================================
+========================================================================
+
+How to Get Started
+
+First, you have to be running NeWS.  If you don't have a NeWS handy,
+you can skip to the next section.
+
+The CyberSpace deck currently runs under NeWS 1.1, and walks under
+X11/NeWS Beta 2.  (Soon it will fly!)
+
+Take a look at the file "README" which should be supplied with the
+CyberSpace deck.  It should contain the latest instructions for loading
+all the files you need to run it.
+
+Put the appropriate files into your ./NeWS directory (under the
+directory where you run NeWS), and "psh cyber.ps" to load them all
+automatically.
+
+Or load them in the following order:
+
+psh debug.ps
+psh piemenu.ps
+psh pullout.ps
+psh quickwin.ps
+psh overlay.ps
+psh pointer.ps
+psh mics.ps
+psh cyber.ps
+
+========================================================================
+========================================================================
+
+Navigating in CyberSpace
+
+There are several ways of giving commands to the CyberSpace Deck.  The
+number of "*"'s in the title of a section tells how important something
+is if you are learning to use the CyberSpace deck.  (The more start,
+the more interesting.)
+
+  Clicking with the Mouse						*****
+
+      The most commonly used functions can be performed directly by
+      clicking on things with the mouse buttons.  What a mouse buttons
+      does depends exactly on what was underneath the cursor when you
+      clicked the button.  For example, the exact word you are on when
+      you bring up a menu is often what the menu will affect.  (This
+      differs from most applications where all that matters is what
+      window you are in.)
+
+  Selecting from Menus							****
+
+      There are a lot of commands available via pop-up menus, that you
+      can get by clicking the "Menu" button (usually the right button).
+      The menu that pops up applies to whatever was underneath the
+      cursor when you first pressed down on the menu button.
+
+
+  Typing PostScript Expressions						***
+
+      You can type into the scrolling text window (or anywhere else in
+      the CyberSpace Deck window).  What you type is's interpreted as
+      PostScript expressions, and you can interact with the PostScript
+      interpreter just like you normally can with "psh" (or "tip" to a
+      laser printer).
+
+
+  Pressing Function Keys and Control Characters				**
+
+      Certain keys and control characters invoke functions immediately
+      when you type them.
+
+  There are several different regions on the screen to interact with...
+
+  The Scrolling Text Window						*****
+
+      The scrolling text window presents a view of a NeWS process.
+      There is a spike sticking out of the top of the window, which
+      represents the process's stack.  Text that the process prints
+      to its standard output is put into the text window, and text
+      that you type anywhere in the CyberSpace Deck window is fed
+      into the standard input of the process.
+
+      At the top of the text window is a banner displaying the
+      current primary selection.  Text that you select from a text
+      window, terminal emulator, or other applications goes into the
+      primary selection, as well as the objects you select from
+      CyberSpace. 
+
+      Text Window Tab							**
+
+	  You can move the text window around by pressing the Point
+	  button (left) down over the tab sticking out of the edge, 
+	  dragging it to where you want, and releasing.
+
+	  Clicking the Menu button in the text window tab pops up a
+	  pie menu of commands affecting the process and text window, 
+	  as well as a few for internal debugging and introspection.
+
+      Text Display							****
+
+	  You can type commands into the text window, to be
+	  interpreted by NeWS.  You can edit the text as you type it
+	  in, using the Delete or Backspace key to erase characters,
+	  and Control-X or Control-U to erase the whole line.  There
+	  are lots of other functions bound to control characters and
+	  function keys, which you can get a list of by pressing
+	  Help, F10, Alternate, or Meta-?.  (Todo:  define a function
+	  called "help" in the initial userdict.)  (To type in a "Meta"
+	  character on a Sun keyboard, hold down the "Left" key.)
+
+	  The scroll bar on the left edge of the text window can be
+	  used to scroll through the lines of text that have been
+	  typed out in the window.  (You'll need to use it to look at
+	  the list of key bindings.)
+
+	  Clicking and dragging the Point and Adjust buttons (left
+	  and middle) over the characters in the text window selects
+	  them as the Primary selection.
+
+	  Clicking the Menu button (right) inside of the text window
+	  pops up a menu of commands that operate on the Primary
+	  selection.
+
+  The Background Menu							****
+
+      If you click the Menu button (right) on the white background of
+      the CyberSpace Deck window, the background menu will pop up.
+      This is a menu of functions that push interesting things onto the
+      stack for you to look at and play with.
+
+      Pallets...							***
+
+	  A pallet is a dictionary or array of useful functions, that
+	  you can open up and execute with the mouse (below).
+	  Selecting the name of a pallet from the "Pallets..."  submenu
+	  pushes a pallet of related functions onto the stack.  You can
+	  open up a pallet and make its click action click-exec, from
+	  the tab menu.  (todo:  make automatic) The "Debug" pallet is
+	  a handy interface to the NeWS debugger (debug.ps).
+
+
+      Processes								***
+
+	  This pushes an array of arrays of NeWS processes onto the
+	  stack.  Each subarray contains all the processes in one
+	  process group.  (This only works in X11/NeWS.)
+
+      Framebuffer							***
+
+	  This pushes the framebuffer, the root of the canvas
+	  hierarchy, onto the stack.  You can open up a canvas
+	  editor on it to see an array of its children (from the
+	  structure "type...canvas editor" submenu) and open up a
+	  scroller editor on the array (also from the structure
+	  "type...scroller editor" submenu).  (todo:  make automatic)
+
+      Windows								****
+
+	  This pushes a dictionary of every LiteWindow that has an
+	  active event manager listening for /DoIt events.  The keys
+	  of the dictionary are the event managers, and the values
+	  are the windows they are managing.
+
+
+      Canvases								****
+
+	  This lets you click at a place on the screen, and pushes an
+	  array of the canvases underneath the cursor where you
+	  clicked.  It draws a cheezy "X" shape at the cursor to
+	  prompt you to click somewhere.
+
+
+      Object								****
+
+	  This pushes the class Object, the root of all other
+	  classes, onto the stack.  You can open up an class
+	  editor on it (from the structure "type...class editor"
+	  submenu).  (todo:  make automatic) You can open up its
+	  arrays of SubClasses and ClassDicts, and open class editors
+	  on classes and instances in there, too.  You can enter the
+	  context of the class (from the structure "type...enter"
+	  submenu), and open up scroller editors (from the
+	  "type...scroller editor" submenu) on its arrays of
+	  InstanceVars, ClassVars, and Methods, and open up name
+	  editors on the names contained therein.  (todo:  make it
+	  open up collections of actual pointers to the objects, so
+	  you don't need to enter the object's context, and you can
+	  open them up and edit them.)
+
+  The Data Structure Views						*****
+
+      Views of PostScript data structures are displayed in windows with
+      tabs sticking out of them.  The tabs show the type of the data
+      structure being viewed in the window.
+
+      View Window Tab							*****
+
+	Moving the View Window						*****
+
+	  You can press the Point button (left) down on a tab, and drag
+	  the window around on the screen.  When you release the
+	  button, the window will stay where it is (usually).  If you
+	  place it so the tab overlaps the pin sticking out of the top
+	  of scrolling text window, it will be pushed onto the stack.
+	  You can move objects around on the stack by dragging them up
+	  and down the spike by the tabs.
+
+	Iconifying the View Window					**
+
+	  If you press the middle button over a structure window tab,
+	  it will iconify the window, so it displays only the first
+	  level of the data structure, and has a rounded line drawn
+	  around the inside border.  This isn't particularly useful for
+	  windows that are only displaying one level of data structure
+	  in the first place, but it sure is handy for deep ones.
+
+	View Window Tab Menu						*****
+
+	    Pressing the menu button over the tab of a structure window
+	    pops up a menu of operations on that whole window.
+
+	    Layout							*
+
+		Recompute the layout of the structure.  Updates the
+		display if the structure has changed.
+
+
+	    Paint							**
+
+		Redraw the structure.
+
+	    Zap								*****
+
+		Destroy the structure window.  If it's on the stack,
+		then it's popped.
+
+	    Print							*
+
+		Write out a PostScript program to print out the
+		structure display.  This is presently broken.
+
+	    Tab...							**
+
+		Submenu to moves the tab to different places around the
+		window.  Ignore the names, just select the direction
+		you want the tab in.
+
+	    View...							*****
+
+	        Menu of functions that affect the view of the 
+		structure in the window. The attributes you set
+		with this menu can be overridden locally in the
+		individual pieces of structure, with the structure
+		view menu.
+
+		point size						*****
+
+		    Change the point size at which the top level piece
+		    of structure is displayed.  Pull out further to get
+		    a bigger point size.  The size you will get is
+		    displayed in the menu center.
+
+		shrink							***
+
+		    Change the factor by which the point size
+		    diminishes with depth.  Pull out further to get a
+		    bigger shrink factor.  (If it's more than one then
+		    it's a grow factor!)  The factor you will get is
+		    displayed in the menu center.
+
+	        open							***
+
+		    Open the structure to a certain depth.  Pull out
+		    further to get a deeper depth.  The depth to which
+		    the structure will be opened is displayed in the
+		    menu center.  Be careful about opening big
+		    structures deeper than one or two levels at once,
+		    unless you have a lot of time to wait!
+
+	        click proc...						*
+
+		    Sets the function to call when you click the middle
+		    button on a piece of structure.  These are
+		    described later, but the most useful one for
+		    pallets full of functions is "click-exec", which
+		    will execute the thing you click on.
+
+      Structure View							*****
+
+	  A mouse sensative structural view of a PostScript data
+	  structure is are displayed inside the view window.  You can
+	  use the mouse to point at a piece of structure in the
+	  display, and select or manipulate it.  No matter how small
+	  something is displayed (even in unreadable 1-point text), it
+	  is still mouse sensative!  (It won't shrink any smaller than
+	  a pixel, so you can always point to it.)
+
+	  Selecting Data Structures					*****
+
+	      Clicking once on an object with the Point button (left)
+	      will select the object.  It actually selects a "pointer"
+	      to the object (see above), and you will see it as the
+	      current primary selection, displayed in the line labeled
+	      "Selection:"  at the top of the scrolling text window.
+
+	      You can hold the Point button down and drag the cursor up
+	      and down to select other pieces of structure in the same
+	      container.  The currently selected structure will be
+	      displayed in the banner at the top of the scrolling text
+	      window.
+
+	  Executing Data Structures					****
+
+	      Double clicking the Point button on an objects selects
+	      it, makes it executable, and executes it.  This is useful
+	      for calling functions that are displayed on the screen.
+
+	  Doing Other Stuff to Data Structure				*****
+
+	      Clicking the Adjust button (middle) on a structure calls
+	      the structure's click action, or the default click action
+	      of the structure window if the particular piece of
+	      substructure does not have its own.  There are several
+	      different click actions, such as click-exec, click-push,
+	      and click-select, but the default one is click-transfer.
+
+	      The Default Click Action					*****
+
+		  Here are the three ways to use the default click
+		  action, "click-transfer":
+
+		  Open/Close Structure					*****
+
+		      Press and release the middle button over a
+		      composite object like a dictionary or an array.
+		      The structure will open up one level deeper (or
+		      close if it was already opened).
+
+		  Transfer to Background				*****
+
+		      Press the middle button down over an object, and
+		      holding it down, drag the object out to over the
+		      background.  When you release the button, a new
+		      structure window will appear on the background,
+		      containing a view of the object you just dragged
+		      out.
+
+		  Transfer to Structure					*****
+
+		      If you drag an object over to another structure
+		      window (or to the same one, but over a different
+		      piece of substructure), and release the button,
+		      the object will be pasted into the structure
+		      underneath where you released the button.  Now
+		      you are actually editing PostScript data
+		      structures!  Be careful!  You can severly hose
+		      your server if you start pasting things into
+		      system data structures or functions.  Make a few
+		      of your own dictionaries and arrays to play
+		      around with!
+
+	  Structure Menu						*****
+
+	      If you click the right button over a piece of structure,
+	      you will pop up a structure menu with lots of functions
+	      that operate on the structure under the cursor.
+
+	      push							*****
+
+		  Push the object onto the stack.
+
+	      exec							*****
+
+		  Make the object executable, and execute it.
+
+	      paste							*****
+
+		  Paste the primary selection into the place of the
+		  object under the cursor.  This actually edits
+		  PostScript data structures!  See the above warning in
+		  the description of click-transfer!
+
+              load							*
+
+		  This is going away, and will be replaced by an
+		  "open..."  submenu.
+
+	      change...							***
+
+		  Submenu of functions that perform type conversions on
+		  the object (or at least they try).
+
+	      view...							****
+
+		  Submenu of functions that affect the view of the
+		  local structure.  Similar to the view submenu on the
+		  structure window tab, except that these apply just to
+		  the piece of structure under the cursor and its
+		  children, not all pieces of structure in this window.
+
+	      etc...							**
+
+		  Submenu of random but useful functions that wouldn't
+		  fit anywhere else.
+
+	      type...							*****
+
+		  Pops up a type-specific submenu of functions that
+		  apply to the structure under the cursor.  You will
+		  get a different menu according to the type of the
+		  structure under the cursor (at the time you popped up
+		  the structure menu).
+
+========================================================================
+========================================================================
+
+Pallets
+
+    Debug
+
+    Window
+
+========================================================================
+
+Editors
+
+    step
+
+    stepshift
+
+    digit
+
+    boolean
+
+    user
+
+    definitions
+
+    scroller
+
+    filter
+
+    canvas    
+
+    class
+
+========================================================================
+
+Debugging
+
+    backtrace
+
+    clear
+
+    continue
+
+    copy&continue
+
+    dbgenter
+
+    dbgexit
+
+    dictstack
+
+    enter-it
+
+    exit
+
+    kill
+
+    listbreaks
+
+    redefine-it
+
+    where
+
+========================================================================

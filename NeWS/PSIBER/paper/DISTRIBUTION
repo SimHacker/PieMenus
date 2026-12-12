@@ -1,0 +1,78 @@
+This is the text and the illustrations of the paper "The Shape of PSIBER
+Space: PostScript Interactive Bug Eradication Routines", which I presented 
+at the Usenix Monterey Computer Graphics Workshop. In the following messages
+are 10 parts of a split uuencoded compressed tar file. Strip off the headers,
+concatinate the bodies, then uudecode, uncompress, and un-tar the directory. 
+
+	-Don
+
+% ls -l psiber.tar.Z.uu.splita?
+-rw-r--r--  1 don         99161 Dec 16 08:04 psiber.tar.Z.uu.splitaa
+-rw-r--r--  1 don         99200 Dec 16 08:04 psiber.tar.Z.uu.splitab
+-rw-r--r--  1 don         99200 Dec 16 08:04 psiber.tar.Z.uu.splitac
+-rw-r--r--  1 don         99200 Dec 16 08:04 psiber.tar.Z.uu.splitad
+-rw-r--r--  1 don         99200 Dec 16 08:04 psiber.tar.Z.uu.splitae
+-rw-r--r--  1 don         99200 Dec 16 08:04 psiber.tar.Z.uu.splitaf
+-rw-r--r--  1 don         99200 Dec 16 08:04 psiber.tar.Z.uu.splitag
+-rw-r--r--  1 don         99200 Dec 16 08:04 psiber.tar.Z.uu.splitah
+-rw-r--r--  1 don         99200 Dec 16 08:04 psiber.tar.Z.uu.splitai
+-rw-r--r--  1 don         49338 Dec 16 08:04 psiber.tar.Z.uu.splitaj
+
+% sum psiber.tar.Z.uu.splita?
+18293    97 psiber.tar.Z.uu.splitaa
+09729    97 psiber.tar.Z.uu.splitab
+43109    97 psiber.tar.Z.uu.splitac
+16017    97 psiber.tar.Z.uu.splitad
+53985    97 psiber.tar.Z.uu.splitae
+18822    97 psiber.tar.Z.uu.splitaf
+63234    97 psiber.tar.Z.uu.splitag
+19222    97 psiber.tar.Z.uu.splitah
+65153    97 psiber.tar.Z.uu.splitai
+56846    49 psiber.tar.Z.uu.splitaj
+
+% cat psiber.tar.Z.uu.splita? > psiber.tar.Z.uu
+% ls -l psiber.tar.Z.uu
+-rw-r--r--  1 don        942099 Dec 16 08:01 psiber.tar.Z.uu
+
+% uudecode < psiber.tar.Z.uu
+% ls -l psiber.tar.Z
+-rw-r--r--  1 don        683759 Dec 16 07:58 psiber.tar.Z
+
+% uncompress psiber.tar.Z
+% ls -l psiber.tar
+-rw-r--r--  1 don       2043904 Dec 16 07:58 psiber.tar
+
+% tar xfv psiber.tar
+% ls -l psiber
+total 2023
+drwxr-xr-x  2 don           512 Dec 16 07:56 ./
+drwxr-xr-x  3 don           512 Dec 16 07:57 ../
+-rw-r--r--  1 don        182823 Oct  6 20:00 1-2.ps
+-rw-r--r--  1 don        614699 Oct  6 19:19 10.ps
+-rw-r--r--  1 don        214078 Oct  6 19:47 3.ps
+-rw-r--r--  1 don         14443 Oct  6 17:18 4.ps
+-rw-r--r--  1 don         17164 Oct  6 19:52 5.ps
+-rw-r--r--  1 don        245719 Oct  6 20:00 6.ps
+-rw-r--r--  1 don         12011 Oct  6 17:20 7.ps
+-rw-r--r--  1 don        301414 Oct  6 19:19 8.ps
+-rw-r--r--  1 don        357856 Oct  6 19:19 9.ps
+-rw-r--r--  1 don         28908 Oct  6 20:24 paper.me
+-rw-r--r--  1 don         29352 Dec 16 07:56 paper.txt
+-rw-r--r--  1 don         12344 Oct  6 20:30 tmac.e
+
+% du psiber
+2022	psiber
+
+% sum psiber/*
+09047   179 psiber/1-2.ps
+56534   601 psiber/10.ps
+31126   210 psiber/3.ps
+11167    15 psiber/4.ps
+28078    17 psiber/5.ps
+17290   240 psiber/6.ps
+04888    12 psiber/7.ps
+23118   295 psiber/8.ps
+33885   350 psiber/9.ps
+63448    29 psiber/paper.me
+60464    29 psiber/paper.txt
+35397    13 psiber/tmac.e

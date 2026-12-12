@@ -1,0 +1,14 @@
+Received: from mimsy.umd.edu 
+	by brillig.cs.UMD.EDU (5.61/UMIACS-0.9/04-05-88)
+	id AA23207; Thu, 19 Jul 90 03:29:13 -0400
+Received: from research.att.com 
+	by mimsy.UMD.EDU (5.61/UMIACS-0.9/04-05-88)
+	id AA14793; Thu, 19 Jul 90 03:29:08 -0400
+Message-Id: <9007190729.AA14793@mimsy.UMD.EDU>
+From: allan@research.att.com
+Date: Thu, 19 Jul 90 03:28:27 EDT
+To: don@cs.umd.edu
+
+Thanks.  I finally managed to get through and got the stuff.
+cyber is great!
+

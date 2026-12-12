@@ -1,0 +1,19 @@
+Instructions:
+Put these files into your NeWS directory (under the directory where
+you run NeWS), and "psh cyber.ps" to load them all automatically.
+
+Or load them in the following order:
+
+psh debug.ps
+psh piemenu.ps
+psh pullout.ps
+psh quickwin.ps
+psh overlay.ps
+psh pointer.ps
+psh mics.ps
+psh cyber.ps
+
+More instructions later, I promise!
+
+	-Don
+

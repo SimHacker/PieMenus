@@ -1,0 +1,272 @@
+<title>The Shape of PSIBER Space, Section 2. Interacting with Data</title>
+
+<h2>2. Interacting with Data.</h2>
+
+     A PostScript object is a reference to any piece of data, that you can
+push onto the stack.  (The word "object" is used here in a more general sense
+than in "object oriented programming." The words "class" and "instance" are
+used for those concepts.) Each object has a type, some attributes, and a
+value. PostScript objects are dynamically typed, like Lisp objects, not 
+statically typed, like C variables.  Each object is either literal or
+executable. This attribute effects whether the interpreter treats it as 
+data or instructions.  Compound objects, such as arrays and dictionaries, 
+can contain references to other objects of any type.  
+<a href="references.html#Adobe">[Adobe, Red, Green, and Blue books]</a>
+<a href="references.html#Sun">[Sun, NeWS 1.1 Manual]</a>
+<a href="references.html#Gosling">[Gosling, The NeWS Book]</a> <p>
+
+<h3>2.1.  Viewing Data</h3>
+
+     Objects on the PSIBER Space Deck appear in overlapping windows, with
+labeled tabs sticking out of them.  Each object has a label, denoting its type
+and value, i.e.  "integer 42".  Each window tab shows the type of the object
+directly contained in the window.  Objects nested within other objects have
+their type displayed to the left of their value.  The labels of executable
+objects are displayed in italics. <p>
+
+<h4>2.1.1.  Simple Objects</h4>
+
+<a name="1.gif.ref.3" href="1.gif">
+<img align=top src="1.small.gif">
+Figure 1, Simple Objects.</a> <p>
+
+<a name="1.gif.ref.4" href="1.gif">Figure 1</a>
+shows some simple objects: an integer, a boolean, a literal
+string, an executable string, a literal name, and an executable name -- the
+results of executing the string "42 false (flamingo) (45 cos 60 mul) cvx
+/foobar /executive cvx". <p>
+
+     Strings are delimited by parenthesis: "string (flamingo)".  Literal names
+are displayed with a slash before them: "name /foobar".  Executable names are
+displayed in italics, without a leading slash: "name executive".  Names are
+most often used as keys in dictionaries, associated with the values of 
+variables and procedures. <p>
+
+<h4>2.1.2.  Compound Objects</h4>
+
+     Compound objects, which contain other objects, can be displayed closed or
+opened.  The two basic kinds of compound objects are arrays and dictionaries.
+Arrays are indexed by integers, and dictionaries are indexed by keys. <p>
+
+<a name="2.gif.ref.1" href="2.gif">
+<img align=top src="2.small.gif">
+Figure 2, Compound Objects.</a> <p>
+     
+<a name="2.gif.ref.2" href="2.gif">Figure 2</a>
+shows a literal array, an executable array, and a dictionary. <p>
+
+     An opened compound object is drawn with lines fanning out to the right,
+leading from the object to its elements, which are labeled as "index: type
+value", in a smaller point size. <p>
+
+     Literal arrays are displayed with their length enclosed in square
+brackets: "array [6]".  Executable arrays (procedures) are displayed in 
+italics, with their length enclosed in braces: "array {37}".  The lines
+fanning out from an opened array to its elements are graphically embraced, 
+so they resemble the square brackets or braces in the label of a literal 
+or executable array. <p>
+
+     PostScript arrays are polymorphic:  Each array element can be an object
+of any type.  A PostScript procedure is just an executable array of other
+objects, to be interpreted one after the other. <p>
+
+     The label of a dictionary shows the number of keys it contains, a slash,
+and the maximum size of the dictionary, enclosed in angled brackets: "dict
+&lt;5/10&gt;". <p>
+
+     The lines that fan out from opened dictionaries resemble the angled
+brackets appearing in their labels. <p>
+
+     Dictionaries associate keys with values.  The key (an index into a 
+dictionary) can be an object of any type (except null), but is usually a name.
+The value can be anything at all. Dictionaries are used to hold the values of
+variables and function definitions, and as local frames, structures, lookup
+tables, classes, instances, and lots of other things -- they're very 
+useful! <p>
+
+     The dictionary stack defines the scope of a PostScript process.  Whenever
+a name is executed or loaded, the dictionaries on the dictionary stack are
+searched, in top to bottom order. <p>
+
+<h4>2.1.3.  Classes, Instances, and Magic Dictionaries</h4>
+
+     NeWS uses an object oriented PostScript programming package, which
+represents classes and instances with dictionaries.  
+<a href="references.html#Densmore">[Densmore, Object Oriented Programming in NeWS]</a>
+<a href="references.html#Gosling">[Gosling, The NeWS Book]</a> <p>
+
+     When a class dictionary is displayed, the class name is shown, instead of
+the "dict" type: "Object &lt;10/200&gt;".  When an instance dictionary is
+displayed, its type is shown as a period followed by its class name:
+".SoftMenu &lt;31/200&gt;". <p>
+
+<a name="3.gif.ref.1" href="3.gif">
+<img align=top src="3.small.gif">
+Figure 3, Class and Instance.</a> <p>
+     
+<a name="3.gif.ref.2" href="3.gif">Figure 3</a>
+shows the class dictionary of Object, and the instance 
+dictionary of the NeWS root menu. <p>
+
+     Magic dictionaries are certain types of NeWS objects, such as processes,
+canvases, and events, that act as if they were dictionaries, but have some
+special internal representation.  They have a fixed set of keys with special
+meanings (such as a process's "/OperandStack", or a canvas's "/TopChild"),
+that can be accessed with normal dictionary operations.  Special things may
+happen when you read or write the values of the keys (for example, setting the
+"/Mapped" key of a canvas to false makes it immediately disappear from the
+screen). 
+<a href="references.html#Sun">[Sun, NeWS 1.1 Manual]</a>
+<a href="references.html#Gosling">[Gosling, The NeWS Book]</a> <p>
+
+<a name="4.gif.ref.1" href="4.gif">
+<img align=top src="4.small.gif">
+Figure 4, Magic Dictionaries: Canvas.</a>
+<a href="4.ps">(PostScript: 4.ps)</a>
+<p>
+
+<a name="5.gif.ref.1" href="5.gif">
+<img align=top src="5.small.gif">
+Figure 5, Magic Dictionaries: Process.</a>
+<a href="4.ps">(PostScript: 5.ps)</a>
+<p>
+     
+<a name="4.gif.ref.2" href="4.gif">Figure 4</a>
+shows a canvas magic dictionary (the framebuffer), and
+<a name="5.gif.ref.2" href="5.gif">figure 5</a>
+shows a process magic dictionary, with some interesting keys opened. <p>
+
+<h4>2.1.4.  View Characteristics</h4>
+
+     The views of the objects can be adjusted in various ways. The point size
+can be changed, and well as the shrink factor by which the point size is 
+multiplied as the structure gets deeper. The point size is not allowed to
+shrink smaller than 1, so that labels will never have zero area, and it 
+will always be possible to select them with the mouse.  If the shrink 
+factor is greater than 1.0, the point size increases with depth. <p>
+
+     The nested elements of a compound object can be drawn either to the right
+of the object label, or indented below it.  When the elements are drawn
+indented below the label, it is not as visually obvious which elements are
+nested inside of which object, but it takes up a lot less screen space than
+drawing the elements to the right of the label does. <p>
+
+     Any of the view characteristics can be set for a whole window, or for any
+nested object and its children within that window. <p>
+     
+<a name="6.gif.ref.1" href="6.gif">
+<img align=top src="6.small.gif">
+Figure 6, View Characteristics.</a>
+<a href="6.ps">(PostScript: 6.ps)</a>
+<p>
+
+<a name="6.gif.ref.2" href="6.gif">Figure 6</a>
+shows some nested structures with various point sizes and shrink
+factors, with elements opened to the right and below. <p>
+
+<h3>2.2.  Editing Data</h3>
+
+     There are many ways to edit the objects displayed on the screen.  There
+are functions on menus for converting from type to type, and for changing the
+object's attributes and value. You can replace an element of a compound object
+by selecting another object, and pasting it into the element's slot.  There
+are also a bunch of array manipulation functions, for appending together
+arrays, breaking them apart, rearranging them, and using them as stacks.  You
+must be careful which objects you edit, because if you accidentally scramble a
+crucial system function, the whole window system could crash. <p>
+
+<h3>2.3.  Peripheral Controls</h3>
+
+     Peripheral controls are associated views that you can attach to an
+object, which are not directly contained within that object.  They are 
+visually distinct from the elements of a compound object, and can be used to
+attach editor buttons, computed views, and related objects.  Several useful
+peripheral views have been implemented for manipulating various data types. <p>
+
+     There are three types of numeric editors: the step editor, the shift 
+editor, and the digit editor.  The step editor has "++" and "--" buttons to
+increment and decrement the number it's attached to, by the parameter "Step".
+The shift editor has "**" and "//" buttons to multiply and divide the number
+it's attached to, by the parameter "Shift".  The "Step" and "Shift" parameters
+appear in the peripheral views as normal editable numbers, to which you can
+attach other numeric editors, nested as deep as you like.  The digit editor
+behaves like a numeric keypad, with buttons for the digits 0 through 9,
+"Rubout", "Clear", and "+-". <p>
+
+     The boolean editor has "True", "False", and "Not" buttons that do the
+obvious things, and a "Random" button, that sets the boolean value randomly.
+Since the button functions are just normal data, you can open up the "Random"
+button and edit the probability embedded in the function "{random 0.5 lt}". <p>
+
+     You can open up a definition editor on a name, to get editable references
+to every definition of the name on the dictionary stack (or in the context to
+which the enclosing class editor is attached). <p>
+
+     The scroller editor allows you to view a reasonably sized part of a large
+array or dictionary. The peripheral controls include a status line telling the
+size of the object and how much of it is shown in the view, "Back" and "Next"
+buttons for scrolling the view, and a "Size" parameter that controls the
+number of elements in the view. You can edit the "Size" parameter of the
+scrolling view by attaching a numeric editor to it, or dropping another number
+into its slot, and it will take effect next time you scroll the view. <p>
+
+     When you open a class editor, it attaches the following peripheral views:
+"ClassDicts", an array of the class dictionaries, "SubClasses", an array of a
+class's subclasses, "InstanceVars", an array of instance variable names,
+"ClassVars", an array class variable names, and "Methods", an array of method
+names.  You can open up scrolling views on the arrays, and open up definition
+editors on the names, and you will be able to examine and edit the definitions
+in the class. <p>
+
+     The canvas editor gives you a graphical view of the canvas's relation to
+its parent, and an array of the canvas's children.  You can grab the graphical
+view of the canvas with the mouse and move the canvas itself around.  You can
+open up the array of child canvases (with a scroller editor if you like), and
+attach canvas views to them, too. <p>
+
+<a name="7.gif.ref.1" href="7.gif">
+<img align=top src="7.small.gif">
+Figure 7, Peripheral Controlers.</a> <p>
+     
+<a name="7.gif.ref.2" href="7.gif">Figure 7</a>
+shows some digit editors, step editors, shift editors, a boolean
+editor, and a canvas editor.  <p>
+
+<a name="8.gif.ref.1" href="8.gif">
+<img align=top src="8.small.gif">
+Figure 8, Class editor: rootmenu.</a>
+<a href="8.ps">(PostScript: 8.ps)</a>
+<p>
+
+<a name="8.gif.ref.2" href="8.gif">Figure 8</a>
+shows a class editor, some scroller
+editors, name editors, and digit editors. <p>
+
+<h3>2.4.  Printing Distilled PostScript</h3>
+
+     The data structure displays (including those of the Pseudo Scientific
+Visualizer, described below) can be printed on a PostScript printer by 
+capturing the drawing commands in a file. <p>
+
+     Glenn Reid's "Distillery" program is a PostScript optimizer, that 
+executes a page description, and (in most cases) produces another smaller, 
+more efficient PostScript program, that prints the same image.  
+<a href="references.html#Reid">[Reid, The Distillery]</a>
+The trick is to redefine the path consuming operators, like fill,
+stroke, and show, so they write out the path in device space, and incremental
+changes to the graphics state.  Even though the program that computes the
+display may be quite complicated, the distilled graphical output is very 
+simple and low level, with all the loops unrolled. <p>
+
+     The NeWS distillery uses the same basic technique as Glenn Reid's 
+Distillery, but it is much simpler, does not optimize as much, and is 
+not as complete. <p>
+
+<a href="interpreter.html">
+Next section, 3. Interacting with the Interpreter.</a> <p>
+
+<a href="introduction.html">
+Previous section, 1. Introduction.</a> <p>
+
+<a href="psiber.html">
+Back to contents.</a> <p>
